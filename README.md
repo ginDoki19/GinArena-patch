@@ -38,7 +38,7 @@
 The bundle summary below is refreshed automatically by the release workflow.
 
 <!-- PATCHES_START -->
-> **[v2.14.0](https://github.com/ginDoki19/GinArena-patch/releases/tag/v2.14.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;42 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-2.14.0.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v2.14.0/patches-2.14.0.mpp)**
+> **[v2.15.0-dev.1](https://github.com/ginDoki19/GinArena-patch/releases/tag/v2.15.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;42 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-2.15.0-dev.1.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v2.15.0-dev.1/patches-2.15.0-dev.1.mpp)**
 <details>
 <summary>📦 1DM&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
@@ -216,16 +216,16 @@ The bundle summary below is refreshed automatically by the release workflow.
 
 **🎯 Supported versions:**
 
-| 2.7 |
+| 2.8 |
 | :---: |
-| Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 17 |
+| Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 18 |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Hide playback controls at stream open](#hide-playback-controls-at-stream-open) | Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available. |  |
 | [Improve Android TV playback controls](#improve-android-tv-playback-controls) | Helps the Android TV remote reveal native playback controls and focus the seekbar when available. Live streams may not be seekable. |  |
-| [Pin favourite categories to the top](#pin-favourite-categories-to-the-top) | Long-press a category to pin it to the top of the Category list. Long-press a pinned category to reorder it. On Android TV the menu offers Arrange to move several in one go, Move to top, Move left and Move right one place, and Move up and Move down a whole row. On a phone it offers Move left, Move right, Move to top and Unpin, one place at a time. The order you choose is the order you get, and it survives a restart. Nothing moves until you pin something. |  |
-| [Remove ads, telemetry & restrictions](#remove-ads-telemetry--restrictions) | Removes ads, tracking, and forced updates, and keeps channels working after patching. | • Remove push notifications<br>• Bypass update & force-update screen<br>• Bypass root & sniffer checks<br>• Strip native & telemetry bloat<br>• Disable WebActivity (potential ad surface) |
+| [Keep playback controls hidden](#keep-playback-controls-hidden) | Controls stay hidden when a stream opens or the player switches to fullscreen. Still reachable by remote. Experimental: works, but untested on a device. Off by default. |  |
+| [Pin favourite categories](#pin-favourite-categories) | Long-press a category to pin it above the rest; long-press a pinned one to reorder it. The order survives restarts and reloads. Experimental, and it needs the bundled playfy extension. Off by default. |  |
+| [Remove ads and telemetry](#remove-ads-and-telemetry) | Removes ads, tracking, and forced updates, and keeps channels working after patching. | • Remove push notifications<br>• Bypass update & force-update screen<br>• Bypass root & sniffer checks<br>• Strip native & telemetry bloat<br>• Disable WebActivity (potential ad surface)<br>• Show a marquee in the player<br>• Marquee wording |
 
 </details>
 
@@ -279,7 +279,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 | **CricZ TV** | `com.pro.cricztv` | `7.3` (`10`) | Universal APK |
 | **CrexiFy TV** | `com.crexify.tv` | `4.5` (`12`) | Universal APK |
 | **PlayZ TV** | `com.playz.tv` | `2.3.1` (`8`) | Universal APK |
-| **SK Tech TV** | `com.live.sktechtv` | `2.7` (`17`) | Universal APK |
+| **SK Tech TV** | `com.live.sktechtv` | `2.8` (`18`) | Universal APK |
 | **Playfy TV** | `com.playfy.tv` | `1.7` (`8`) | Universal APK |
 
 </details>
@@ -294,7 +294,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 
 ### Hide playback controls at stream open
 
-*On by default* for **CRICFy TV, CricZ TV, CrexiFy TV, PlayZ TV, SK Tech TV, and Playfy TV**. Keeps player controls hidden when a stream opens or switches between embedded and fullscreen; controls remain available via touch or remote.
+*On by default* for **CRICFy TV, CricZ TV, CrexiFy TV, PlayZ TV, and Playfy TV**; *off by default* for **SK Tech TV 2.8**, where it is called **Keep playback controls hidden** and is experimental until it has been watched on a device. Keeps player controls hidden when a stream opens or switches between embedded and fullscreen; controls remain available via touch or remote.
 
 ### Improve Android TV playback controls
 
@@ -302,10 +302,11 @@ The bundle summary below is refreshed automatically by the release workflow.
 
 ### Pin favourite categories to the top
 
-*Off by default* across all six TV apps (tick when patching if you want category pinning).
+*Off by default* across all six TV apps (tick when patching if you want category pinning). On SK Tech TV 2.8 it is called **Pin favourite categories** and is experimental.
 
 - **Pin / Unpin & Reorder:** Long-press any category to pin it to the top of the list; long-press a pinned category to reorder (`Arrange`, `Move to top`, `Move left/right`, `Move up/down` on TV; one-step move & `Unpin` on phones).
 - **Local & non-intrusive:** Order is stored locally in app preferences; nothing moves until you pin something, and stock long-press on non-category items is untouched.
+- **Survives reloads:** every path that replaces the category list is sorted, not just the first load, so a provider refresh cannot undo the order. Whitespace-only differences between a saved pin and a provider label are tolerated (the identity *is* the label here); punctuation is not, so `JTV` and `JTV+` stay distinct.
 - **Shared extension:** Powered by one shared `extensions/playfy.mpe` module (`Pins`) hooked per app at patch time.
 
 ### Fix search keyboard focus
@@ -472,17 +473,21 @@ Uses **Remove ads, telemetry & restrictions** *(on by default)* to strip banners
 </details>
 
 <details>
-<summary><b>📺 SK Tech TV</b> (<code>2.7</code>, build <code>17</code>) — Ad/telemetry removal &amp; stock APK</summary>
+<summary><b>📺 SK Tech TV</b> (<code>2.8</code>, build <code>18</code>) — Ad/telemetry removal &amp; stock APK</summary>
 <br>
 
-Uses **Remove ads, telemetry & restrictions** *(on by default)* to skip ads and sponsor gates so streams open directly in the player. Includes optional toggles for root/sniffer bypass, native bloat stripping, and disabling `WebActivity` *(off by default; also closes score pages)*.
+Uses **Remove ads and telemetry** *(on by default)* to skip ads and sponsor gates so streams open directly in the player, and to stop forced updates. **Pin favourite categories** and **Keep playback controls hidden** are both experimental and off by default.
+
+The patch also carries two marquee options — `marqueeOn` and `marqueeText` — which put your text in the home banner strip instead of leaving it blank.
 
 | Field | Value |
 |---|---|
-| Package & Version | `com.live.sktechtv` — **2.7** (build `17`, universal APK). Only `2.7` is supported. |
-| Stock Download | [sktech.site](https://sktech.site/) · [Official download page](https://downloadsktech.pages.dev/download) |
-| APK SHA-256 | `5095235d7a77e588d570780cea99a25dd807c9cb3ee814e450af82a49423cdcd` |
+| Package & Version | `com.live.sktechtv` — **2.8** (build `18`, universal APK). Only `2.8` is supported. |
+| Stock Download | [sktech.site](https://sktech.site/) · [Official download page](https://downloadsktech.pages.dev/download) · Firestick Downloader code `6985536` |
+| APK SHA-256 | `a7999aab90edf0cda3d2175d7f4bf5eff989eed2ac1a198ef6ecf48c4110f742` |
 | Signing Cert SHA-256 | `9ff349c0c047abd68e169980484b43926b6ff2d251a430fe44e3ae3e2930e1d2` |
+
+2.7 (build 17) is no longer supported: every version gate for this app checks 2.8/18.
 
 </details>
 
