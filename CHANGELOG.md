@@ -1,3 +1,9 @@
+## [2.15.0](https://github.com/ginDoki19/GinArena-patch/compare/v2.14.0...v2.15.0) (2026-11-29)
+
+### ✨ New Features
+
+* **sktech:** support SK Tech TV 2.8 and fix category pinning ([c4822b3](https://github.com/ginDoki19/GinArena-patch/commit/c4822b3bad18405a37245714944e0e73709fa42c))
+
 ## [2.15.0-dev.1](https://github.com/ginDoki19/GinArena-patch/compare/v2.14.0...v2.15.0-dev.1) (2026-11-29)
 
 ### ✨ New Features
