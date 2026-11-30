@@ -1,3 +1,9 @@
+## [2.15.1-dev.4](https://github.com/ginDoki19/GinArena-patch/compare/v2.15.1-dev.3...v2.15.1-dev.4) (2026-11-30)
+
+### 🐛 Bug Fixes
+
+* **onedm-cache:** add fallback download URLs and switch to curl ([dc29591](https://github.com/ginDoki19/GinArena-patch/commit/dc29591bdb5643e2fd30379681c88d8f05d0d976))
+
 ## [2.15.1-dev.3](https://github.com/ginDoki19/GinArena-patch/compare/v2.15.1-dev.2...v2.15.1-dev.3) (2026-11-30)
 
 ### 🐛 Bug Fixes
