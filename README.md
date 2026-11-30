@@ -38,7 +38,7 @@
 The bundle summary below is refreshed automatically by the release workflow.
 
 <!-- PATCHES_START -->
-> **[v2.15.1](https://github.com/ginDoki19/GinArena-patch/releases/tag/v2.15.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;42 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-2.15.1.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v2.15.1/patches-2.15.1.mpp)**
+> **[v2.16.0-dev.1](https://github.com/ginDoki19/GinArena-patch/releases/tag/v2.16.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;44 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-2.16.0-dev.1.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v2.16.0-dev.1/patches-2.16.0-dev.1.mpp)**
 <details>
 <summary>📦 1DM&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
@@ -75,6 +75,23 @@ The bundle summary below is refreshed automatically by the release workflow.
 | [Custom codec](#custom-codec) | Bundles an MX Player custom codec; official v3.1.0_r1 codecs are verified. | • Custom codec file<br>• Allow unverified codecs |
 | [Remove ads & bloat](#remove-ads--bloat) | Removes ads and online extras like Live TV, Tube, Shorts, and Games for a clean local player. |  |
 | [Remove bottom navigation bar](#remove-bottom-navigation-bar) | Removes the bottom navigation bar and moves Me to the top-right corner. |  |
+
+</details>
+
+<details>
+<summary>📦 AdGuard Mini&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 3.1.1 |
+| :---: |
+| Universal APK (arm64-v8a, armeabi-v7a, x86, x86_64), Android 9+, build 30705001 |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Disable AdGuard Mini analytics](#disable-adguard-mini-analytics) | Forces the crash-reporting and telemetry settings off at the storage layer and neuters the Sentry client, init provider and NDK entry points. Optional — the unlock patch works fine without it. |  |
+| [Unlock AdGuard Mini Premium](#unlock-adguard-mini-premium) | Unlocks the paid features by forging the locally-built license models into a valid lifetime Premium subscription. No purchase screens, no upsell, no license-expiration notifications. Filtering, DNS protection and billing are left untouched. |  |
 
 </details>
 
