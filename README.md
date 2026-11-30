@@ -38,7 +38,7 @@
 The bundle summary below is refreshed automatically by the release workflow.
 
 <!-- PATCHES_START -->
-> **[v2.16.0-dev.1](https://github.com/ginDoki19/GinArena-patch/releases/tag/v2.16.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;44 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-2.16.0-dev.1.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v2.16.0-dev.1/patches-2.16.0-dev.1.mpp)**
+> **[v2.16.0-dev.2](https://github.com/ginDoki19/GinArena-patch/releases/tag/v2.16.0-dev.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;46 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-2.16.0-dev.2.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v2.16.0-dev.2/patches-2.16.0-dev.2.mpp)**
 <details>
 <summary>📦 1DM&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
@@ -243,6 +243,23 @@ The bundle summary below is refreshed automatically by the release workflow.
 | [Keep playback controls hidden](#keep-playback-controls-hidden) | Controls stay hidden when a stream opens or the player switches to fullscreen. Still reachable by remote. Experimental: works, but untested on a device. Off by default. |  |
 | [Pin favourite categories](#pin-favourite-categories) | Long-press a category to pin it above the rest; long-press a pinned one to reorder it. The order survives restarts and reloads. Experimental, and it needs the bundled playfy extension. Off by default. |  |
 | [Remove ads and telemetry](#remove-ads-and-telemetry) | Removes ads, tracking, and forced updates, and keeps channels working after patching. | • Remove push notifications<br>• Bypass update & force-update screen<br>• Bypass root & sniffer checks<br>• Strip native & telemetry bloat<br>• Disable WebActivity (potential ad surface)<br>• Show a marquee in the player<br>• Marquee wording |
+
+</details>
+
+<details>
+<summary>📦 Xodo PDF&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 11.4.0 |
+| :---: |
+| Standalone APK, Android 7+ — two per-ABI builds: armeabi-v7a 32-bit (build 111040001) & arm64-v8a 64-bit (build 211040001) |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Spoof Xodo APK signature](#spoof-xodo-apk-signature) | Hooks PackageManager so every signature query observes Xodo's original certificate (bytecode-only replica of the mod's ApkSignatureKillerEx, no dex additions). Optional — the Pro unlock works without it on 11.4.0. |  |
+| [Unlock Xodo PDF Pro](#unlock-xodo-pdf-pro) | Forces XodoProStatus.isPro() to always return true, exactly like the audited 11.4.0 mod, and neuters the hidden self-signature check that would otherwise natively crash the re-signed app seconds after launch. Pro feature gates unlock; signing, billing and every other component stay stock. |  |
 
 </details>
 

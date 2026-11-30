@@ -1,3 +1,9 @@
+## [2.16.0-dev.2](https://github.com/ginDoki19/GinArena-patch/compare/v2.16.0-dev.1...v2.16.0-dev.2) (2026-11-30)
+
+### ✨ New Features
+
+* **xodo:** add Xodo PDF 11.4.0 Pro unlock + signature spoof (32 & 64-bit) ([0229f03](https://github.com/ginDoki19/GinArena-patch/commit/0229f03093120bb4950298e10ce4d43647e570fd))
+
 ## [2.16.0-dev.1](https://github.com/ginDoki19/GinArena-patch/compare/v2.15.1...v2.16.0-dev.1) (2026-11-30)
 
 ### 🐛 Bug Fixes
