@@ -1,3 +1,12 @@
+## [2.15.1](https://github.com/ginDoki19/GinArena-patch/compare/v2.15.0...v2.15.1) (2026-11-30)
+
+### 🐛 Bug Fixes
+
+* **onedm-cache:** add fallback download URLs and switch to curl ([dc29591](https://github.com/ginDoki19/GinArena-patch/commit/dc29591bdb5643e2fd30379681c88d8f05d0d976))
+* **onedm-cache:** update primary download URL and add fallbacks ([50ae5eb](https://github.com/ginDoki19/GinArena-patch/commit/50ae5eb469c37e9999b81be407f8a7e9f5ebc2e4))
+* unique anchors for duplicate patch names across apps ([25898f4](https://github.com/ginDoki19/GinArena-patch/commit/25898f45b23442d7041a50607d800c17752d56f9))
+* unique anchors for duplicate patch names across apps ([b97efb5](https://github.com/ginDoki19/GinArena-patch/commit/b97efb53de2f3b7a89abeea4adbc1341408f2725)), closes [#hide-playback-controls-at-stream-open-cricfy-tv](https://github.com/ginDoki19/GinArena-patch/issues/hide-playback-controls-at-stream-open-cricfy-tv)
+
 ## [2.15.1-dev.4](https://github.com/ginDoki19/GinArena-patch/compare/v2.15.1-dev.3...v2.15.1-dev.4) (2026-11-30)
 
 ### 🐛 Bug Fixes
