@@ -1,3 +1,9 @@
+## [2.15.1-dev.2](https://github.com/ginDoki19/GinArena-patch/compare/v2.15.1-dev.1...v2.15.1-dev.2) (2026-11-30)
+
+### 🐛 Bug Fixes
+
+* unique anchors for duplicate patch names across apps ([25898f4](https://github.com/ginDoki19/GinArena-patch/commit/25898f45b23442d7041a50607d800c17752d56f9))
+
 ## [2.15.1-dev.1](https://github.com/ginDoki19/GinArena-patch/compare/v2.15.0...v2.15.1-dev.1) (2026-11-30)
 
 ### 🐛 Bug Fixes
