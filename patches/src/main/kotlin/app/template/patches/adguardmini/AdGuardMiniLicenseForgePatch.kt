@@ -57,27 +57,27 @@ val adGuardMiniUnlockPatch = bytecodePatch(
 
         // -- fail-closed enum guards (string anchors -> constant sets) ----------
         assertEnumConstants(
-            LicenseKeyStatusEnum,
+            LicenseKeyStatusEnum.classDef,
             listOf("Valid", "Blocked", "Expired", "MaxComputersExceed", "NotExists"),
         )
         assertEnumConstants(
-            MobileLicenseTypeEnum,
+            MobileLicenseTypeEnum.classDef,
             listOf("Premium", "Standard", "Personal", "Family", "Mobile", "Beta", "Bonus"),
         )
-        assertEnumConstants(MobileStatusEnum, listOf("Free", "Trial", "Premium", "Expired", "Error"))
-        assertEnumConstants(SubscriptionStatusEnum, listOf("Active", "PastDue", "Deleted"))
-        assertEnumConstants(SubscriptionPeriodEnum, listOf("Monthly", "Yearly"))
-        assertEnumConstants(ActivationSourceEnum, listOf("License", "Trial"))
+        assertEnumConstants(MobileStatusEnum.classDef, listOf("Free", "Trial", "Premium", "Expired", "Error"))
+        assertEnumConstants(SubscriptionStatusEnum.classDef, listOf("Active", "PastDue", "Deleted"))
+        assertEnumConstants(SubscriptionPeriodEnum.classDef, listOf("Monthly", "Yearly"))
+        assertEnumConstants(ActivationSourceEnum.classDef, listOf("License", "Trial"))
         assertEnumConstants(
-            PromoDisplayStateEnum,
+            PromoDisplayStateEnum.classDef,
             listOf("BlockedLicense", "FreeTrialAvailable", "FreeTrialUnavailable", "Premium", "Trial", "Undefined"),
         )
-        assertCompanionOf(LicenseKeyStatusEnum, LicenseKeyStatusFactory, "LicenseKeyStatus factory")
-        assertCompanionOf(MobileLicenseTypeEnum, MobileLicenseTypeFactory, "MobileLicenseType factory")
-        assertCompanionOf(MobileStatusEnum, MobileStatusFactory, "MobileStatus factory")
-        assertCompanionOf(SubscriptionStatusEnum, SubscriptionStatusFactory, "SubscriptionStatus factory")
+        assertCompanionOf(LicenseKeyStatusEnum.classDef, LicenseKeyStatusFactory.classDef, "LicenseKeyStatus factory")
+        assertCompanionOf(MobileLicenseTypeEnum.classDef, MobileLicenseTypeFactory.classDef, "MobileLicenseType factory")
+        assertCompanionOf(MobileStatusEnum.classDef, MobileStatusFactory.classDef, "MobileStatus factory")
+        assertCompanionOf(SubscriptionStatusEnum.classDef, SubscriptionStatusFactory.classDef, "SubscriptionStatus factory")
         assertCompanionType(
-            MobileStatusResponseCompanion,
+            MobileStatusResponseCompanion.classDef,
             MobileStatusResponseCtor.classDef.type,
             "MobileStatusResponse model",
         )
@@ -91,23 +91,23 @@ val adGuardMiniUnlockPatch = bytecodePatch(
         val promoDisplayType = PromoDisplayStateEnum.classDef.type // LO/n$h;
 
         // -- A. enum factories: any parsed wire string forges to Premium --------
-        forge(LicenseKeyStatusFactory, ForgeEdit.ReturnNow(ForgeValue.StaticField(validRef)))
+        forge(LicenseKeyStatusFactory.method, ForgeEdit.ReturnNow(ForgeValue.StaticField(validRef)))
         forge(
-            MobileLicenseTypeFactory,
+            MobileLicenseTypeFactory.method,
             ForgeEdit.ReturnNow(ForgeValue.StaticField("$licenseType->Premium:$licenseType")),
         )
         forge(
-            MobileStatusFactory,
+            MobileStatusFactory.method,
             ForgeEdit.ReturnNow(ForgeValue.StaticField("$statusType->Premium:$statusType")),
         )
         forge(
-            SubscriptionStatusFactory,
+            SubscriptionStatusFactory.method,
             ForgeEdit.ReturnNow(ForgeValue.StaticField("$subStatusType->Active:$subStatusType")),
         )
 
         // -- B. model constructors: forge params at their iput seams -------------
         forge(
-            MobileStatusResponseCtor,
+            MobileStatusResponseCtor.method,
             ForgeEdit.CtorSeams(
                 listOf(
                     Seam("a", 1, ForgeValue.StaticField("$statusType->Premium:$statusType")), // status
@@ -120,7 +120,7 @@ val adGuardMiniUnlockPatch = bytecodePatch(
             ),
         )
         forge(
-            SubscriptionResponseCtor,
+            SubscriptionResponseCtor.method,
             ForgeEdit.CtorSeams(
                 listOf(
                     Seam("a", 1, ForgeValue.StaticField("$subStatusType->Active:$subStatusType")), // state
@@ -131,13 +131,13 @@ val adGuardMiniUnlockPatch = bytecodePatch(
 
         // -- C. activation state: source is always License, never Trial ---------
         forge(
-            CheckLicenseActivationStateCtor,
+            CheckLicenseActivationStateCtor.method,
             ForgeEdit.CtorSeams(
                 listOf(Seam("a", 1, ForgeValue.StaticField("$activationType->License:$activationType"))),
             ),
         )
         forge(
-            LicenseActivationStateCtor,
+            LicenseActivationStateCtor.method,
             ForgeEdit.CtorSeams(
                 listOf(Seam("a", 1, ForgeValue.StaticField("$activationType->License:$activationType"))),
             ),
@@ -145,7 +145,7 @@ val adGuardMiniUnlockPatch = bytecodePatch(
 
         // -- D. promo screen: display state always Premium ----------------------
         forge(
-            PromoScreenStateHandler,
+            PromoScreenStateHandler.method,
             ForgeEdit.BeforeInvoke(
                 ref = "LO/n;->p(LO/n;)",
                 paramIndex = 1,
@@ -166,6 +166,6 @@ val adGuardMiniUnlockPatch = bytecodePatch(
         schedulers.forEach { method ->
             if (!method.hasForged(ForgeEdit.ReturnVoid)) method.applyForge(ForgeEdit.ReturnVoid)
         }
-        forge(LicenseStateChangeHandler, ForgeEdit.ReturnVoid, optional = true)
+        forge(LicenseStateChangeHandler.methodOrNull, ForgeEdit.ReturnVoid)
     }
 }

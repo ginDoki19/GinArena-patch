@@ -43,18 +43,18 @@ val adGuardMiniPrivacyPatch = bytecodePatch(
         }
 
         // 1. settings storage: getter reads FALSE, setter cannot write TRUE.
-        forge(CrashReportingGetter, ForgeEdit.ReturnNow(ForgeValue.StaticField(falseRef)))
-        forge(CrashReportingSetter, ForgeEdit.OverwriteParam(1, ForgeValue.StaticField(falseRef)))
-        forge(TelemetryGetter, ForgeEdit.ReturnNow(ForgeValue.StaticField(falseRef)))
-        forge(TelemetrySetter, ForgeEdit.OverwriteParam(1, ForgeValue.StaticField(falseRef)))
+        forge(CrashReportingGetter.method, ForgeEdit.ReturnNow(ForgeValue.StaticField(falseRef)))
+        forge(CrashReportingSetter.method, ForgeEdit.OverwriteParam(1, ForgeValue.StaticField(falseRef)))
+        forge(TelemetryGetter.method, ForgeEdit.ReturnNow(ForgeValue.StaticField(falseRef)))
+        forge(TelemetrySetter.method, ForgeEdit.OverwriteParam(1, ForgeValue.StaticField(falseRef)))
 
         // 2. Sentry client always reports disabled.
-        forge(SentryClientEnabled, ForgeEdit.ReturnNow(ForgeValue.Num(0)))
+        forge(SentryClientEnabled.method, ForgeEdit.ReturnNow(ForgeValue.Num(0)))
 
         // 3. Sentry entry points become no-ops.
-        forge(SentryProviderAttach, ForgeEdit.ReturnVoid)
-        forge(SentryNdkInit, ForgeEdit.ReturnVoid)
-        forge(SentryNdkClinit, ForgeEdit.ReturnVoid)
-        forge(SentryNdkLambda, ForgeEdit.ReturnVoid)
+        forge(SentryProviderAttach.method, ForgeEdit.ReturnVoid)
+        forge(SentryNdkInit.method, ForgeEdit.ReturnVoid)
+        forge(SentryNdkClinit.method, ForgeEdit.ReturnVoid)
+        forge(SentryNdkLambda.method, ForgeEdit.ReturnVoid)
     }
 }

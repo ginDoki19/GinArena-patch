@@ -1,12 +1,12 @@
 package app.template.patches.adguardmini
 
-import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -307,14 +307,17 @@ internal fun MutableMethod.applyForge(edit: ForgeEdit) {
 }
 
 /**
- * Resolve [fingerprint] and apply [edit].
+ * Apply [edit] to an already-resolved [method].
  *
- * Required fingerprints (optional = false) abort the patch when unmatched —
- * fail-closed. Optional ones are skipped and reported by the return value.
+ * Fingerprint RESOLUTION happens at the call site, inside the patch's execute
+ * block: pass `fp.method` for required targets — Morphe's accessor throws when
+ * unmatched, which preserves the fail-closed behaviour — and `fp.methodOrNull`
+ * for optional ones (null skips, reported by the return value). The accessors
+ * are context-parameter functions in the Morphe patcher versions the Gradle
+ * build resolves, so they must never be called from top-level helpers.
  * Already-forged methods are left untouched (idempotent re-runs).
  */
-internal fun forge(fingerprint: Fingerprint, edit: ForgeEdit, optional: Boolean = false): Boolean {
-    val method = if (optional) fingerprint.methodOrNull else fingerprint.method
+internal fun forge(method: MutableMethod?, edit: ForgeEdit): Boolean {
     if (method == null) return false
     if (method.hasForged(edit)) return false
     method.applyForge(edit)
@@ -322,21 +325,21 @@ internal fun forge(fingerprint: Fingerprint, edit: ForgeEdit, optional: Boolean 
 }
 
 /** Fail-closed guard: the string-anchored enum must carry the expected constants. */
-internal fun assertEnumConstants(fingerprint: Fingerprint, expected: Collection<String>) {
-    val fields = fingerprint.classDef.staticFields.map { it.name }.toSet()
+internal fun assertEnumConstants(enumClass: ClassDef, expected: Collection<String>) {
+    val fields = enumClass.staticFields.map { it.name }.toSet()
     val missing = expected.filterNot { it in fields }
     if (missing.isNotEmpty()) {
         throw PatchException(
-            "enum anchor ${fingerprint.classDef.type} is missing constants $missing (found $fields)",
+            "enum anchor ${enumClass.type} is missing constants $missing (found $fields)",
         )
     }
 }
 
-/** Fail-closed guard: [companionFp] must resolve to `<enumType>$a` of [enumFp]. */
-internal fun assertCompanionOf(enumFp: Fingerprint, companionFp: Fingerprint, role: String) {
-    val enumType = enumFp.classDef.type
+/** Fail-closed guard: [companionClass] must resolve to `<enumClass>$a` of [enumClass]. */
+internal fun assertCompanionOf(enumClass: ClassDef, companionClass: ClassDef, role: String) {
+    val enumType = enumClass.type
     val expected = enumType.dropLast(1) + "\$a;"
-    val actual = companionFp.classDef.type
+    val actual = companionClass.type
     if (actual != expected) {
         throw PatchException("$role: companion mismatch — resolved $actual, expected $expected")
     }
@@ -347,9 +350,9 @@ internal fun assertCompanionOf(enumFp: Fingerprint, companionFp: Fingerprint, ro
  * [companionFp] must resolve to `<modelType>$a` of the literal [modelType]
  * (e.g. modelType `"LB/e;"` -> companion `"LB/e$a;"`).
  */
-internal fun assertCompanionType(companionFp: Fingerprint, modelType: String, role: String) {
+internal fun assertCompanionType(companionClass: ClassDef, modelType: String, role: String) {
     val expected = modelType.dropLast(1) + "\$a;"
-    val actual = companionFp.classDef.type
+    val actual = companionClass.type
     if (actual != expected) {
         throw PatchException("$role: companion mismatch — resolved $actual, expected $expected")
     }
