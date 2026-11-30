@@ -1,3 +1,9 @@
+## [2.15.1-dev.3](https://github.com/ginDoki19/GinArena-patch/compare/v2.15.1-dev.2...v2.15.1-dev.3) (2026-11-30)
+
+### 🐛 Bug Fixes
+
+* **onedm-cache:** update primary download URL and add fallbacks ([50ae5eb](https://github.com/ginDoki19/GinArena-patch/commit/50ae5eb469c37e9999b81be407f8a7e9f5ebc2e4))
+
 ## [2.15.1-dev.2](https://github.com/ginDoki19/GinArena-patch/compare/v2.15.1-dev.1...v2.15.1-dev.2) (2026-11-30)
 
 ### 🐛 Bug Fixes
