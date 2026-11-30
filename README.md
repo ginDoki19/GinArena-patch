@@ -38,7 +38,7 @@
 The bundle summary below is refreshed automatically by the release workflow.
 
 <!-- PATCHES_START -->
-> **[v2.15.1-dev.1](https://github.com/ginDoki19/GinArena-patch/releases/tag/v2.15.1-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;42 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-2.15.1-dev.1.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v2.15.1-dev.1/patches-2.15.1-dev.1.mpp)**
+> **[v2.15.0](https://github.com/ginDoki19/GinArena-patch/releases/tag/v2.15.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;42 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-2.15.0.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v2.15.0/patches-2.15.0.mpp)**
 <details>
 <summary>📦 1DM&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
@@ -299,6 +299,8 @@ The bundle summary below is refreshed automatically by the release workflow.
 <a id="hide-playback-controls-at-stream-open-playz-tv"></a>
 <a id="hide-playback-controls-at-stream-open-sk-tech-tv"></a>
 
+<a id="keep-playback-controls-hidden"></a>
+
 ### Hide playback controls at stream open
 
 *On by default* for **CRICFy TV, CricZ TV, CrexiFy TV, PlayZ TV, SK Tech TV, and Playfy TV**. Keeps player controls hidden when a stream opens or switches between embedded and fullscreen; controls remain available via touch or remote.
@@ -321,6 +323,8 @@ The bundle summary below is refreshed automatically by the release workflow.
 <a id="pin-favourite-categories-to-the-top-playz-tv"></a>
 <a id="pin-favourite-categories-to-the-top-sk-tech-tv"></a>
 
+<a id="pin-favourite-categories"></a>
+
 ### Pin favourite categories to the top
 
 *Off by default* across all six TV apps (tick when patching if you want category pinning).
@@ -336,6 +340,8 @@ The bundle summary below is refreshed automatically by the release workflow.
 <a id="remove-ads-telemetry--restrictions-cricz-tv"></a>
 <a id="remove-ads-telemetry--restrictions-playfy-tv"></a>
 <a id="remove-ads-telemetry--restrictions-sk-tech-tv"></a>
+
+<a id="remove-ads-and-telemetry"></a>
 
 ### Remove ads, telemetry & restrictions
 
