@@ -38,7 +38,7 @@
 The bundle summary below is refreshed automatically by the release workflow.
 
 <!-- PATCHES_START -->
-> **[v2.15.1](https://github.com/ginDoki19/GinArena-patch/releases/tag/v2.15.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;42 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-2.15.1.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v2.15.1/patches-2.15.1.mpp)**
+> **[v2.15.1](https://github.com/ginDoki19/GinArena-patch/releases/tag/v2.15.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;42 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-2.15.1.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v2.15.1/patches-2.15.1.mpp)**
 <details>
 <summary>📦 1DM&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
@@ -264,7 +264,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 <!-- PATCHES_END -->
 
 <details>
-<summary><b>🗺️ Supported Apps at a Glance</b> — 12 apps, exact target builds &amp; input formats</summary>
+<summary><b>🗺️ Supported Apps at a Glance</b> — 13 apps, exact target builds &amp; input formats</summary>
 <br>
 
 | App | Package | Target Version (Build) | Input Format |
@@ -274,6 +274,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 | **Daylio** | `net.daylio` | `1.72.0` (`291`) | APKM |
 | **WPS Office** | `cn.wps.moffice_eng` | `26.11.1` (`1651`) | Standalone APK (`arm64-v8a`) |
 | **AdGuard** | `com.adguard.android` | `4.16.0` (`42420015`), `4.16.1` (`42421001`) | Universal APK |
+| **AdGuard Mini** | `com.adguard.android.contentblocker` | `3.1.1` (`30705001`) | Universal APK |
 | **APK Decompiler** | `com.apktools.app.decompile` | `4.12.0` (`4120`), `5.0.4` (`5004`) | Standalone APK |
 | **CRICFy TV** | `com.cricfytv.sports` | `7.5` (`55`) | Universal APK |
 | **CricZ TV** | `com.pro.cricztv` | `7.3` (`10`) | Universal APK |
@@ -617,6 +618,28 @@ Uses **Remove ads, telemetry & restrictions** *(on by default)* to remove pre-ro
 | Stock 4.16.0 (`42420015`) | [GitHub Releases — `adguard-4.16.apk`](https://github.com/AdguardTeam/AdguardForAndroid/releases/tag/v4.16) · SHA-256 `14e1199eee2600f3200d24a6a6488b5b09277f010252e979ab7c5b2d8cdd226c` |
 | Stock 4.16.1 (`42421001`) | [GitHub Releases — `adguard-4.16.1.apk`](https://github.com/AdguardTeam/AdguardForAndroid/releases/tag/v4.16.1) · SHA-256 `0cb3c2c65528555f4fcf79e2e968c5415009f85f76399b9434ca21d06ae4beba` |
 | Signing Cert SHA-256 | `bdcc3c69c26d4627773ae6d7e7e5b2c89e94ed8dc02261525ff80ac4c9412db7` |
+
+</details>
+
+<details>
+<summary><b>📦 AdGuard Mini</b> (<code>3.1.1</code>) — Premium unlock &amp; stock APK</summary>
+<br>
+
+#### Unlock AdGuard Mini Premium
+
+*On by default.* Forges the locally-built licence models into a valid lifetime Premium subscription — the same mechanism the audited 3.1.1 mod uses, rebuilt as verified bytecode patches: the four licence-response enum factories (key status → `Valid`, licence type → `Premium`, status → `Premium`, subscription state → `Active`), the response-model constructors (`MobileStatusResponse` → Premium/Valid/"Lifetime"/1 device/10 max devices/lifetime; `SubscriptionStatusResponse` → Active/Yearly), both activation-state constructors (source → `License`), the promo-screen display state (→ `Premium`), and the licence-expiration/promo notification schedulers (no-op). No licence-checking method, no billing class, no manifest entry, no native library is touched — filtering and DNS protection behave exactly as stock, and "Restore purchase" keeps working (any real purchase response is forged to Premium on arrival).
+
+Targets the phone APK (`adguard-mini-3.1.1.apk`, GitHub release `AdguardTeam/ContentBlocker v3.1.1`); the user-provided "stock" 3.1.0 APK uses a different AdGuard signing certificate and is not a target.
+
+#### Disable AdGuard Mini analytics
+
+*Off by default.* Forces the crash-reporting and telemetry settings off at the storage layer (getters always read `FALSE`, setters cannot write `TRUE`) and neuters the Sentry client (`isEnabled` → `false`), the Sentry init provider and the Sentry NDK entry points. The unlock patch works fine without it.
+
+| Field | Value |
+|---|---|
+| Package & Targets | `com.adguard.android.contentblocker` — **3.1.1** (`30705001`), universal APK (arm64-v8a, armeabi-v7a, x86, x86_64), Android 9+ |
+| Stock 3.1.1 (`30705001`) | [GitHub Releases — `adguard-mini-3.1.1.apk`](https://github.com/AdguardTeam/ContentBlocker/releases/download/v3.1.1/adguard-mini-3.1.1.apk) · SHA-256 `ab9a435296bed150cfde6246d2d05c1b07e55d40ac1c928d9a16684c551e2d8c` |
+| Signing Cert SHA-256 | `7e23148da1c93e19d3b1d7e96e3d30741af07b2dacc19cf2a4251c542b4db7c3` |
 
 </details>
 

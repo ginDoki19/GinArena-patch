@@ -245,4 +245,28 @@ object Constants {
             )
         )
     )
+
+    /** SHA-256 of the official AdGuard Mini 3.1.1 signing certificate
+     *  (AdguardTeam/ContentBlocker GitHub release v3.1.1). */
+    private const val ADGUARD_MINI_SIGNER_SHA256 = "7e23148da1c93e19d3b1d7e96e3d30741af07b2dacc19cf2a4251c542b4db7c3"
+
+    /** AdGuard Mini (Content Blocker). Single universal APK, no splits.
+     *  NOTE: 3.1.0 builds used a different AdGuard signing certificate
+     *  (ce55a694b01249af61aeac7b05c29bbe36e584ab1b3b34ec5d85f6ffbba9c0be);
+     *  the fingerprints are verified against 3.1.1 only. */
+    val COMPATIBILITY_ADGUARD_MINI = Compatibility(
+        name = "AdGuard Mini",
+        packageName = "com.adguard.android.contentblocker",
+        apkFileType = ApkFileType.APK,
+        appIconColor = 0x67B346,
+        signatures = setOf(ADGUARD_MINI_SIGNER_SHA256),
+        targets = listOf(
+            AppTarget(
+                version = "3.1.1",
+                versionCode = 30705001,
+                minSdk = 28,
+                description = "Universal APK (arm64-v8a, armeabi-v7a, x86, x86_64), Android 9+, build 30705001"
+            )
+        )
+    )
 }
