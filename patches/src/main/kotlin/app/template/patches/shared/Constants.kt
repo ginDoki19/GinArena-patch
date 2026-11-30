@@ -269,4 +269,39 @@ object Constants {
             )
         )
     )
+
+    /** Xodo PDF Reader. Two standalone per-ABI builds of the same release:
+     *  the ABI is encoded in the most-significant digit of the versionCode
+     *  (1=armeabi-v7a, 2=arm64-v8a), encoded here as ONE target with per-ABI
+     *  version codes (AppTarget's versionCodes map — Morphe's native dual-ABI
+     *  representation; target dedupe forbids a second row with the same
+     *  version string, and the patcher matches on packageName+versionName
+     *  only — verified by probe applies). The dex bytecode is semantically
+     *  identical in both builds (verified: same obfuscation map, same
+     *  anchors — the R8 run is ABI-independent), so one fingerprint set
+     *  patches both.
+     *  Certificates verified against the APK signing blocks of the official
+     *  11.4.0 builds (111040001 / 211040001) and against the certificate PEM
+     *  embedded in the audited mods' signature killers (byte-identical). */
+    private const val XODO_SIGNER_SHA256 = "4b64ff7b9eabd688754309e19167b3db49cd327577f37081c9bcbf19deab10a3"
+
+    val COMPATIBILITY_XODO = Compatibility(
+        name = "Xodo PDF",
+        packageName = "com.xodo.pdf.reader",
+        apkFileType = ApkFileType.APK,
+        appIconColor = 0xFF4438,
+        signatures = setOf(XODO_SIGNER_SHA256),
+        targets = listOf(
+            AppTarget(
+                version = "11.4.0",
+                versionCodes = mapOf(
+                    SupportedAbi.ARMEABI_V7A to 111040001, // 32-bit build
+                    SupportedAbi.ARM64_V8A to 211040001,   // 64-bit build
+                ),
+                minSdk = 24,
+                description = "Standalone APK, Android 7+ — two per-ABI builds: " +
+                    "armeabi-v7a 32-bit (build 111040001) & arm64-v8a 64-bit (build 211040001)"
+            )
+        )
+    )
 }
