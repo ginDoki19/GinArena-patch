@@ -38,7 +38,7 @@
 The bundle summary below is refreshed automatically by the release workflow.
 
 <!-- PATCHES_START -->
-> **[v2.13.0](https://github.com/ginDoki19/GinArena-patch/releases/tag/v2.13.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;42 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-2.13.0.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v2.13.0/patches-2.13.0.mpp)**
+> **[v2.15.1-dev.1](https://github.com/ginDoki19/GinArena-patch/releases/tag/v2.15.1-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;42 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-2.15.1-dev.1.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v2.15.1-dev.1/patches-2.15.1-dev.1.mpp)**
 <details>
 <summary>📦 1DM&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
@@ -216,16 +216,16 @@ The bundle summary below is refreshed automatically by the release workflow.
 
 **🎯 Supported versions:**
 
-| 2.7 |
+| 2.8 |
 | :---: |
-| Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 17 |
+| Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 18 |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Hide playback controls at stream open](#hide-playback-controls-at-stream-open-sk-tech-tv) | Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available. |  |
 | [Improve Android TV playback controls](#improve-android-tv-playback-controls-sk-tech-tv) | Helps the Android TV remote reveal native playback controls and focus the seekbar when available. Live streams may not be seekable. |  |
-| [Pin favourite categories to the top](#pin-favourite-categories-to-the-top-sk-tech-tv) | Long-press a category to pin it to the top of the Category list. Long-press a pinned category to reorder it. On Android TV the menu offers Arrange to move several in one go, Move to top, Move left and Move right one place, and Move up and Move down a whole row. On a phone it offers Move left, Move right, Move to top and Unpin, one place at a time. The order you choose is the order you get, and it survives a restart. Nothing moves until you pin something. |  |
-| [Remove ads, telemetry & restrictions](#remove-ads-telemetry--restrictions-sk-tech-tv) | Removes ads, tracking, and forced updates, and keeps channels working after patching. | • Remove push notifications<br>• Bypass update & force-update screen<br>• Bypass root & sniffer checks<br>• Strip native & telemetry bloat<br>• Disable WebActivity (potential ad surface) |
+| [Keep playback controls hidden](#keep-playback-controls-hidden) | Controls stay hidden when a stream opens or the player switches to fullscreen. Still reachable by remote. Experimental: works, but untested on a device. Off by default. |  |
+| [Pin favourite categories](#pin-favourite-categories) | Long-press a category to pin it above the rest; long-press a pinned one to reorder it. The order survives restarts and reloads. Experimental, and it needs the bundled playfy extension. Off by default. |  |
+| [Remove ads and telemetry](#remove-ads-and-telemetry) | Removes ads, tracking, and forced updates, and keeps channels working after patching. | • Remove push notifications<br>• Bypass update & force-update screen<br>• Bypass root & sniffer checks<br>• Strip native & telemetry bloat<br>• Disable WebActivity (potential ad surface)<br>• Show a marquee in the player<br>• Marquee wording |
 
 </details>
 

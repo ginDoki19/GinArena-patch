@@ -1,3 +1,9 @@
+## [2.15.1-dev.1](https://github.com/ginDoki19/GinArena-patch/compare/v2.15.0...v2.15.1-dev.1) (2026-11-30)
+
+### 🐛 Bug Fixes
+
+* unique anchors for duplicate patch names across apps ([b97efb5](https://github.com/ginDoki19/GinArena-patch/commit/b97efb53de2f3b7a89abeea4adbc1341408f2725)), closes [#hide-playback-controls-at-stream-open-cricfy-tv](https://github.com/ginDoki19/GinArena-patch/issues/hide-playback-controls-at-stream-open-cricfy-tv)
+
 ## [2.15.0](https://github.com/ginDoki19/GinArena-patch/compare/v2.14.0...v2.15.0) (2026-11-29)
 
 ### ✨ New Features
