@@ -38,7 +38,7 @@
 The bundle summary below is refreshed automatically by the release workflow.
 
 <!-- PATCHES_START -->
-> **[v2.16.0](https://github.com/ginDoki19/GinArena-patch/releases/tag/v2.16.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;46 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-2.16.0.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v2.16.0/patches-2.16.0.mpp)**
+> **[v2.17.0-dev.1](https://github.com/ginDoki19/GinArena-patch/releases/tag/v2.17.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;48 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-2.17.0-dev.1.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v2.17.0-dev.1/patches-2.17.0-dev.1.mpp)**
 <details>
 <summary>📦 1DM&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
@@ -243,6 +243,23 @@ The bundle summary below is refreshed automatically by the release workflow.
 | [Keep playback controls hidden](#keep-playback-controls-hidden) | Controls stay hidden when a stream opens or the player switches to fullscreen. Still reachable by remote. Experimental: works, but untested on a device. Off by default. |  |
 | [Pin favourite categories](#pin-favourite-categories) | Long-press a category to pin it above the rest; long-press a pinned one to reorder it. The order survives restarts and reloads. Experimental, and it needs the bundled playfy extension. Off by default. |  |
 | [Remove ads and telemetry](#remove-ads-and-telemetry) | Removes ads, tracking, and forced updates, and keeps channels working after patching. | • Remove push notifications<br>• Bypass update & force-update screen<br>• Bypass root & sniffer checks<br>• Strip native & telemetry bloat<br>• Disable WebActivity (potential ad surface)<br>• Show a marquee in the player<br>• Marquee wording |
+
+</details>
+
+<details>
+<summary>📦 Quick Rename&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 7.3 |
+| :---: |
+| APKCube bundles (armeabi-v7a 32-bit & arm64-v8a 64-bit), build 73 — dex byte-identical across ABIs (verified af9bde46/f71c0100) |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Neutralize Quick Rename Pairip license check](#neutralize-quick-rename-pairip-license-check) | No-ops the Pairip Play licence check and kills every exit path (paywall/error doors, System.exit action, 30-scheduled shutdown) so the re-signed build boots and runs. Mirrors the audited community PairIP bypass. |  |
+| [Unlock Quick Rename Pro](#unlock-quick-rename-pro) | Forces the DataStore-backed Pro entitlement flow (pro_owned \|\| reviewer_pro) to always resolve true, unlocking Smart Rename and every Pro-gated feature without touching the billing stack. |  |
 
 </details>
 

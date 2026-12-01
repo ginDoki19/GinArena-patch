@@ -1,3 +1,9 @@
+## [2.17.0-dev.1](https://github.com/ginDoki19/GinArena-patch/compare/v2.16.0...v2.17.0-dev.1) (2026-12-01)
+
+### ✨ New Features
+
+* add Quick Rename 7.3 support (Pro unlock + Pairip license neutralize, 32/64-bit) ([c8358e5](https://github.com/ginDoki19/GinArena-patch/commit/c8358e587922d6820230f178b2b1ed3708d223db))
+
 ## [2.16.0](https://github.com/ginDoki19/GinArena-patch/compare/v2.15.1...v2.16.0) (2026-11-30)
 
 ### 🐛 Bug Fixes
