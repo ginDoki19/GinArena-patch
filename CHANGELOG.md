@@ -1,3 +1,9 @@
+## [2.18.0-dev.1](https://github.com/ginDoki19/GinArena-patch/compare/v2.17.0...v2.18.0-dev.1) (2026-12-03)
+
+### ✨ New Features
+
+* normalise patch names across the six TV apps ([9e3fb75](https://github.com/ginDoki19/GinArena-patch/commit/9e3fb75d8da7090e93b37b6a2c3806984ed137c7))
+
 ## [2.17.0](https://github.com/ginDoki19/GinArena-patch/compare/v2.16.0...v2.17.0) (2026-12-03)
 
 ### 🐛 Bug Fixes
