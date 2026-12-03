@@ -157,6 +157,11 @@ val optimizeColdStartAndBatteryPatch = bytecodePatch(
 
         val startupMatch = MainStartupTaskDoInBackgroundFingerprint.matchAll(1..1).first()
         val startupClass = startupMatch.classDef
+
+        // Idempotent: this patch adds the deferred-intent field below, so its presence means the
+        // work is done. Re-running the bundle over its own output is a normal workflow, and the
+        // rewritten launcher instruction can no longer match the stock shape.
+        if (startupClass.fields.any { it.name == DEFERRED_INTENT_FIELD_NAME }) return@execute
         val mainActivityField = startupMatch.originalClassDef.fields
             .singleOrNull { it.type == MAIN_ACTIVITY }
             ?.toSmali()

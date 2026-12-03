@@ -299,6 +299,10 @@ val removeAdsPatch = bytecodePatch(
             initApp.getInstruction(idx).opcode == Opcode.IGET_BOOLEAN &&
                 initApp.getInstruction(idx + 1).opcode == Opcode.IF_NEZ
         }
+        // Idempotent: the rewrite just below replaces each gate's IGET_BOOLEAN with const/4 0x1,
+        // destroying the IGET_BOOLEAN + IF_NEZ pair this filter looks for. Finding none therefore
+        // means the work is already done: no-op instead of aborting on our own output.
+        if (initAppGates.isEmpty()) return@execute
         if (initAppGates.size != 2) {
             throw PatchException("Expected 2 boolean gates (InstallReferrer + BannerManager) in $initApp, found ${initAppGates.size}")
         }
