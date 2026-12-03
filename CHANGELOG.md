@@ -1,3 +1,9 @@
+## [2.18.0-dev.2](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0-dev.1...v2.18.0-dev.2) (2026-12-03)
+
+### 🐛 Bug Fixes
+
+* regenerate README for the renamed patches ([81df82f](https://github.com/ginDoki19/GinArena-patch/commit/81df82f1668f7976e971d97a2eb07431e5bbe8b9))
+
 ## [2.18.0-dev.1](https://github.com/ginDoki19/GinArena-patch/compare/v2.17.0...v2.18.0-dev.1) (2026-12-03)
 
 ### ✨ New Features
