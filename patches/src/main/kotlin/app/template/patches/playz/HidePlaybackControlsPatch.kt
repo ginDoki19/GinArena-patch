@@ -1,17 +1,18 @@
 package app.template.patches.playz
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.patch.resourcePatch
-import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
+import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.resourcePatch
+import app.template.patches.shared.Constants.COMPATIBILITY_PLAYZ_TV
+import app.template.patches.shared.patching.ALREADY_PATCHED_HINT
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OffsetInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import app.template.patches.shared.Constants.COMPATIBILITY_PLAYZ_TV
 import org.w3c.dom.Element
 
 /** Experimental: suppress Media3 automatic controller display in the main player only. */
@@ -33,7 +34,7 @@ private val startupControllerPolicy = resourcePatch() {
             val view = views.single()
             check(view.getAttributeNS(appNs, "controller_layout_id") == "@layout/player_controller" &&
                   view.getAttributeNS(appNs, "auto_show") == "true") {
-                "Unexpected main-player controller layout or auto_show; refusing to patch."
+                "Unexpected main-player controller layout or auto_show; refusing to patch. " + ALREADY_PATCHED_HINT
             }
             view.setAttributeNS(appNs, "app:auto_show", "false")
         }

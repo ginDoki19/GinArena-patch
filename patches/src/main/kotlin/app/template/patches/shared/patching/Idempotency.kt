@@ -10,6 +10,17 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 /**
+ * A message that explains a re-apply refusal, whatever form the refusal took.
+ *
+ * Patches here refuse a second run in four different ways, and three of them say something a user
+ * cannot act on: "Failed to match the fingerprint", or a complaint about a layout that is only
+ * unexpected because *this patch* changed it. A shared vocabulary makes the cause obvious.
+ */
+internal const val ALREADY_PATCHED_HINT =
+    "If this APK was patched before, that is the cause: patch the stock APK instead. " +
+        "Re-applying a patch that is already present is refused rather than doubled."
+
+/**
  * Refuses to patch an APK that already carries this patch.
  *
  * The pin/arrange patch inserts hooks at fixed offsets, so it cannot tell an unpatched method from

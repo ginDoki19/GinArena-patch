@@ -5,6 +5,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.template.patches.shared.Constants.COMPATIBILITY_PLAYZ_TV
+import app.template.patches.shared.patching.ALREADY_PATCHED_HINT
 import app.template.patches.shared.patching.replaceWithCleanBody
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -23,7 +24,18 @@ val playzRemoveAdsAndPopupsPatch = bytecodePatch(
     execute {
         // Resolve every target before mutating any class. Several Px methods live in one class,
         // so obtain all method objects first, then replace bodies one by one.
-        val pxClass = PlayZPxClinitFingerprint.classDef
+        // On an already-patched APK, Px.<clinit> has been replaced with "return-void", so this
+        // fingerprint no longer matches and resolution throws a bare
+        // "Failed to match the fingerprint: <Fingerprint@hash>", which tells the user nothing.
+        // Re-word that one failure only; every other cause keeps its original exception.
+        val pxClass = try {
+            PlayZPxClinitFingerprint.classDef
+        } catch (e: Exception) {
+            throw IllegalStateException(
+                "Could not locate the Px entry point this patch rewrites. " + ALREADY_PATCHED_HINT,
+                e,
+            )
+        }
         val pxClinit = PlayZPxClinitFingerprint.method
         val pxCheck = PlayZPxCheckFingerprint.method
         val pxApp = PlayZPxAppFingerprint.method
