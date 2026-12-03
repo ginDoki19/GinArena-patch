@@ -1,3 +1,10 @@
+## [2.18.0-dev.3](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0-dev.2...v2.18.0-dev.3) (2026-12-03)
+
+### 🐛 Bug Fixes
+
+* make every patch a no-op when it has already been applied ([03f70dc](https://github.com/ginDoki19/GinArena-patch/commit/03f70dc4a410b417dbbf495588f1f543dfebe6d8))
+* **playz:** make every re-apply refusal say what went wrong ([439a1e7](https://github.com/ginDoki19/GinArena-patch/commit/439a1e75f7aab397ba9d1df2c8bed41720d86282))
+
 ## [2.18.0-dev.2](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0-dev.1...v2.18.0-dev.2) (2026-12-03)
 
 ### 🐛 Bug Fixes
