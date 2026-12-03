@@ -33,8 +33,12 @@ jobs:
   validate:
     name: Strict-validate streaming patches
     runs-on: ubuntu-latest
+    # settings.gradle.kts resolves plugins from maven.pkg.github.com/MorpheApp/registry with
+    # GITHUB_TOKEN. Without packages:read AND the token in env, :patches:buildAndroid fails
+    # with a dependency-resolution error. Both green workflows in this repo do exactly this.
     permissions:
       contents: read
+      packages: read
     strategy:
       fail-fast: false
       matrix:
@@ -87,6 +91,8 @@ jobs:
           java-version: '21'
 
       - name: Build patch bundle
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./gradlew :patches:buildAndroid --no-daemon
 
       - name: Download and verify stock APK
@@ -183,7 +189,7 @@ jobs:
 
       - name: Upload results
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@v4
         with:
           name: validate-${{ matrix.app }}
           path: |
