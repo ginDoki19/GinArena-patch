@@ -4,14 +4,10 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.template.patches.shared.Constants.COMPATIBILITY_PLAYZ_TV
+import app.template.patches.shared.patching.replaceWithCleanBody
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 
 /** DEX access-flag bit for `native`; a method given a Java body must not keep it. */
 private const val NATIVE_ACCESS_FLAG = 0x0100
@@ -209,28 +205,3 @@ val playzRemoveAdsAndPopupsPatch = bytecodePatch(
     }
 }
 
-/**
- * Replaces [this] method inside [owner] with a fresh [MutableMethodImplementation] compiled from
- * [smaliBody], cleanly discarding any old `try`/`catch` blocks or `native` flags.
- */
-private fun MutableMethod.replaceWithCleanBody(
-    owner: MutableClass,
-    registerCount: Int,
-    clearFlags: Int = 0,
-    smaliBody: String,
-): MutableMethod {
-    val cleanMethod = ImmutableMethod(
-        definingClass,
-        name,
-        parameters,
-        returnType,
-        accessFlags and clearFlags.inv(),
-        annotations,
-        hiddenApiRestrictions,
-        MutableMethodImplementation(registerCount),
-    ).toMutable()
-    cleanMethod.addInstructions(0, smaliBody.trimIndent())
-    owner.methods.remove(this)
-    owner.methods.add(cleanMethod)
-    return cleanMethod
-}

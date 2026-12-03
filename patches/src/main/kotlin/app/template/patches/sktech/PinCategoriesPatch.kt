@@ -15,6 +15,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import app.template.patches.shared.patching.checkNotAlreadyPatched
 
 /**
  * SK Tech TV 2.8 - pin categories to the top of the Category section, at runtime, from the app.
@@ -62,30 +63,6 @@ private class WriteSite(
     val params: List<CharSequence>,
     val index: Int,
 )
-
-/**
- * Refuse to apply this patch to an APK that already carries it.
- *
- * Every hook below calls into `Pins`, a descriptor that cannot appear in one of these apps before
- * the patch has run. So one match is proof the work is already done - and because the patch writes
- * at a fixed offset in a fixed method, a second run would insert the same call again rather than
- * noticing. That double injection does not break the app (`init` is guarded, `useProfile` is
- * idempotent), but handing out a silently doubled APK is worse than refusing.
- *
- * Applying *different* patches to an already-patched APK is unaffected and stays supported.
- */
-private fun checkNotAlreadyPatched(method: com.android.tools.smali.dexlib2.iface.Method) {
-    val already = method.implementation?.instructions?.any { insn ->
-        (insn as? com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction)
-            ?.reference
-            ?.let { it is com.android.tools.smali.dexlib2.iface.reference.MethodReference && it.definingClass == "L$PINS;" }
-            ?: false
-    } ?: false
-    check(!already) {
-        "This APK already has the category pinning patch applied. Patching it again would insert " +
-            "the same hooks a second time. Patch the stock APK instead, or apply a different patch."
-    }
-}
 
 private fun ReferenceInstruction.methodRef() = reference as? MethodReference
 private fun ReferenceInstruction.fieldRef() = reference as? FieldReference
@@ -182,7 +159,7 @@ val pinCategoriesPatch = bytecodePatch(
         // Applying DIFFERENT patches to an already-patched APK is fine and stays supported; only
         // re-applying THIS one is refused.
         val onCreate = SkTechAppCreateFingerprint.method
-        checkNotAlreadyPatched(onCreate)
+        checkNotAlreadyPatched(onCreate, PINS)
 
         // ---- 1. tell the extension which app it is inside ---------------------------------
         //
