@@ -14,7 +14,7 @@ private const val NATIVE_ACCESS_FLAG = 0x0100
 
 @Suppress("unused")
 val playzRemoveAdsAndPopupsPatch = bytecodePatch(
-    name = "Remove ads, popups & restrictions",
+    name = "Remove ads & restrictions",
     description = "Removes ads and promo popups, and keeps channels working after patching.",
     default = true,
 ) {

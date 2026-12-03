@@ -36,7 +36,7 @@ private const val AES_IV = "d2WT1lR4ckEvUsdk"         // 16 bytes, second native
 
 @Suppress("unused")
 val removeAdsTelemetryAndRestrictionsPatch = bytecodePatch(
-    name = "Remove ads and telemetry",
+    name = "Remove ads & restrictions",
     description = "Removes ads, tracking, and forced updates, and keeps channels working after patching.",
     default = true,
 ) {

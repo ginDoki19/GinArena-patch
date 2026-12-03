@@ -23,7 +23,7 @@ import com.android.tools.smali.dexlib2.immutable.reference.ImmutableStringRefere
 
 @Suppress("unused")
 val removeAdsTelemetryAndRestrictionsPatch = bytecodePatch(
-    name = "Remove ads, telemetry & restrictions",
+    name = "Remove ads & restrictions",
     description = "Removes ads, promo popups, and tracking, and keeps channels working after patching.",
     default = true,
 ) {

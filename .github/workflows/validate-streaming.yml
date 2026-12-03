@@ -175,6 +175,27 @@ jobs:
             || { echo "::error::$FAILED patch(es) failed"; jq '.failedPatches' /tmp/validate/all.json; exit 1; }
           jq -r '.appliedPatches[]' /tmp/validate/all.json | sed 's/^/  applied: /'
 
+            # A -e name that matches no patch is SILENTLY IGNORED by Morphe: no warning, exit 0.
+            # Counting is not enough to catch it: the patcher also applies every default=true
+            # patch, so a dropped name can be masked by the defaults padding the applied count.
+            # (Proven: asking for 1 stale + 1 valid name still applied 4 because of defaults.)
+            # The only reliable test is set membership: every requested name must appear.
+            MISSING=0
+            for want in "${ARGS[@]}"; do
+              name="${want#-e=}"
+              if ! jq -e --arg n "$name" '.appliedPatches | index($n) != null' /tmp/validate/all.json >/dev/null; then
+                echo "::error::requested patch did not apply (name not recognised): $name"
+                MISSING=1
+              fi
+            done
+            if [ "$MISSING" -ne 0 ]; then
+              echo "  requested:"; printf '    %s\n' "${ARGS[@]}"
+              echo "  applied:";   jq -r '.appliedPatches[]' /tmp/validate/all.json | sed 's/^/    /'
+              echo "  A rename that was not mirrored into patches-list.json looks exactly like this."
+              exit 1
+            fi
+            echo "all ${#ARGS[@]} requested patches applied"
+
       # Explicit assertion that the shared extension resolved, since it is the most fragile link.
       - name: Assert extension resolved
         run: |

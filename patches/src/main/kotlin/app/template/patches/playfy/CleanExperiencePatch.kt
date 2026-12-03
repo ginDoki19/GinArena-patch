@@ -38,7 +38,7 @@ private const val FALLBACK_IV = "QC4a1NX)XXEHQ1bf"
 
 @Suppress("unused")
 val removeAdsTelemetryAndRestrictionsPatch = bytecodePatch(
-    name = "Remove ads, telemetry & restrictions",
+    name = "Remove ads & restrictions",
     description = "Removes ads and tracking, and hides the player app logo.",
     default = true,
 ) {

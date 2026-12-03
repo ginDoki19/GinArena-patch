@@ -194,7 +194,7 @@ private object TelegramLayout : Fingerprint(definingClass = "Lb33;", name = "onC
 
 @Suppress("unused")
 val removeCrexifyConfiguredAds = bytecodePatch(
-    name = "Remove configured startup and banner ads",
+    name = "Remove ads & restrictions",
     description = "Suppresses configured startup/banner ads, the Telegram prompt and message ticker.",
     default = true,
 ) {

@@ -64,10 +64,10 @@ private object MainPlayerHide : Fingerprint(
 
 @Suppress("unused")
 val hidePlaybackControlsPatch = bytecodePatch(
-    name = "Keep playback controls hidden",
+    name = "Hide playback controls at stream open",
     description = "Controls stay hidden when a stream opens or the player switches to fullscreen. " +
         "Still reachable by remote. Experimental: works, but untested on a device. Off by default.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(COMPATIBILITY_SK_TECH_TV)
     dependsOn(startupControllerPolicy)

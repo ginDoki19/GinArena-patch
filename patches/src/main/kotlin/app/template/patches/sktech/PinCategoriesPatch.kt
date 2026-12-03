@@ -132,7 +132,7 @@ private object SkTechCategoryAdapterInitFingerprint : Fingerprint(
 
 @Suppress("unused")
 val pinCategoriesPatch = bytecodePatch(
-    name = "Pin favourite categories",
+    name = "Pin favourite categories to the top",
     description = "Long-press a category to pin it above the rest; long-press a pinned one to " +
         "reorder it. The order survives restarts and reloads. Experimental, and it needs the " +
         "bundled playfy extension. Off by default.",

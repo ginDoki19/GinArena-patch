@@ -202,7 +202,7 @@
     },
     {
       "name": "Disable AdGuard Mini analytics",
-      "description": "Forces the crash-reporting and telemetry settings off at the storage layer and neuters the Sentry client, init provider and NDK entry points. Optional — the unlock patch works fine without it.",
+      "description": "Forces the crash-reporting and telemetry settings off at the storage layer and neuters the Sentry client, init provider and NDK entry points. Optional \u2014 the unlock patch works fine without it.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -819,9 +819,9 @@
       "options": []
     },
     {
-      "name": "Keep playback controls hidden",
+      "name": "Hide playback controls at stream open",
       "description": "Controls stay hidden when a stream opens or the player switches to fullscreen. Still reachable by remote. Experimental: works, but untested on a device. Off by default.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -877,7 +877,7 @@
               },
               "isExperimental": false,
               "minSdk": 29,
-              "description": "APKCube bundles (armeabi-v7a 32-bit & arm64-v8a 64-bit), build 73 — dex byte-identical across ABIs (verified af9bde46/f71c0100)"
+              "description": "APKCube bundles (armeabi-v7a 32-bit & arm64-v8a 64-bit), build 73 \u2014 dex byte-identical across ABIs (verified af9bde46/f71c0100)"
             }
           ]
         }
@@ -919,7 +919,7 @@
       "options": []
     },
     {
-      "name": "Pin favourite categories",
+      "name": "Pin favourite categories to the top",
       "description": "Long-press a category to pin it above the rest; long-press a pinned one to reorder it. The order survives restarts and reloads. Experimental, and it needs the bundled playfy extension. Off by default.",
       "default": false,
       "category": null,
@@ -1294,7 +1294,7 @@
       "options": []
     },
     {
-      "name": "Remove ads and telemetry",
+      "name": "Remove ads & restrictions",
       "description": "Removes ads, tracking, and forced updates, and keeps channels working after patching.",
       "default": true,
       "category": null,
@@ -1338,7 +1338,7 @@
         {
           "key": "bypassUpdateGate",
           "title": "Bypass update & force-update screen",
-          "description": "Skips forced update screens. With this on the app never updates itself — re-patch a newer stock version to update.",
+          "description": "Skips forced update screens. With this on the app never updates itself \u2014 re-patch a newer stock version to update.",
           "required": false,
           "type": "kotlin.Boolean",
           "default": true,
@@ -1392,7 +1392,7 @@
       ]
     },
     {
-      "name": "Remove ads, popups & restrictions",
+      "name": "Remove ads & restrictions",
       "description": "Removes ads and promo popups, and keeps channels working after patching.",
       "default": true,
       "category": null,
@@ -1426,7 +1426,7 @@
       "options": []
     },
     {
-      "name": "Remove ads, proxy & restrictions",
+      "name": "Remove ads & restrictions",
       "description": "Stops background bandwidth sharing, removes ads, and hides the player app logo on 7.5.",
       "default": true,
       "category": null,
@@ -1506,7 +1506,7 @@
       ]
     },
     {
-      "name": "Remove ads, telemetry & restrictions",
+      "name": "Remove ads & restrictions",
       "description": "Removes ads, promo popups, and tracking, and keeps channels working after patching.",
       "default": true,
       "category": null,
@@ -1586,7 +1586,7 @@
       ]
     },
     {
-      "name": "Remove ads, telemetry & restrictions",
+      "name": "Remove ads & restrictions",
       "description": "Removes ads and tracking, and hides the player app logo.",
       "default": true,
       "category": null,
@@ -1630,7 +1630,7 @@
         {
           "key": "bypassUpdateGate",
           "title": "Bypass update & force-update screen",
-          "description": "Skips forced update screens. With this on the app never updates itself — re-patch a newer stock version to update.",
+          "description": "Skips forced update screens. With this on the app never updates itself \u2014 re-patch a newer stock version to update.",
           "required": false,
           "type": "kotlin.Boolean",
           "default": true,
@@ -1701,7 +1701,7 @@
       "options": []
     },
     {
-      "name": "Remove configured startup and banner ads",
+      "name": "Remove ads & restrictions",
       "description": "Suppresses configured startup/banner ads, the Telegram prompt and message ticker.",
       "default": true,
       "category": null,
@@ -1860,7 +1860,7 @@
     },
     {
       "name": "Spoof Xodo APK signature",
-      "description": "Hooks PackageManager so every signature query observes Xodo's original certificate (bytecode-only replica of the mod's ApkSignatureKillerEx, no dex additions). Optional — the Pro unlock works without it on 11.4.0.",
+      "description": "Hooks PackageManager so every signature query observes Xodo's original certificate (bytecode-only replica of the mod's ApkSignatureKillerEx, no dex additions). Optional \u2014 the Pro unlock works without it on 11.4.0.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -1883,7 +1883,7 @@
               },
               "isExperimental": false,
               "minSdk": 24,
-              "description": "Standalone APK, Android 7+ — two per-ABI builds: armeabi-v7a 32-bit (build 111040001) & arm64-v8a 64-bit (build 211040001)"
+              "description": "Standalone APK, Android 7+ \u2014 two per-ABI builds: armeabi-v7a 32-bit (build 111040001) & arm64-v8a 64-bit (build 211040001)"
             }
           ]
         }
@@ -1995,7 +1995,7 @@
               },
               "isExperimental": false,
               "minSdk": 29,
-              "description": "APKCube bundles (armeabi-v7a 32-bit & arm64-v8a 64-bit), build 73 — dex byte-identical across ABIs (verified af9bde46/f71c0100)"
+              "description": "APKCube bundles (armeabi-v7a 32-bit & arm64-v8a 64-bit), build 73 \u2014 dex byte-identical across ABIs (verified af9bde46/f71c0100)"
             }
           ]
         }
@@ -2027,7 +2027,7 @@
               },
               "isExperimental": false,
               "minSdk": 24,
-              "description": "Standalone APK, Android 7+ — two per-ABI builds: armeabi-v7a 32-bit (build 111040001) & arm64-v8a 64-bit (build 211040001)"
+              "description": "Standalone APK, Android 7+ \u2014 two per-ABI builds: armeabi-v7a 32-bit (build 111040001) & arm64-v8a 64-bit (build 211040001)"
             }
           ]
         }
