@@ -14,7 +14,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import app.template.patches.shared.patching.checkNotAlreadyPatched
+import app.template.patches.shared.patching.alreadyPatched
 import app.template.patches.shared.patching.receiverRegisterOf
 
 /**
@@ -146,17 +146,11 @@ val pinCategoriesPatch = bytecodePatch(
                 packageMetadata.versionCode == "10"
         ) { "Unsupported CricZ TV build for the category pinning patch." }
 
-        // ---- 0. refuse a second application -----------------------------------------------
-        // This patch inserts at a fixed offset, so it cannot tell an unpatched method from one it
-        // has already patched: running it twice would inject CRICZ twice into the same method and
-        // put two copies of the extension in the APK. Nothing breaks at runtime - `init` is
-        // guarded and `useProfile` is idempotent - but a silently doubled APK is not something to
-        // hand out. The hook call is the evidence: it only exists if this patch (or a bundle
-        // carrying it) has already run. Refuse loudly instead.
-        //
-        // Applying DIFFERENT patches to an already-patched APK is fine and stays supported; only
-        // re-applying THIS one is refused.
-        checkNotAlreadyPatched(CricZAppCreateFingerprint.method, PINS)
+        // ---- 0. no-op on a second application ---------------------------------------------
+          // Re-running a bundle over its own output, and adding one patch to an already-patched
+          // APK, are both normal workflows: neither should abort over work that is already done.
+          // The hook call is the evidence that this patch has run here before.
+        if (alreadyPatched(CricZAppCreateFingerprint.method, PINS)) return@execute
 
         // ---- 1. which app this is --------------------------------------------------------
         // App.onCreate declares two registers; this writes neither of them.

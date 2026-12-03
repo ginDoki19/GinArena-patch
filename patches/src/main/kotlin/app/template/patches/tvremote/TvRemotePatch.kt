@@ -291,6 +291,11 @@ private val crexifyShow=Fingerprint(definingClass="Landroidx/media3/ui/PlayerVie
 
 private fun BytecodePatchContext.applyRemote(s: Spec, start: Fingerprint, show: Fingerprint, toggle: Fingerprint) {
     val owner=start.classDef
+    // Idempotent on purpose: this patch adds the ginTv* helpers and their call sites, so if the
+    // helpers are already there the work is done and every shape check below would fail on our own
+    // output. Re-patching an APK to add a *different* patch is the normal workflow, and the bundle
+    // re-enables every default patch on each run, so this must no-op rather than abort the run.
+    if (owner.methods.any { it.name.startsWith("ginTv") }) return@applyRemote
     val m=start.method
     val xs=m.instructions.toList()
     if(s.count!=0) check(xs.size==s.count) { "Unexpected stream method size" }

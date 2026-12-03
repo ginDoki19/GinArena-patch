@@ -7,6 +7,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.template.patches.shared.Constants.COMPATIBILITY_CRICZ_TV
+import app.template.patches.shared.patching.apkAlreadyPatched
 import app.template.patches.shared.patching.replaceWithCleanBody
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -39,6 +40,12 @@ val removeAdsTelemetryAndRestrictionsPatch = bytecodePatch(
     stripNativeAndTelemetryBloatOption()
 
     execute {
+        // Re-running this patch on an APK it already cleaned up is a no-op, not a failure.
+        // Re-patching an output to add a *different* patch is a supported workflow, and the bundle
+        // re-enables every default patch each time, so this patch runs again. Without this guard the
+        // anchor below no longer matches and the whole run aborts with a bare fingerprint error,
+        // taking the patch the user actually asked for down with it.
+        if (apkAlreadyPatched("Lcom/pro/cricztv/utils/DataHelper;")) return@execute
         // ====================================================================
         // 1. Replace Native Signature-Locked `DataHelper.MyApp` in Pure Java
         // ====================================================================

@@ -45,10 +45,14 @@ private val startupControllerPolicy = resourcePatch() {
         )
         found.first.use {
             val view = found.second
-            check(matchesRef(view.getAttributeNS(appNs, "controller_layout_id"), controllerLayoutRefs) &&
-                  view.getAttributeNS(appNs, "auto_show") == "true") {
-                "Unexpected main-player controller layout or auto_show; refusing to patch."
+            // `auto_show` is this patch's own output flag, so "already false" is the re-patch
+            // marker: a no-op rather than a refusal. Re-patching an output to add a different
+            // patch is a supported workflow, and the bundle re-runs every default patch on it.
+            // Only the layout is a genuine invariant worth refusing over.
+            check(matchesRef(view.getAttributeNS(appNs, "controller_layout_id"), controllerLayoutRefs)) {
+                "Unexpected main-player controller layout; refusing to patch."
             }
+            if (view.getAttributeNS(appNs, "auto_show") != "true") return@use
             view.setAttributeNS(appNs, "app:auto_show", "false")
         }
     }
@@ -82,6 +86,11 @@ val hidePlaybackControlsPatch = bytecodePatch(
               hide[3].opcode == Opcode.RETURN_VOID) { "Unexpected PlayerView hide implementation; refusing to patch." }
         val toggle = FullscreenToggle.method
         val insns = toggle.instructions.toList()
+        // This patch is what puts PlayerView.b() calls in this method and stock has none, so finding
+        // one means the work is already done. No-op rather than abort: re-patching an output to add
+        // another patch is the normal workflow, and the bundle re-enables every default patch.
+        if (insns.any { (it as? ReferenceInstruction)?.reference.let { r ->
+                r is MethodReference && r.definingClass == "Landroidx/media3/ui/PlayerView;" && r.name == "b" } }) return@execute
         // 2.8 added one `invoke-static` per branch (`sc.b.A` / `sc.b.p`, the TV/phone orientation
         // bookkeeping), which is why this method is 74 instructions now and was 72 in 2.7. The
         // structure below is what the patch actually depends on, so it is checked explicitly

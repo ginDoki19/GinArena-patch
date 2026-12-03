@@ -6,7 +6,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
 import app.template.patches.shared.Constants.COMPATIBILITY_PLAYZ_TV
-import app.template.patches.shared.patching.ALREADY_PATCHED_HINT
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OffsetInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
@@ -32,10 +31,14 @@ private val startupControllerPolicy = resourcePatch() {
             }
             check(views.size == 1) { "Expected one main PlayerView; found ${views.size}." }
             val view = views.single()
-            check(view.getAttributeNS(appNs, "controller_layout_id") == "@layout/player_controller" &&
-                  view.getAttributeNS(appNs, "auto_show") == "true") {
-                "Unexpected main-player controller layout or auto_show; refusing to patch. " + ALREADY_PATCHED_HINT
+            // `auto_show` is this patch's own output flag, so "already false" is the re-patch
+            // marker: a no-op rather than a refusal. Re-patching an output to add a different
+            // patch is a supported workflow, and the bundle re-runs every default patch on it.
+            // Only the layout is a genuine invariant worth refusing over.
+            check(view.getAttributeNS(appNs, "controller_layout_id") == "@layout/player_controller") {
+                "Unexpected main-player controller layout; refusing to patch."
             }
+            if (view.getAttributeNS(appNs, "auto_show") != "true") return@use
             view.setAttributeNS(appNs, "app:auto_show", "false")
         }
     }
@@ -68,6 +71,11 @@ val hidePlaybackControlsPatch = bytecodePatch(
               hide[3].opcode == Opcode.RETURN_VOID) { "Unexpected PlayerView hide implementation; refusing to patch." }
         val toggle = FullscreenToggle.method
         val insns = toggle.instructions.toList()
+        // This patch is what puts PlayerView.b() calls in this method and stock has none, so finding
+        // one means the work is already done. No-op rather than abort: re-patching an output to add
+        // another patch is the normal workflow, and the bundle re-enables every default patch.
+        if (insns.any { (it as? ReferenceInstruction)?.reference.let { r ->
+                r is MethodReference && r.definingClass == "Landroidx/media3/ui/PlayerView;" && r.name == "b" } }) return@execute
         check(toggle.implementation?.registerCount == 4 && insns.size == 58) { "Unexpected fullscreen toggle." }
         val viewLoads = insns.filter { instruction ->
             val ref = (instruction as? ReferenceInstruction)?.reference as? FieldReference

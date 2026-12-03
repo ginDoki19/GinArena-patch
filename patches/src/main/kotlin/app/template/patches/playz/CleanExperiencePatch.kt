@@ -5,7 +5,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.template.patches.shared.Constants.COMPATIBILITY_PLAYZ_TV
-import app.template.patches.shared.patching.ALREADY_PATCHED_HINT
+import app.template.patches.shared.patching.apkAlreadyPatched
 import app.template.patches.shared.patching.replaceWithCleanBody
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -22,20 +22,15 @@ val playzRemoveAdsAndPopupsPatch = bytecodePatch(
     compatibleWith(COMPATIBILITY_PLAYZ_TV)
 
     execute {
+        // Re-running this patch on an APK it already cleaned up is a no-op, not a failure.
+        // Re-patching an output to add a *different* patch is a supported workflow, and the bundle
+        // re-enables every default patch each time, so this patch runs again. Without this guard the
+        // anchor below no longer matches and the whole run aborts with a bare fingerprint error,
+        // taking the patch the user actually asked for down with it.
+        if (apkAlreadyPatched(PLAYZ_DATA_HELPER_CLASS)) return@execute
         // Resolve every target before mutating any class. Several Px methods live in one class,
         // so obtain all method objects first, then replace bodies one by one.
-        // On an already-patched APK, Px.<clinit> has been replaced with "return-void", so this
-        // fingerprint no longer matches and resolution throws a bare
-        // "Failed to match the fingerprint: <Fingerprint@hash>", which tells the user nothing.
-        // Re-word that one failure only; every other cause keeps its original exception.
-        val pxClass = try {
-            PlayZPxClinitFingerprint.classDef
-        } catch (e: Exception) {
-            throw IllegalStateException(
-                "Could not locate the Px entry point this patch rewrites. " + ALREADY_PATCHED_HINT,
-                e,
-            )
-        }
+        val pxClass = PlayZPxClinitFingerprint.classDef
         val pxClinit = PlayZPxClinitFingerprint.method
         val pxCheck = PlayZPxCheckFingerprint.method
         val pxApp = PlayZPxAppFingerprint.method

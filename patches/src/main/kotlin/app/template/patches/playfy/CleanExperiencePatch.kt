@@ -7,6 +7,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.template.patches.shared.Constants.COMPATIBILITY_PLAYFY_TV
+import app.template.patches.shared.patching.apkAlreadyPatched
 import app.template.patches.shared.patching.replaceWithCleanBody
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -54,6 +55,11 @@ val removeAdsTelemetryAndRestrictionsPatch = bytecodePatch(
     stripNativeAndTelemetryBloatOption()
 
     execute {
+        // Re-running this patch on an APK it already cleaned up is a no-op, not a failure.
+        // Re-patching an output to add a *different* patch is a supported workflow, and the bundle
+        // re-enables every default patch each time, so this patch runs again. Once the native load
+        // block is gone the fingerprint below cannot match, which would abort the whole run.
+        if (apkAlreadyPatched(PLAYFY_NINTYMIN_CLASS)) return@execute
         // Pre-resolve every fingerprint against classes that will be mutated
         // below, before touching any of them.
         val nintyMinClass = NintyMinClinitFingerprint.classDef

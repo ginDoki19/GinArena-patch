@@ -92,6 +92,12 @@ private val crexifySigningCompatibility = bytecodePatch {
         val startup = HelloCheck.method
         val decoder = HelloDecode.method
         val encoder = HelloEncode.method
+        // Re-patching an output must no-op, not abort. After this patch has run, <clinit> no longer
+        // loads native-lib and the bridge methods are no longer native, so the shape check below
+        // would fail on work that is already done.
+        val bridgeAlreadyPorted = clinit.none { i -> str(i) == "native-lib" } ||
+            listOf(startup, decoder, encoder).any { it.accessFlags and 0x0100 == 0 }
+        if (bridgeAlreadyPorted) return@execute
         check(clinit.size == 3 && clinit[0].opcode == Opcode.CONST_STRING && str(clinit[0]) == "native-lib" &&
             clinit[1].opcode == Opcode.INVOKE_STATIC && method(clinit[1])?.definingClass == "Ljava/lang/System;" && method(clinit[1])?.name == "loadLibrary" && clinit[2].opcode == Opcode.RETURN_VOID &&
             listOf(startup, decoder, encoder).all { it.accessFlags and 0x0108 == 0x0108 && it.implementation == null }) { "Unexpected CrexiFy native bridge." }
@@ -175,6 +181,9 @@ private val promoMessageViews = resourcePatch {
                 val matches = (0 until cards.length).map { cards.item(it) as Element }.filter { it.getAttributeNS(androidNs, "id") == "@id/message_card" }
                 check(matches.size == 1) { "Expected one message card in $path." }
                 val card = matches.single()
+                // `visibility` is what this patch writes, so a value already there means the work
+                // is done: no-op rather than abort when the bundle re-runs over its own output.
+                if (card.hasAttributeNS(androidNs, "visibility")) return@use
                 check(!card.hasAttributeNS(androidNs, "visibility") && card.getElementsByTagName("TextView").length == 1 &&
                     (card.getElementsByTagName("TextView").item(0) as Element).getAttributeNS(androidNs, "id") == "@id/message_txt") { "Unexpected message card in $path." }
                 card.setAttributeNS(androidNs, "android:visibility", "gone")
@@ -204,6 +213,9 @@ val removeCrexifyConfiguredAds = bytecodePatch(
         check(packageMetadata.packageName == "com.crexify.tv" && packageMetadata.versionName == "4.5" && packageMetadata.versionCode == "12") { "Unsupported CrexiFy version." }
         val prompt = TelegramPrompt.method
         val promptInsns = prompt.instructions.toList()
+        // This patch replaces the prompt body with `return-void`, so a one-instruction body means the
+        // work is already done: no-op rather than abort when the bundle re-runs over its own output.
+        if (promptInsns.size == 1 && promptInsns[0].opcode == Opcode.RETURN_VOID) return@execute
         val dialogLayout = TelegramLayout.method.instructions.toList()
         check(prompt.accessFlags and 0x8 == 0x8 && prompt.implementation?.registerCount == 6 && promptInsns.size == 27 &&
             promptInsns[2].opcode == Opcode.CONST_STRING && str(promptInsns[2]) == "tg_dialog" &&
@@ -248,7 +260,10 @@ private val startupPolicy = resourcePatch {
             val views = (0 until nodes.length).map { nodes.item(it) as Element }.filter { it.getAttributeNS(androidNs, "id") == "@id/player_view" }
             check(views.size == 1) { "Expected exactly one main player." }
             val view = views.single()
-            check(view.getAttributeNS(appNs, "controller_layout_id") == "@layout/player_controller" && view.getAttributeNS(appNs, "auto_show") == "true") { "Unexpected main player layout." }
+            // `auto_show` is this patch's own output flag, so "already false" is the re-patch
+            // marker: a no-op rather than a refusal. Only the layout is a real invariant.
+            check(view.getAttributeNS(appNs, "controller_layout_id") == "@layout/player_controller") { "Unexpected main player layout." }
+            if (view.getAttributeNS(appNs, "auto_show") != "true") return@use
             view.setAttributeNS(appNs, "app:auto_show", "false")
         }
     }
@@ -272,6 +287,10 @@ val crexifyPlaybackControls = bytecodePatch(
               call?.definingClass == "Lg62;" && call.name == "f" && call.returnType == "V" && call.parameterTypes.isEmpty() &&
               h[3].opcode == Opcode.RETURN_VOID) { "Unexpected native controller hide method." }
         val m = Fullscreen.method; val xs = m.instructions.toList()
+        // This patch is what puts PlayerView.b() calls in this method and stock has none, so
+        // finding one means the work is already done. No-op rather than abort: re-patching an
+        // output to add another patch is the normal workflow.
+        if (xs.any { x -> method(x)?.let { it.definingClass == "Landroidx/media3/ui/PlayerView;" && it.name == "b" } == true }) return@execute
         check(m.implementation?.registerCount == 4 && xs.size == 58) { "Unexpected fullscreen toggle." }
         val state = field(xs[0])
         check(xs[0].opcode == Opcode.IGET_BOOLEAN && state?.definingClass == "Lcom/crexify/tv/activities/PlayerActivity;" && state.name == "o0" && state.type == "Z" && a(xs[0]) == 0 && b(xs[0]) == 3 && xs[2].opcode == Opcode.IF_EQZ && a(xs[2]) == 0) { "Unexpected fullscreen branch." }
