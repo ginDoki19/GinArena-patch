@@ -1,3 +1,9 @@
+## [2.17.0-dev.2](https://github.com/ginDoki19/GinArena-patch/compare/v2.17.0-dev.1...v2.17.0-dev.2) (2026-12-03)
+
+### 🐛 Bug Fixes
+
+* rebuild patch bundle ([d5b8f3f](https://github.com/ginDoki19/GinArena-patch/commit/d5b8f3f1cb7ba3b818e6bc4e14efec7cf0aa4460))
+
 ## [2.17.0-dev.1](https://github.com/ginDoki19/GinArena-patch/compare/v2.16.0...v2.17.0-dev.1) (2026-12-01)
 
 ### ✨ New Features
