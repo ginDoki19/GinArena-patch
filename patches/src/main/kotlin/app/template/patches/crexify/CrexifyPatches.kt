@@ -332,7 +332,7 @@ internal val crexifyPushRemoval = resourcePatch {
 @Suppress("unused")
 val removeCrexifyConfiguredAds = bytecodePatch(
     name = "Remove ads & restrictions",
-    description = "Suppresses configured startup/banner ads, the Telegram prompt and message ticker.",
+    description = "Suppresses configured startup/banner ads, push notifications, the Telegram prompt and message ticker.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_CREXIFY_TV)

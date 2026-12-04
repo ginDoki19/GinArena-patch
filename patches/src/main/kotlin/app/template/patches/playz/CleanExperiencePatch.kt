@@ -110,7 +110,7 @@ internal val playzPushAndManifestPatch = resourcePatch {
 @Suppress("unused")
 val playzRemoveAdsAndPopupsPatch = bytecodePatch(
     name = "Remove ads & restrictions",
-    description = "Removes ads and promo popups, and keeps channels working after patching.",
+    description = "Removes ads, promo popups and push notifications, and keeps channels working after patching.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PLAYZ_TV)

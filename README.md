@@ -166,7 +166,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 | [Hide playback controls at stream open](#hide-playback-controls-at-stream-open-crexify-tv-android-tv) | Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available. |  |
 | [Improve Android TV playback controls](#improve-android-tv-playback-controls-crexify-tv-android-tv) | Helps the Android TV remote reveal native playback controls and focus the seekbar when available. Live streams may not be seekable. |  |
 | [Pin favourite categories to the top](#pin-favourite-categories-to-the-top-crexify-tv-android-tv) | Long-press a category to pin it to the top of the Category list. Long-press a pinned category to reorder it. On Android TV the menu offers Arrange to move several in one go, Move to top, Move left and Move right one place, and Move up and Move down a whole row. On a phone it offers Move left, Move right, Move to top and Unpin, one place at a time. The order you choose is the order you get, and it survives a restart. Nothing moves until you pin something. |  |
-| [Remove ads & restrictions](#remove-ads--restrictions-crexify-tv-android-tv) | Suppresses configured startup/banner ads, the Telegram prompt and message ticker. |  |
+| [Remove ads & restrictions](#remove-ads--restrictions-crexify-tv-android-tv) | Suppresses configured startup/banner ads, push notifications, the Telegram prompt and message ticker. |  |
 
 </details>
 
@@ -223,7 +223,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 | [Hide playback controls at stream open](#hide-playback-controls-at-stream-open-playz-tv-android-tv) | Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available. |  |
 | [Improve Android TV playback controls](#improve-android-tv-playback-controls-playz-tv-android-tv) | Helps the Android TV remote reveal native playback controls and focus the seekbar when available. Live streams may not be seekable. |  |
 | [Pin favourite categories to the top](#pin-favourite-categories-to-the-top-playz-tv-android-tv) | Long-press a category to pin it to the top of the Category list. Long-press a pinned category to reorder it. On Android TV the menu offers Arrange to move several in one go, Move to top, Move left and Move right one place, and Move up and Move down a whole row. On a phone it offers Move left, Move right, Move to top and Unpin, one place at a time. The order you choose is the order you get, and it survives a restart. Nothing moves until you pin something. |  |
-| [Remove ads & restrictions](#remove-ads--restrictions-playz-tv-android-tv) | Removes ads and promo popups, and keeps channels working after patching. |  |
+| [Remove ads & restrictions](#remove-ads--restrictions-playz-tv-android-tv) | Removes ads, promo popups and push notifications, and keeps channels working after patching. |  |
 
 </details>
 
