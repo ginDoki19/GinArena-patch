@@ -1,3 +1,11 @@
+## [2.18.0-dev.10](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0-dev.9...v2.18.0-dev.10) (2026-12-04)
+
+### 🐛 Bug Fixes
+
+* **playz:** kill the marquee at its real source, and turn pinning on ([46c2d94](https://github.com/ginDoki19/GinArena-patch/commit/46c2d944622ff2364b8fd925076c80fea3ebf3e2))
+* **playz:** resolve the Context before the frame reuses those registers ([5ef382b](https://github.com/ginDoki19/GinArena-patch/commit/5ef382bf028d80556475636586f54a2ae204f64f))
+* **playz:** the pin profile still named 2.3.1's classes ([984d3a3](https://github.com/ginDoki19/GinArena-patch/commit/984d3a343fd577fe3f177e53ce7002faf3e7b61d))
+
 ## [2.18.0-dev.9](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0-dev.8...v2.18.0-dev.9) (2026-12-04)
 
 ### 🐛 Bug Fixes
