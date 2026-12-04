@@ -210,38 +210,80 @@ val playzRemoveAdsAndPopupsPatch = bytecodePatch(
                       "ProApplication singleton is now `${singleton.name}`; re-check the injection."
                   }
               }
-            parseConfig.addInstructions(
-                returnIdx,
-                """
-                    const-string v1, "no"
-                    iput-object v1, v0, Lyc/a;->h:Ljava/lang/String;
-                    iput-object v1, v0, Lyc/a;->i:Ljava/lang/String;
-                    iput-object v1, v0, Lyc/a;->j:Ljava/lang/String;
-                    iput-object v1, v0, Lyc/a;->k:Ljava/lang/String;
-                    const-string v2, ""
-                    iput-object v2, v0, Lyc/a;->p:Ljava/lang/String;
-                    iput-object v2, v0, Lyc/a;->q:Ljava/lang/String;
-                    const/4 v3, 0x0
-                    iput v3, v0, Lyc/a;->w:I
-                    invoke-static {p1}, Led/f;->k(Landroid/content/Context;)Landroid/content/SharedPreferences${'$'}Editor;
-                    move-result-object v4
-                    const/4 v3, 0x0
-                    const-string v5, "tv_external_ad_enabled"
-                    invoke-interface {v4, v5, v3}, Landroid/content/SharedPreferences${'$'}Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences${'$'}Editor;
-                    move-result-object v4
-                    const-string v5, "external_ad_enabled"
-                    invoke-interface {v4, v5, v3}, Landroid/content/SharedPreferences${'$'}Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences${'$'}Editor;
-                    move-result-object v4
-                    const-string v5, "external_ad_url"
-                    invoke-interface {v4, v5, v2}, Landroid/content/SharedPreferences${'$'}Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences${'$'}Editor;
-                    move-result-object v4
-                    const-string v5, "external_ad_repeat_after"
-                    const v3, 0x7fffffff
-                    invoke-interface {v4, v5, v3}, Landroid/content/SharedPreferences${'$'}Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences${'$'}Editor;
-                    move-result-object v4
-                    invoke-interface {v4}, Landroid/content/SharedPreferences${'$'}Editor;->apply()V
-                """,
-            )
+              // Two injections, in two places, because of where the Context is still valid.
+              //
+              // ed.f.v takes (Context, ProApplication, JSONObject) in v5, v6, v7. The stock body
+              // reuses both of those registers for other things: by the `return-object v0` at the
+              // end, v6 holds a String and v5 holds a SharedPreferences.Editor. The verifier tracks
+              // that, so asking for a Context at the return is rejected outright:
+              //
+              //   [0x15C] register v6 has type Precise Reference: java.lang.String
+              //           but expected Reference: android.content.Context
+              //
+              // So the prefs part runs at method ENTRY, where p0 is the Context parameter and
+              // nothing has been overwritten yet. It needs no return object: those keys are the
+              // app's own disabled defaults, and writing them before the parse is equivalent to
+              // writing them after it.
+              parseConfig.addInstructions(
+                  0,
+                  """
+                      invoke-static {p0}, Led/f;->k(Landroid/content/Context;)Landroid/content/SharedPreferences${'$'}Editor;
+                      move-result-object v4
+                      const/4 v3, 0x0
+                      const-string v2, ""
+                      const-string v1, "tv_external_ad_enabled"
+                      invoke-interface {v4, v1, v3}, Landroid/content/SharedPreferences${'$'}Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences${'$'}Editor;
+                      move-result-object v4
+                      const-string v1, "external_ad_enabled"
+                      invoke-interface {v4, v1, v3}, Landroid/content/SharedPreferences${'$'}Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences${'$'}Editor;
+                      move-result-object v4
+                      const-string v1, "external_ad_url"
+                      invoke-interface {v4, v1, v2}, Landroid/content/SharedPreferences${'$'}Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences${'$'}Editor;
+                      move-result-object v4
+                      const-string v1, "external_ad_repeat_after"
+                      const v3, 0x7fffffff
+                      invoke-interface {v4, v1, v3}, Landroid/content/SharedPreferences${'$'}Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences${'$'}Editor;
+                      move-result-object v4
+                      invoke-interface {v4}, Landroid/content/SharedPreferences${'$'}Editor;->apply()V
+                  """,
+              )
+
+              // The field sanitising stays at the return, where v0 holds the freshly built yc.a.
+              // The index is recomputed here because the entry injection above shifted every
+              // instruction by 15: reusing the earlier value drops this block into the middle of an
+              // invoke/move-result pair, which produces an orphaned move-result and a VerifyError.
+              val returnIdx2 = parseConfig.instructions.indexOfLast { it.opcode == Opcode.RETURN_OBJECT }
+              check(returnIdx2 > returnIdx) {
+                  "Return index did not shift after the entry injection; refusing to inject."
+              }
+              // The block must land immediately before the return, never between an invoke and
+              // its move-result. A stale index does exactly that and produces a VerifyError that
+              // names the class, not this patch - it cost a release cycle to find once.
+              run {
+                  val all = parseConfig.instructions.toList()
+                  check(returnIdx2 == all.lastIndex && all[returnIdx2].opcode == Opcode.RETURN_OBJECT) {
+                      "The config parser no longer ends with the return-object this patch targets."
+                  }
+                  val before = parseConfig.instructions.toList()[returnIdx2 - 1]
+                  check(!before.opcode.name.startsWith("MOVE_RESULT")) {
+                      "Config sanitizer would be inserted between an invoke and its move-result."
+                  }
+              }
+              parseConfig.addInstructions(
+                  returnIdx2,
+                  """
+                      const-string v1, "no"
+                      iput-object v1, v0, Lyc/a;->h:Ljava/lang/String;
+                      iput-object v1, v0, Lyc/a;->i:Ljava/lang/String;
+                      iput-object v1, v0, Lyc/a;->j:Ljava/lang/String;
+                      iput-object v1, v0, Lyc/a;->k:Ljava/lang/String;
+                      const-string v2, ""
+                      iput-object v2, v0, Lyc/a;->p:Ljava/lang/String;
+                      iput-object v2, v0, Lyc/a;->q:Ljava/lang/String;
+                      const/4 v3, 0x0
+                      iput v3, v0, Lyc/a;->w:I
+                  """,
+              )
         }
 
         // 2. Disable the timed external/support browser popunder (`ed.f.z(Context)V`).
