@@ -3,9 +3,13 @@ name: Validate streaming-app patches
 # Proves the shipped bundle still patches the real stock APKs.
 #
 # For each app: build the bundle, fetch the pinned stock APK (hash-gated), then patch it TWICE —
-# once with defaults, once with EVERY patch force-enabled. The second run is the important one:
-# `Pin favourite categories` is default=false, and it is the only patch that calls
-# extendWith("extensions/playfy.mpe"). A defaults-only run never exercises the extension contract.
+# once with defaults, once with EVERY patch force-enabled. The second run still matters even
+# though `Pin favourite categories` is now default=true on PlayZ: the other five TV apps still
+# ship it default=false, and it is the only patch that calls
+# extendWith("extensions/playfy.mpe"). "It applied" is not the contract being tested there:
+# a wrong profile in the extension applies perfectly and then does nothing at runtime, which is
+# exactly how the PlayZ 2.5 port shipped inert pinning. This job proves the patch applies; it
+# cannot prove the names it hands the extension exist in the app.
 #
 # Pins: docs/stock-apk-pins.md (in the workspace repo). If a pin fails, the run fails loudly —
 # it never silently validates against a different build.
