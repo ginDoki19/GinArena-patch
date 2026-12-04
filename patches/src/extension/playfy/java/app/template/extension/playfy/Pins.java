@@ -1017,8 +1017,31 @@ public final class Pins {
      * the only live answer: lastList is a WeakReference and goes stale, which is the same trap that
      * broke the resubmit path in stage 3.
      */
-    private static List liveList() {
+    private static List liveList() { return liveList(null); }
+
+    /**
+     * The rows currently drawn, read off the adapter that is actually showing `id`.
+     *
+     * A move runs from a dialog click, which has no list in hand. Reading the adapter's own field is
+     * the only live answer: lastList is a WeakReference and goes stale, which is the same trap that
+     * broke the resubmit path in stage 3.
+     *
+     * This used to read `lastAdapter` alone, and on PlayZ 2.5 that is the wrong screen as soon as
+     * the sports fetch lands - the same defect S9h fixed in resubmit(), left behind here. The
+     * symptom was exact: move left/right did nothing while move-to-top worked, because moveToTop
+     * only consults the live list for a better target and falls back to 0, while move() bails out
+     * outright when the pressed id is not in it. Passing `id` makes the decision use the screen the
+     * user is looking at; with no anchor the old last-seen behaviour is unchanged.
+     */
+    private static List liveList(String anchorId) {
         try {
+            if (anchorId != null) {
+                Object showing = adapterShowing(anchorId);
+                if (showing != null) {
+                    List l = adapterList(showing);
+                    if (l != null) return l;
+                }
+            }
             Object adapter = lastAdapter.get();
             if (adapter == null) return null;
             return adapterList(adapter);
@@ -1984,9 +2007,12 @@ public final class Pins {
             // slot in `pinned` but draws no row, so counting it made a move land on a neighbour that
             // was not there and the screen did not change - issue #52 stage 11, "moving right don't
             // happen, but next happens".
-            List<String> live = livePins(liveList());
+            List<String> live = livePins(liveList(id));
             int liveFrom = live.indexOf(id);
-            if (liveFrom < 0) return;                               // its row is not on screen
+            if (liveFrom < 0) {                                     // not on the live screen
+                trace("move: '" + id + "' is not on the live list -> nothing to move");
+                return;
+            }
             int liveTo = liveFrom + delta;
             if (liveTo < 0 || liveTo >= live.size()) {
                 say(ctx, delta < 0 ? "Already first" : "Already last");
@@ -2069,7 +2095,7 @@ public final class Pins {
             if (from == 0) { say(ctx, "Already first"); return; }
             // "Top" means the top of what is on screen. An orphan holding index 0 draws nothing, so
             // moving to absolute 0 would put the card above empty space and appear to do nothing.
-            List<String> live = livePins(liveList());
+            List<String> live = livePins(liveList(id));
             int liveFrom = live.indexOf(id);
             int target = 0;
             if (liveFrom > 0) {
@@ -2559,7 +2585,7 @@ public final class Pins {
      */
     public static void clearStrandedPins(Context ctx) {
         try {
-            List list = liveList();
+            List list = liveList(actingId);
             if (list == null) { say(ctx, "No category list to check against"); return; }
             List<String> order = new ArrayList<String>(pinned);
             int gone = 0;
