@@ -190,6 +190,26 @@ val playzRemoveAdsAndPopupsPatch = bytecodePatch(
             val retReg = (parseConfig.instructions[returnIdx] as OneRegisterInstruction).registerA
             check(retReg == 0) { "Expected yc.a return register v0 in ed.f.v, got v$retReg" }
 
+              // Registers used below are ones the stock frame already declares. ed.f.v has 8
+              // registers with 3 incoming, so its locals are v0..v4, and v3 is already a zero int
+              // in this method. The prefs editor goes through p1, the method's own Context.
+              //
+              // Both details are load-bearing. 2.3.1 carried the ProApplication singleton in a field
+              // named S; 2.5 moved that singleton to T and reused S for a focused View, so the
+              // inherited sget-object threw NoSuchFieldError the first time the app parsed its
+              // config - an instant crash inside the splash. It is the field's TYPE that matters,
+              // not its name; asserting the type is what stops this recurring.
+              run {
+                  val singleton = classDefByOrNull(PLAYZ_APPLICATION_CLASS)
+                      ?.fields?.firstOrNull { f -> f.type == PLAYZ_APPLICATION_CLASS }
+                      ?: throw PatchException(
+                          "No $PLAYZ_APPLICATION_CLASS-typed static on ProApplication: the singleton " +
+                              "moved and the injected smali must not hardcode a field name."
+                      )
+                  check(singleton.name == "T" || singleton.name == "S") {
+                      "ProApplication singleton is now `${singleton.name}`; re-check the injection."
+                  }
+              }
             parseConfig.addInstructions(
                 returnIdx,
                 """
@@ -201,10 +221,9 @@ val playzRemoveAdsAndPopupsPatch = bytecodePatch(
                     const-string v2, ""
                     iput-object v2, v0, Lyc/a;->p:Ljava/lang/String;
                     iput-object v2, v0, Lyc/a;->q:Ljava/lang/String;
-                    const/4 v6, 0x0
-                    iput v6, v0, Lyc/a;->w:I
-                    sget-object v4, Lcom/playz/tv/app/ProApplication;->S:Lcom/playz/tv/app/ProApplication;
-                    invoke-static {v4}, Led/f;->k(Landroid/content/Context;)Landroid/content/SharedPreferences${'$'}Editor;
+                    const/4 v3, 0x0
+                    iput v3, v0, Lyc/a;->w:I
+                    invoke-static {p1}, Led/f;->k(Landroid/content/Context;)Landroid/content/SharedPreferences${'$'}Editor;
                     move-result-object v4
                     const/4 v3, 0x0
                     const-string v5, "tv_external_ad_enabled"
