@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-04T02:29:40",
-  "description": "## [2.18.0-dev.5](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0-dev.4...v2.18.0-dev.5) (2026-12-04)\n\n### 🐛 Bug Fixes\n\n* **mxplayer:** make every card idempotent on its own output ([1b549e6](https://github.com/ginDoki19/GinArena-patch/commit/1b549e66121518d8644b0a6e9cea6617ab502af0))\n* **mxplayer:** stop calling document() from bytecode patches ([8858a47](https://github.com/ginDoki19/GinArena-patch/commit/8858a47e0a2a0b31eb8e73fe50ff8a389f4922e0))",
-  "download_url": "https://github.com/ginDoki19/GinArena-patch/releases/download/v2.18.0-dev.5/patches-2.18.0-dev.5.mpp",
+  "created_at": "2026-12-04T07:56:04",
+  "description": "## [2.18.0-dev.6](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0-dev.5...v2.18.0-dev.6) (2026-12-04)\n\n### 🐛 Bug Fixes\n\n* make every patch idempotent across all apps ([3ae3b39](https://github.com/ginDoki19/GinArena-patch/commit/3ae3b39edbd614d2e3b0493b0bc0eb1acb2c67a0))",
+  "download_url": "https://github.com/ginDoki19/GinArena-patch/releases/download/v2.18.0-dev.6/patches-2.18.0-dev.6.mpp",
   "signature_download_url": "",
-  "version": "2.18.0-dev.5"
+  "version": "2.18.0-dev.6"
 }

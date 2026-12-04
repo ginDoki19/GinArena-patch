@@ -1,3 +1,9 @@
+## [2.18.0-dev.6](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0-dev.5...v2.18.0-dev.6) (2026-12-04)
+
+### 🐛 Bug Fixes
+
+* make every patch idempotent across all apps ([3ae3b39](https://github.com/ginDoki19/GinArena-patch/commit/3ae3b39edbd614d2e3b0493b0bc0eb1acb2c67a0))
+
 ## [2.18.0-dev.5](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0-dev.4...v2.18.0-dev.5) (2026-12-04)
 
 ### 🐛 Bug Fixes
