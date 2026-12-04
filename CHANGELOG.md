@@ -1,3 +1,10 @@
+## [2.18.0-dev.5](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0-dev.4...v2.18.0-dev.5) (2026-12-04)
+
+### 🐛 Bug Fixes
+
+* **mxplayer:** make every card idempotent on its own output ([1b549e6](https://github.com/ginDoki19/GinArena-patch/commit/1b549e66121518d8644b0a6e9cea6617ab502af0))
+* **mxplayer:** stop calling document() from bytecode patches ([8858a47](https://github.com/ginDoki19/GinArena-patch/commit/8858a47e0a2a0b31eb8e73fe50ff8a389f4922e0))
+
 ## [2.18.0-dev.4](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0-dev.3...v2.18.0-dev.4) (2026-12-04)
 
 ### 🐛 Bug Fixes
