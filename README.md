@@ -20,7 +20,7 @@
     <img src="https://img.shields.io/github/license/ginDoki19/GinArena-patch?style=for-the-badge&color=0EA5E9" alt="License" />
   </a>
   <a href="https://github.com/ginDoki19/GinArena-patch/stargazers">
-    <img src="https://img.shields.io/github/stargazers/ginDoki19/GinArena-patch?style=for-the-badge&color=EAB308" alt="GitHub Stars" />
+    <img src="https://img.shields.io/github/stars/ginDoki19/GinArena-patch?style=for-the-badge&color=EAB308" alt="GitHub Stars" />
   </a>
 </p>
 
@@ -332,7 +332,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 | **CRICFy TV** | `com.cricfytv.sports` | `7.5` (`55`) | Universal APK |
 | **CricZ TV** | `com.pro.cricztv` | `7.3` (`10`) | Universal APK |
 | **CrexiFy TV** | `com.crexify.tv` | `4.5` (`12`) | Universal APK |
-| **PlayZ TV** | `com.playz.tv` | `2.3.1` (`8`) | Universal APK |
+| **PlayZ TV** | `com.playz.tv` | `2.5` (`9`) | Universal APK |
 | **SK Tech TV** | `com.live.sktechtv` | `2.7` (`17`) | Universal APK |
 | **Playfy TV** | `com.playfy.tv` | `1.7` (`8`) | Universal APK |
 
@@ -367,7 +367,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 
 ### Improve Android TV playback controls
 
-*On by default* for **CRICFy TV 7.5, CricZ TV 7.3, PlayZ TV 2.3.1, CrexiFy TV 4.5, SK Tech TV 2.7, and Playfy TV 1.7** (depends on **Hide playback controls at stream open**). Prefers the seekbar over play/pause on TV when controls open, restores player focus across transitions, and on CRICFy multi-source streams helps retain seekbar focus when source tabs auto-focus. Seeking depends on stream support; SK Tech still needs a real-device playback/remote check.
+*On by default* for **CRICFy TV 7.5, CricZ TV 7.3, PlayZ TV 2.5, CrexiFy TV 4.5, SK Tech TV 2.7, and Playfy TV 1.7** (depends on **Hide playback controls at stream open**). Prefers the seekbar over play/pause on TV when controls open, restores player focus across transitions, and on CRICFy multi-source streams helps retain seekbar focus when source tabs auto-focus. Seeking depends on stream support; SK Tech still needs a real-device playback/remote check.
 
 <a id="pin-favourite-categories-to-the-top-crexify-tv"></a>
 <a id="pin-favourite-categories-to-the-top-cricfy-tv"></a>
@@ -541,7 +541,7 @@ Uses **Remove ads, telemetry & restrictions** *(on by default)* to strip banners
 </details>
 
 <details>
-<summary><b>📺 PlayZ TV</b> (<code>2.3.1</code>, build <code>8</code>) — Ad/popup removal &amp; stock APK</summary>
+<summary><b>📺 PlayZ TV</b> (<code>2.5</code>, build <code>9</code>) — Ad/popup removal &amp; stock APK</summary>
 <br>
 
 #### Remove ads & restrictions
@@ -550,8 +550,8 @@ Uses **Remove ads, telemetry & restrictions** *(on by default)* to strip banners
 
 | Field | Value |
 |---|---|
-| Package & Version | `com.playz.tv` — **2.3.1** (build `8`, universal APK). Only `2.3.1` is supported. |
-| APK SHA-256 | `003c8b6e9afe4a3f17ab45112a99ad8d2bf715f1981a521c61dab5f453a1d827` |
+| Package & Version | `com.playz.tv` — **2.5** (build `9`, universal APK). Only `2.5` is supported; `2.3.1` was dropped. |
+| APK SHA-256 | `90b2ab6f58925384efa34518b18ad662e5d14fc3be708d913737f1f0acac3d4d` |
 | Signing Cert SHA-256 | `05ecca660d7656ce2c65a878c9e49a169558c2a44976f26c369393eccf9dc44b` |
 
 </details>

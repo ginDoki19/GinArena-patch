@@ -136,7 +136,7 @@ val pinCategoriesPatch = bytecodePatch(
     description = "Long-press a category to pin it above the rest; long-press a pinned one to " +
         "reorder it. The order survives restarts and reloads. Experimental, and it needs the " +
         "bundled playfy extension. Off by default.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(COMPATIBILITY_SK_TECH_TV)
     extendWith("extensions/playfy.mpe")
