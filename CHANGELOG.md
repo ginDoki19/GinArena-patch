@@ -1,3 +1,9 @@
+## [2.18.0-dev.7](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0-dev.6...v2.18.0-dev.7) (2026-12-04)
+
+### 🐛 Bug Fixes
+
+* **playz:** stop the idempotency guard from skipping the anti-tamper patch ([c129b1e](https://github.com/ginDoki19/GinArena-patch/commit/c129b1e2f3fd12caa4a46465a44446a538775075))
+
 ## [2.18.0-dev.6](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0-dev.5...v2.18.0-dev.6) (2026-12-04)
 
 ### 🐛 Bug Fixes
