@@ -1,3 +1,9 @@
+## [2.18.0-dev.13](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0-dev.12...v2.18.0-dev.13) (2026-12-04)
+
+### ✨ New Features
+
+* mark the six TV apps as TV form factor, so the README says so ([7ae83c3](https://github.com/ginDoki19/GinArena-patch/commit/7ae83c329e1cddd4ed9ba924172f25a76420bd0c))
+
 ## [2.18.0-dev.12](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0-dev.11...v2.18.0-dev.12) (2026-12-04)
 
 ### 🐛 Bug Fixes
