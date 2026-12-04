@@ -37,15 +37,21 @@ internal fun alreadyPatched(method: Method, extensionOwner: String): Boolean {
 }
 
 /**
- * True when [className] already looks like this bundle has patched it.
+ * True when [className]'s `<clinit>` has had its `native-lib` load removed by an earlier run.
  *
- * The `native-lib` load in a DataHelper-style `<clinit>` is the anchor the ad patches key on. Once
- * that load has been removed there is nothing left to match, so the *absence* of the fingerprint is
- * the evidence that the patch is already in place - not a malformed APK.
+ * Once that load is gone there is nothing left to match, so its *absence* is the evidence that the
+ * patch is already in place - not a malformed APK.
  *
- * Deliberately conservative: it answers "has this run before?" for a class we know by name, and says
- * nothing about an APK where the class is missing for some other reason. Callers still resolve their
- * fingerprints afterwards and will fail loudly if the class is genuinely absent.
+ * IMPORTANT: this only answers correctly for a class that genuinely loads a native library in the
+ * stock APK. It cannot tell "the load was removed" from "this class never had one", and in the second
+ * case it returns true on a completely unpatched APK and silently skips the patch. That is exactly
+ * what happened to PlayZ: Lwc/d;'s <clinit> never loads anything, the guard fired on stock, the
+ * anti-tamper work was skipped, and the resulting APK crashed on launch.
+ *
+ * Only call this for a class you have confirmed loads `native-lib` in stock. Otherwise write a
+ * positive check for what the patch itself removed - see PlayZ's `dataHelperAlreadyCleaned()`.
+ *
+ * Read-only: `classDefByOrNull` plus raw instructions, so asking cannot repackage dex.
  */
 internal fun BytecodePatchContext.apkAlreadyPatched(className: String): Boolean {
     val clinit = classDefByOrNull(className)

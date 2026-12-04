@@ -5,7 +5,8 @@ import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.template.patches.shared.Constants.COMPATIBILITY_PLAYZ_TV
-import app.template.patches.shared.patching.apkAlreadyPatched
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import app.template.patches.shared.patching.replaceWithCleanBody
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -27,7 +28,27 @@ val playzRemoveAdsAndPopupsPatch = bytecodePatch(
         // re-enables every default patch each time, so this patch runs again. Without this guard the
         // anchor below no longer matches and the whole run aborts with a bare fingerprint error,
         // taking the patch the user actually asked for down with it.
-        if (apkAlreadyPatched(PLAYZ_DATA_HELPER_CLASS)) return@execute
+        //
+        // Read-only guard, checked before any Fingerprint is resolved.
+        //
+        // The class carrying the anti-tamper check is Px, NOT the config parser. Stock Px.<clinit> is
+        // `const-string "native-lib"; System.loadLibrary(...)`, and this patch replaces the body with
+        // `return-void`, so a one-instruction body is the positive evidence the work is already done.
+        //
+        // The old guard asked the shared apkAlreadyPatched() helper about PLAYZ_DATA_HELPER_CLASS
+        // (Lwc/d;), which is the JSON parser and never loads a native library. That helper reads "no
+        // loadLibrary present" as "already patched" - true of stock - so it skipped the anti-tamper
+        // work on the very first run and the patched APK crashed on launch.
+        val pxClinitHere = classDefByOrNull(PLAYZ_PX_CLASS)
+            ?.methods
+            ?.firstOrNull { it.name == "<clinit>" && it.parameterTypes.isEmpty() }
+            ?.implementation?.instructions?.toList()
+        if (pxClinitHere != null &&
+            pxClinitHere.size == 1 && pxClinitHere[0].opcode == Opcode.RETURN_VOID
+        ) {
+            println("PlayZ: anti-tamper already neutralised on this APK - nothing to do.")
+            return@execute
+        }
         // Resolve every target before mutating any class. Several Px methods live in one class,
         // so obtain all method objects first, then replace bodies one by one.
         val pxClass = PlayZPxClinitFingerprint.classDef
@@ -211,4 +232,3 @@ val playzRemoveAdsAndPopupsPatch = bytecodePatch(
         )
     }
 }
-
