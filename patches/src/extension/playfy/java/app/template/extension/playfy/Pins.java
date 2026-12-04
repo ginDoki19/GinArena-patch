@@ -282,17 +282,27 @@ public final class Pins {
             // casts - a crash on the first reorder, not a silent mis-sort.
             app = new App("mc.b", "a", "a", "g", "u", "v");
         } else if (which == PROFILE_PLAYZ) {
-            // qc.b: `a` is the JSON "name" with the "psp_" prefix stripped, `b` is the logo URL.
+            // yc.b: `a` is the JSON "name" with the "psp_" prefix stripped, `b` is the logo URL.
+            //
+            // 2.5 MOVED EVERY NAME THIS PROFILE USES. The item class was qc.b and the adapter's
+            // setter was g(List); on 2.5 the item is yc.b, the adapter base is oc.b and its setter is
+            // h(List). onSubmit() gates on an exact class-name match against `model`, so the old
+            // name did not merely mis-sort: every submit returned the list untouched, which is why
+            // pinning looked completely inert on 2.5 while the hooks were all in place. The setter
+            // being wrong was the second half of the same fault.
             //
             // The category adapter keeps its list in field `e` - a final ArrayList that it mutates
-            // in place - and `g(List)` copies into it rather than adopting its argument. So:
+            // in place - and h(List) copies into it rather than adopting its argument. So:
             //   - `e` is named here as the adapterList, READ-ONLY: it is where the rows come from,
             //     and reading it is what stops the reorder depending on a remembered list that the
             //     GC can collect out from under a long-lived activity. That was issue #52 stage 6:
             //     "sometimes works sometimes not", 8 of 15 resubmits bailing out with no list.
             //   - `finalList` says the field must never be WRITTEN. `e` is final and the app mutates
-            //     it in place; resubmit() goes through `g(List)`, which is the app's own path.
-            app = new App("qc.b", "a", "a", "e", "u", "v", "g", null, false, true);
+            //     it in place; resubmit() goes through h(List), which is the app's own path.
+            //
+            // Verified against 2.5 (versionCode 9): oc/b fields d,e,f,g; setter h(List); the row
+            // bind at oc/d.e reads Lyc/b->a for the title and Loc/c->u for the card.
+            app = new App("yc.b", "a", "a", "e", "u", "v", "h", null, false, true);
         } else if (which == PROFILE_CRICZ) {
             // pc.b has one string that is both the label and the only stable value: a.
             app = new App("pc.b", "a", "a", "g", "u", "v");
