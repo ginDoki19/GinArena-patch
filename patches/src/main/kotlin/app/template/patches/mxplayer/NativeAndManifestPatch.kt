@@ -3,7 +3,6 @@ package app.template.patches.mxplayer
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
@@ -297,6 +296,13 @@ internal val nativeAndManifestPatch = resourcePatch {
             val root = doc.documentElement
             val pkg = root.getAttribute("package").ifEmpty { "com.mxtech.videoplayer.ad" }
 
+            // Read the run marker first, then stamp it: a rerun must recognise its own output before
+            // any card gets a chance to look for fingerprints the first run already removed.
+            mxAlreadyPatched = doc.hasMxMarker()
+            doc.getElementsByTagName("application").item(0)?.let { app ->
+                (app as? Element)?.upsertMetaData(doc, mapOf(MX_PATCH_MARKER_META to "true"))
+            }
+
 
             root.removeAndroidAttribute("sharedUserId")
             root.removeAndroidAttribute("sharedUserMaxSdkVersion")
@@ -463,40 +469,36 @@ private fun Document.removeNodesByAndroidName(tagName: String, names: Set<String
     for (el in matching) el.parentNode?.removeChild(el)
 }
 
-/** Marker meta-data key per patch card, so each card can tell independently that it already ran. */
-internal const val CARD_INTEGRITY_CORE = "core"
-internal const val CARD_CLEAN_ME = "cleanme"
-internal const val CARD_ADS_BLOAT = "adsbloat"
-internal const val CARD_BOTTOM_BAR = "bottombar"
-internal const val CARD_CUSTOM_CODEC = "customcodec"
-
-private fun cardMarker(cardId: String) = "ginarena.patched.mxplayer.$cardId"
+/**
+ * `android:name` of the `<meta-data>` stamped into `AndroidManifest.xml` once this bundle has run.
+ *
+ * MX Player's cards replace the methods their own fingerprints match on, so after a first run there is
+ * nothing left to find and a rerun would abort on work that is already done. The manifest is the one
+ * artefact no card touches, so it carries the marker.
+ *
+ * The marker is written and read entirely from `nativeAndManifestPatch`. A bytecode patch cannot do
+ * either: `document()` is a member of `ResourcePatchContext` only, and relying on it from bytecode
+ * fails to compile against the patcher version CI builds with.
+ */
+internal const val MX_PATCH_MARKER_META = "ginarena.patched.mxplayer"
 
 /**
- * True when [cardId] already stamped this APK on an earlier run.
+ * Set by [nativeAndManifestPatch], which every card depends on (directly or via
+ * `mxIntegrityCorePatch`) and which always executes first.
  *
- * MX Player's cards replace the methods their own fingerprints match on, so after a first run there
- * is nothing left for them to find and a rerun would abort on work that is already done. The manifest
- * survives every card untouched, so it carries one `<meta-data>` marker per card.
- *
- * Read-only: cards that are *not* yet marked still patch normally, which is what makes adding a card
- * to an already-patched APK work.
+ * A plain top-level flag is enough because one patching run is one JVM: the resource patch reads the
+ * manifest once, and every card in the same run then sees the answer.
  */
-internal fun mxCardAlreadyPatched(cardId: String): Boolean = document("AndroidManifest.xml").use { doc ->
-    val children = (doc.getElementsByTagName("application").item(0) as? Element)?.childNodes ?: return@use false
+internal var mxAlreadyPatched = false
+
+/** True when this manifest already carries [MX_PATCH_MARKER_META] from an earlier run. */
+private fun Document.hasMxMarker(): Boolean {
+    val children = (getElementsByTagName("application").item(0) as? Element)?.childNodes ?: return false
     for (i in 0 until children.length) {
         val child = children.item(i) as? Element ?: continue
-        if (child.tagName == "meta-data" && child.androidName() == cardMarker(cardId)) return@use true
+        if (child.tagName == "meta-data" && child.androidName() == MX_PATCH_MARKER_META) return true
     }
-    false
-}
-
-/** Stamps [cardId] as applied. Idempotent: re-stamping an existing marker changes nothing. */
-internal fun markMxCardPatched(cardId: String) {
-    document("AndroidManifest.xml").use { doc ->
-        val app = doc.getElementsByTagName("application").item(0) as? Element ?: return
-        app.upsertMetaData(doc, mapOf(cardMarker(cardId) to "true"))
-    }
+    return false
 }
 
 private fun Element.upsertMetaData(doc: Document, entries: Map<String, String>) {
@@ -549,7 +551,7 @@ internal val mxIntegrityCorePatch = bytecodePatch {
         // Every card routes through this core, and every card replaces the methods its own
         // fingerprints match on. Stop here if this core already ran, rather than failing on work that
         // is already done - the marker is what makes that distinguishable.
-        if (mxCardAlreadyPatched(CARD_INTEGRITY_CORE)) return@execute
+        if (mxAlreadyPatched) return@execute
 
         val bhClass = BhClinitFingerprint.classDef
         bhClass.returnBoolean(
@@ -625,6 +627,5 @@ internal val mxIntegrityCorePatch = bytecodePatch {
             crashClass.returnVoid(FirebaseExceptionRecordFingerprint.method)
         }
 
-        markMxCardPatched(CARD_INTEGRITY_CORE)
     }
 }

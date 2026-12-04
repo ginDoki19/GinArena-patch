@@ -31,7 +31,7 @@ val removeBottomBarPatch = bytecodePatch(
     execute {
         // Adding this card to an already-patched APK must still work, so skip only when this
         // card itself has run before - the marker is written at the end of the body below.
-        if (mxCardAlreadyPatched(CARD_BOTTOM_BAR)) return@execute
+        if (mxAlreadyPatched) return@execute
         val localTabClass = LocalTabOnCreateFingerprint.classDef
         val baseMediaClass = BaseMediaPrepareMenuFingerprint.classDef
 
@@ -217,7 +217,6 @@ val removeBottomBarPatch = bytecodePatch(
             """.trimIndent(),
             ExternalLabel("cond_normal_menu_click", menuClickMethod.getInstruction(0)),
         )
-        markMxCardPatched(CARD_BOTTOM_BAR)
     }
 }
 

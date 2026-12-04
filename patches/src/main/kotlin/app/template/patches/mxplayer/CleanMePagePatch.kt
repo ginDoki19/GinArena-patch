@@ -19,7 +19,7 @@ val cleanMePagePatch = bytecodePatch(
     execute {
         // Adding this card to an already-patched APK must still work, so skip only when this
         // card itself has run before - the marker is written at the end of the body below.
-        if (mxCardAlreadyPatched(CARD_CLEAN_ME)) return@execute
+        if (mxAlreadyPatched) return@execute
         val localMeClass = LocalMeOnViewCreatedFingerprint.classDef
         val bindingInfo = resolveLocalMeBinding(localMeClass)
 
@@ -80,6 +80,5 @@ val cleanMePagePatch = bytecodePatch(
                 fieldsToHide = fieldsToHide,
                 hideParentsOf = parentsToHide,
             )
-        markMxCardPatched(CARD_CLEAN_ME)
     }
 }
