@@ -1,3 +1,9 @@
+## [2.18.0-dev.11](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0-dev.10...v2.18.0-dev.11) (2026-12-04)
+
+### 🐛 Bug Fixes
+
+* **playz:** redraw the category screen that owns the pressed row, not the last one seen ([d10fdbb](https://github.com/ginDoki19/GinArena-patch/commit/d10fdbb2f3cc620f3ba8f9e21aaf8f137f0275a8))
+
 ## [2.18.0-dev.10](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0-dev.9...v2.18.0-dev.10) (2026-12-04)
 
 ### 🐛 Bug Fixes

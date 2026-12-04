@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-04T14:18:21",
-  "description": "## [2.18.0-dev.10](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0-dev.9...v2.18.0-dev.10) (2026-12-04)\n\n### 🐛 Bug Fixes\n\n* **playz:** kill the marquee at its real source, and turn pinning on ([46c2d94](https://github.com/ginDoki19/GinArena-patch/commit/46c2d944622ff2364b8fd925076c80fea3ebf3e2))\n* **playz:** resolve the Context before the frame reuses those registers ([5ef382b](https://github.com/ginDoki19/GinArena-patch/commit/5ef382bf028d80556475636586f54a2ae204f64f))\n* **playz:** the pin profile still named 2.3.1's classes ([984d3a3](https://github.com/ginDoki19/GinArena-patch/commit/984d3a343fd577fe3f177e53ce7002faf3e7b61d))",
-  "download_url": "https://github.com/ginDoki19/GinArena-patch/releases/download/v2.18.0-dev.10/patches-2.18.0-dev.10.mpp",
+  "created_at": "2026-12-04T15:23:30",
+  "description": "## [2.18.0-dev.11](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0-dev.10...v2.18.0-dev.11) (2026-12-04)\n\n### 🐛 Bug Fixes\n\n* **playz:** redraw the category screen that owns the pressed row, not the last one seen ([d10fdbb](https://github.com/ginDoki19/GinArena-patch/commit/d10fdbb2f3cc620f3ba8f9e21aaf8f137f0275a8))",
+  "download_url": "https://github.com/ginDoki19/GinArena-patch/releases/download/v2.18.0-dev.11/patches-2.18.0-dev.11.mpp",
   "signature_download_url": "",
-  "version": "2.18.0-dev.10"
+  "version": "2.18.0-dev.11"
 }
