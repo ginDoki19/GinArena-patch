@@ -105,7 +105,7 @@ val pinCategoriesPatch = bytecodePatch(
         "down a whole row. On a phone it offers Move left, Move right, Move to top and Unpin, one " +
         "place at a time. The order you choose is the order you get, and it survives a restart. " +
         "Nothing moves until you pin something.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(COMPATIBILITY_PLAYZ_TV)
     extendWith("extensions/playfy.mpe")

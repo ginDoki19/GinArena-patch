@@ -10,12 +10,16 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import app.template.patches.shared.patching.replaceWithCleanBody
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OffsetInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 
 /** DEX access-flag bit for `native`; a method given a Java body must not keep it. */
 private const val NATIVE_ACCESS_FLAG = 0x0100
+
+/** The application class whose `message`/`message_url` fields drive the scrolling banner. */
+private const val APP_APPLICATION = "Lcom/playz/tv/app/ProApplication;"
 
 @Suppress("unused")
 val playzRemoveAdsAndPopupsPatch = bytecodePatch(
@@ -173,20 +177,59 @@ val playzRemoveAdsAndPopupsPatch = bytecodePatch(
             )
         }
 
-        // 1. Sanitize the parsed `app.txt` config at the single choke point (`ed.f.v`).
-        //    Stock writes all remote ad fields/preferences first; immediately before
-        //    `return-object v0`, force the app's own disabled values:
-        //    banner/start = "no", supportAd/supportOpenTutorial = "", external prefs off/empty.
-        //    Existing installs are cleaned on the next successful config parse.
-        run {
-              // yc.a.w is the server-supplied app_version. Its only two readers are the update-banner
-              // compares in SplashActivity.A and PlayerActivity.v ("if serverVersion > installed, show
-              // banner"). Zeroing it in this same block means that compare can never fire, so the
-              // "update to the latest version" marquee never appears - and keeps not appearing after
-              // future server bumps, which is the point: a patched build keeps its stock versionCode,
-              // so otherwise the banner would return on every release.
-            val returnIdx = parseConfig.instructions.indexOfLast { it.opcode == Opcode.RETURN_OBJECT }
-            if (returnIdx < 0) throw PatchException("Could not find return-object in ed.f.v")
+          // 1. Sanitize the parsed `app.txt` config at the single choke point (`ed.f.v`).
+          //    Stock writes all remote ad fields/preferences first; immediately before
+          //    `return-object v0`, force the app's own disabled values:
+          //    banner/start = "no", supportAd/supportOpenTutorial = "", external prefs off/empty.
+          //    Existing installs are cleaned on the next successful config parse.
+          run {
+                // yc.a.w is the server-supplied app_version. Its two readers are the update-banner
+                // compares in SplashActivity.A and PlayerActivity.v ("if serverVersion > installed,
+                // show banner"). Zeroing it disables that compare - but it is NOT what produced the
+                // scrolling marquee a device showed us: that one is ProApplication.J, the server's
+                // "message" string, drawn by PlayerActivity.onCreate whenever it is non-null, with
+                // no version consulted at all. Zeroing w alone therefore changed nothing visible,
+                // which is exactly what the first device test reported.
+
+                // Stock assigns J and K here, two instructions before use, from the very registers
+                // the `iput` then reads. Zeroing those registers in place makes both writes store
+                // null: the instance register is never touched (so p1's lifetime is irrelevant) and
+                // no scratch register has to be found or proven dead. Doing this at the return
+                // instead would be a VerifyError, because p1 is dead by instruction 71 - v6 is a
+                // String from then on. That mistake already cost one release.
+                run {
+                    val all = parseConfig.instructions.toList()
+                    val appWrites = all.withIndex().filter { (_, insn) ->
+                        insn.opcode == Opcode.IPUT_OBJECT &&
+                            (insn as ReferenceInstruction).reference is FieldReference &&
+                            (insn.reference as FieldReference).definingClass == APP_APPLICATION
+                    }
+                    check(appWrites.size == 2) {
+                        "Expected exactly 2 ProApplication field writes in ed.f.v, found ${appWrites.size}."
+                    }
+                    check(appWrites.last().index == appWrites.first().index + 1) {
+                        "The ProApplication J/K writes are not adjacent; refusing to edit between them."
+                    }
+                    val writeJ = all[appWrites.first().index] as TwoRegisterInstruction
+                    val writeK = all[appWrites.last().index] as TwoRegisterInstruction
+                    check(writeJ.registerB == writeK.registerB) {
+                        "The two writes target different instances; refusing to assume they are the app."
+                    }
+                    // Placing a block where a move-result is expected orphans the result and throws
+                    // a VerifyError naming the class, never this patch.
+                    check(!all[appWrites.first().index].opcode.name.startsWith("MOVE_RESULT"))
+                    parseConfig.addInstructions(
+                        appWrites.first().index,
+                        """
+                            const/4 v${writeJ.registerA}, 0x0
+                            const/4 v${writeK.registerA}, 0x0
+                        """,
+                    )
+                }
+
+              // Recompute: everything below indexes into the list this insertion just shifted.
+              val returnIdx = parseConfig.instructions.indexOfLast { it.opcode == Opcode.RETURN_OBJECT }
+              if (returnIdx < 0) throw PatchException("Could not find return-object in ed.f.v")
             val retReg = (parseConfig.instructions[returnIdx] as OneRegisterInstruction).registerA
             check(retReg == 0) { "Expected yc.a return register v0 in ed.f.v, got v$retReg" }
 
@@ -272,17 +315,17 @@ val playzRemoveAdsAndPopupsPatch = bytecodePatch(
               parseConfig.addInstructions(
                   returnIdx2,
                   """
-                      const-string v1, "no"
-                      iput-object v1, v0, Lyc/a;->h:Ljava/lang/String;
-                      iput-object v1, v0, Lyc/a;->i:Ljava/lang/String;
-                      iput-object v1, v0, Lyc/a;->j:Ljava/lang/String;
-                      iput-object v1, v0, Lyc/a;->k:Ljava/lang/String;
-                      const-string v2, ""
-                      iput-object v2, v0, Lyc/a;->p:Ljava/lang/String;
-                      iput-object v2, v0, Lyc/a;->q:Ljava/lang/String;
-                      const/4 v3, 0x0
-                      iput v3, v0, Lyc/a;->w:I
-                  """,
+                        const-string v1, "no"
+                        iput-object v1, v0, Lyc/a;->h:Ljava/lang/String;
+                        iput-object v1, v0, Lyc/a;->i:Ljava/lang/String;
+                        iput-object v1, v0, Lyc/a;->j:Ljava/lang/String;
+                        iput-object v1, v0, Lyc/a;->k:Ljava/lang/String;
+                        const-string v2, ""
+                        iput-object v2, v0, Lyc/a;->p:Ljava/lang/String;
+                        iput-object v2, v0, Lyc/a;->q:Ljava/lang/String;
+                        const/4 v3, 0x0
+                        iput v3, v0, Lyc/a;->w:I
+                    """,
               )
         }
 
