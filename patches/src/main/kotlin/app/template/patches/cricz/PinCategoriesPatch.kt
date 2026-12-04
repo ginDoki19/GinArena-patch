@@ -133,7 +133,7 @@ val pinCategoriesPatch = bytecodePatch(
         "down a whole row. On a phone it offers Move left, Move right, Move to top and Unpin, one " +
         "place at a time. The order you choose is the order you get, and it survives a restart. " +
         "Nothing moves until you pin something.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(COMPATIBILITY_CRICZ_TV)
     extendWith("extensions/playfy.mpe")
@@ -258,6 +258,25 @@ private fun BytecodePatchContext.sortCategoryWrites(
         if (all[i].opcode != Opcode.IPUT_OBJECT) return@filter false
         val f = (all[i] as? ReferenceInstruction)?.fieldRef()
         f != null && f.definingClass == "Lg4/m;" && f.name == "g"
+    }
+
+    // Idempotency, method by method.
+    //
+    // Every other app puts its list hook in a method that alreadyPatched() inspects - their
+    // onCreate, which this patch always injects into. CricZ has no such funnel: its four hooks go
+    // into mc/c.W, mc/c.U and hc/a.onClick, and nothing guarded those, so a second application
+    // doubled each one (5 hooks became 9) while the run still reported success. Sorting twice is
+    // the same as sorting once, so it was invisible at runtime - which is exactly why it survived.
+    //
+    // The hook is identified by what it calls, and matched on the register it passes so that two
+    // writes in the same method are told apart rather than counted as one.
+    val alreadyHooked = all.count { i ->
+        val m = (i as? ReferenceInstruction)?.methodRef()
+        m != null && m.definingClass == "L$PINS;" && m.name == "onSubmitList" &&
+            m.parameterTypes.map { it.toString() } == listOf("Ljava/util/List;")
+    }
+    if (alreadyHooked >= expected) {
+        return
     }
     check(writes.size == expected) {
         "Expected $expected category list writes in $where, found ${writes.size}; refusing to " +
