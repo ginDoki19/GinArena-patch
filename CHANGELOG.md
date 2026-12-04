@@ -1,3 +1,14 @@
+## [2.18.0-dev.12](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0-dev.11...v2.18.0-dev.12) (2026-12-04)
+
+### 🐛 Bug Fixes
+
+* **cricz:** stop the category list hook being planted twice ([9bfab4c](https://github.com/ginDoki19/GinArena-patch/commit/9bfab4c6a41acbdbd5c78c1e0c8502b5403e9290))
+* **playz:** decide liveness on the pressed row, not just the redraw ([f48c653](https://github.com/ginDoki19/GinArena-patch/commit/f48c6537aa8699974f0497341e261e04846f4134))
+
+### ✨ New Features
+
+* pin categories on by default for every TV app, and doc fixes ([61ee7bf](https://github.com/ginDoki19/GinArena-patch/commit/61ee7bf238e2a045702d8c13b9e9c637f50cb9f7))
+
 ## [2.18.0-dev.11](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0-dev.10...v2.18.0-dev.11) (2026-12-04)
 
 ### 🐛 Bug Fixes
