@@ -110,10 +110,10 @@ object Constants {
         signatures = setOf(PLAYZ_TV_SIGNER_SHA256),
         targets = listOf(
             AppTarget(
-                version = "2.3.1",
-                versionCode = 8,
+                version = "2.5",
+                versionCode = 9,
                 minSdk = 23,
-                description = "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 8"
+                description = "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 9"
             )
         )
     )

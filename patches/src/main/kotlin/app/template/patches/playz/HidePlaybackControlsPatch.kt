@@ -19,7 +19,7 @@ private val startupControllerPolicy = resourcePatch() {
     compatibleWith(COMPATIBILITY_PLAYZ_TV)
     execute {
         check(packageMetadata.packageName == "com.playz.tv" &&
-              packageMetadata.versionName == "2.3.1" && packageMetadata.versionCode == "8") {
+              packageMetadata.versionName == "2.5" && packageMetadata.versionCode == "9") {
             "Unsupported app/version for playback controls patch."
         }
         val androidNs = "http://schemas.android.com/apk/res/android"
@@ -46,7 +46,7 @@ private val startupControllerPolicy = resourcePatch() {
 
 
 private object FullscreenToggle : Fingerprint(
-    definingClass = "Lcom/playz/tv/activities/PlayerActivity;", name = "I", returnType = "V", parameters = emptyList(),
+    definingClass = "Lcom/playz/tv/activities/PlayerActivity;", name = "H", returnType = "V", parameters = emptyList(),
 )
 private object MainPlayerHide : Fingerprint(
     definingClass = "Landroidx/media3/ui/PlayerView;", name = "b", returnType = "V", parameters = emptyList(),
@@ -61,12 +61,12 @@ val hidePlaybackControlsPatch = bytecodePatch(
     compatibleWith(COMPATIBILITY_PLAYZ_TV)
     dependsOn(startupControllerPolicy)
     execute {
-        check(packageMetadata.packageName == "com.playz.tv" && packageMetadata.versionName == "2.3.1" &&
-              packageMetadata.versionCode == "8") { "Unsupported app/version for fullscreen controls patch." }
+        check(packageMetadata.packageName == "com.playz.tv" && packageMetadata.versionName == "2.5" &&
+              packageMetadata.versionCode == "9") { "Unsupported app/version for fullscreen controls patch." }
         val hide = MainPlayerHide.method.instructions.toList()
         val hideCall = (hide.getOrNull(2) as? ReferenceInstruction)?.reference as? MethodReference
         check(hide.size == 4 && hide[0].opcode == Opcode.IGET_OBJECT && hide[1].opcode == Opcode.IF_EQZ &&
-              hide[2].opcode == Opcode.INVOKE_VIRTUAL && hideCall?.definingClass == "Li4/r;" &&
+              hide[2].opcode == Opcode.INVOKE_VIRTUAL && hideCall?.definingClass == "Ll4/r;" &&
               hideCall.name == "g" && hideCall.returnType == "V" && hideCall.parameterTypes.isEmpty() &&
               hide[3].opcode == Opcode.RETURN_VOID) { "Unexpected PlayerView hide implementation; refusing to patch." }
         val toggle = FullscreenToggle.method
@@ -80,7 +80,7 @@ val hidePlaybackControlsPatch = bytecodePatch(
         val viewLoads = insns.filter { instruction ->
             val ref = (instruction as? ReferenceInstruction)?.reference as? FieldReference
             instruction.opcode == Opcode.IGET_OBJECT && ref?.definingClass == "Lcom/playz/tv/activities/PlayerActivity;" &&
-                ref.name == "f0" && ref.type == "Landroidx/media3/ui/PlayerView;" &&
+                ref.name == "e0" && ref.type == "Landroidx/media3/ui/PlayerView;" &&
                 (instruction as? TwoRegisterInstruction)?.registerA == 0 &&
                 (instruction as? TwoRegisterInstruction)?.registerB == 3
         }
@@ -96,13 +96,13 @@ val hidePlaybackControlsPatch = bytecodePatch(
             val prev = insns[index - 1]
             val ref = (prev as? ReferenceInstruction)?.reference as? FieldReference
             prev.opcode == Opcode.IPUT_BOOLEAN && (prev as? TwoRegisterInstruction)?.registerB == 3 &&
-                ref?.definingClass == "Lcom/playz/tv/activities/PlayerActivity;" && ref.name == "s0" && ref.type == "Z"
+                ref?.definingClass == "Lcom/playz/tv/activities/PlayerActivity;" && ref.name == "r0" && ref.type == "Z"
         }) { "Unexpected fullscreen exit branches; refusing to patch." }
         // Insertion before a branch-targeted return could otherwise be skipped.
         val pcs = insns.runningFold(0) { pc, instruction -> pc + instruction.codeUnits }
         val stateRef = (insns[0] as? ReferenceInstruction)?.reference as? FieldReference
         check(insns[0].opcode == Opcode.IGET_BOOLEAN && stateRef?.definingClass == "Lcom/playz/tv/activities/PlayerActivity;" &&
-              stateRef.name == "s0" && stateRef.type == "Z" &&
+              stateRef.name == "r0" && stateRef.type == "Z" &&
               (insns[0] as? TwoRegisterInstruction)?.registerA == 0 &&
               (insns[0] as? TwoRegisterInstruction)?.registerB == 3 &&
               insns[2].opcode == Opcode.IF_EQZ &&
@@ -117,7 +117,7 @@ val hidePlaybackControlsPatch = bytecodePatch(
         }) { "Fullscreen return is branch-targeted; refusing to patch." }
         returns.asReversed().forEach { index ->
             toggle.addInstructions(index, """
-                iget-object v0, p0, Lcom/playz/tv/activities/PlayerActivity;->f0:Landroidx/media3/ui/PlayerView;
+                iget-object v0, p0, Lcom/playz/tv/activities/PlayerActivity;->e0:Landroidx/media3/ui/PlayerView;
                 invoke-virtual {v0}, Landroidx/media3/ui/PlayerView;->b()V
             """)
         }

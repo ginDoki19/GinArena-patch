@@ -54,21 +54,21 @@ private object PlayZAppCreateFingerprint : Fingerprint(
 )
 
 /**
- * `ic.b.<init>(Context,String,String)V` - the adapter base's constructor.
+ * `oc.b.<init>(Context,String,String)V` - the adapter base's constructor.
  *
  * The hook registers the adapter itself, where `this` IS the adapter. Both ic.d constructors chain
  * here, so the category adapter and the one beside it are both registered, and the hook that sorts
  * passes the adapter it was called on anyway.
  */
 private object PlayZAdapterInitFingerprint : Fingerprint(
-    definingClass = "Lic/b;",
+    definingClass = "Loc/b;",
     name = "<init>",
     returnType = "V",
     parameters = listOf("Landroid/content/Context;", "Ljava/lang/String;", "Ljava/lang/String;"),
 )
 
 /**
- * `ic.b.g(Ljava/util/List;)V` - the adapter's own setter.
+ * `oc.b.h(Ljava/util/List;)V` - the adapter's own setter.
  *
  * Every submit goes through here: the category constructor calls it, the filter calls it twice,
  * and the second adapter subclass calls it too. The body clears the field, copies the argument in,
@@ -76,24 +76,24 @@ private object PlayZAdapterInitFingerprint : Fingerprint(
  * field afterwards.
  */
 private object PlayZAdapterSetListFingerprint : Fingerprint(
-    definingClass = "Lic/b;",
-    name = "g",
+    definingClass = "Loc/b;",
+    name = "h",
     returnType = "V",
     parameters = listOf("Ljava/util/List;"),
 )
 
 /**
- * `ic.d.d(Lo4/z0;I)V` - the row bind of both adapter modes.
+ * `oc.d.e(Lt4/w0;I)V` - the row bind of both adapter modes.
  *
  * Pinned to the defining class on purpose: `d(ViewHolder,int)` exists on every adapter in the dex.
  * The two casts below are then used to prove which branch was reached, rather than trusting a
  * switch value.
  */
 private object PlayZCategoryBindFingerprint : Fingerprint(
-    definingClass = "Lic/d;",
-    name = "d",
+    definingClass = "Loc/d;",
+    name = "e",
     returnType = "V",
-    parameters = listOf("Lq4/z0;", "I"),
+    parameters = listOf("Lt4/w0;", "I"),
 )
 
 @Suppress("unused")
@@ -113,8 +113,8 @@ val pinCategoriesPatch = bytecodePatch(
     execute {
         check(
             packageMetadata.packageName == "com.playz.tv" &&
-                packageMetadata.versionName == "2.3.1" &&
-                packageMetadata.versionCode == "8"
+                packageMetadata.versionName == "2.5" &&
+                packageMetadata.versionCode == "9"
         ) { "Unsupported PlayZ TV build for the category pinning patch." }
 
         // ---- 0. no-op on a second application ---------------------------------------------
@@ -161,19 +161,19 @@ val pinCategoriesPatch = bytecodePatch(
         val bind = PlayZCategoryBindFingerprint.method
         val row = bind.instructions.toList()
 
-        // The category branch is the one that casts the holder to Lic/c and its model to Lqc/b:
+        // The category branch is the one that casts the holder to Loc/c and its model to Lyc/b:
         // the other branch casts Lic/m and Lqc/f. Both casts must be present before this patch
         // writes anything, because the row hook is inside that branch and nowhere else.
         val holderIdx = row.indexOfFirst { i ->
             val t = (i as? ReferenceInstruction)?.reference?.toString()
-            t == "Lic/c;" && i.opcode == Opcode.CHECK_CAST
+            t == "Loc/c;" && i.opcode == Opcode.CHECK_CAST
         }
         val modelIdx = row.indexOfFirst { i ->
             val t = (i as? ReferenceInstruction)?.reference?.toString()
-            t == "Lqc/b;" && i.opcode == Opcode.CHECK_CAST
+            t == "Lyc/b;" && i.opcode == Opcode.CHECK_CAST
         }
         check(holderIdx >= 0 && modelIdx >= 0) {
-            "PlayZ's category bind branch (Lic/c + Lqc/b) was not found in Lic/d;->d; " +
+            "PlayZ's category bind branch (Loc/c + Lyc/b) was not found in Loc/d;->e; " +
                 "refusing to patch a screen this patch cannot name."
         }
 
@@ -187,7 +187,7 @@ val pinCategoriesPatch = bytecodePatch(
                 m.parameterTypes.map { it.toString() } == listOf("Ljava/lang/CharSequence;")
         }
         check(setTextIdx != null) {
-            "Could not find the category title setText in Lic/d;->d; refusing to patch."
+            "Could not find the category title setText in Loc/d;->e; refusing to patch."
         }
         val titleRegNo = receiverRegisterOf(row[setTextIdx!!])
             ?: error("The title setText is not a five-register invoke; refusing to guess a view.")

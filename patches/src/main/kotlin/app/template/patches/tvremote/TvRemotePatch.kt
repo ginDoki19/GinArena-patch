@@ -38,9 +38,13 @@ private data class Spec(val pkg: String, val ver: String, val code: String,
 private val cricz = Spec("com.pro.cricztv","7.3","10", "Lcom/pro/cricztv/activities/PlayerActivity;", "z",
     listOf("Ljava/lang/String;","Ljava/lang/String;","Ljava/lang/String;","Ljava/lang/String;","Ljava/util/Map;"),391,
     "g","Lg4/r;","J", 0x7f0a025a,0x7f0a02a0,"share_app_btn",0x7f0a0148,0x7f0a0142,0x7f0a0143,0x7f0a0174)
-private val playz = Spec("com.playz.tv","2.3.1","8", "Lcom/playz/tv/activities/PlayerActivity;", "B",
-    listOf("Ljava/lang/String;","Ljava/lang/String;","Ljava/lang/String;","Ljava/lang/String;","Ljava/util/Map;","Z"),441,
-    "h","Li4/r;","I", 0x7f0a0262,0x7f0a02ac,"share_app_btn",0x7f0a0153,0x7f0a014d,0x7f0a014e,0x7f0a0180)
+// 2.5 (9): re-verified against the released APK. The stream method was renamed B -> A (438 insns,
+// up from 441); every id moved again because the resource table grew - `player_view` 0x7f0a026b,
+// `share_app_btn` 0x7f0a02b6, `exo_progress` 0x7f0a0159, `exo_pause` 0x7f0a0153,
+// `exo_play` 0x7f0a0154, `fullscreen` 0x7f0a0186.
+private val playz = Spec("com.playz.tv","2.5","9", "Lcom/playz/tv/activities/PlayerActivity;", "A",
+    listOf("Ljava/lang/String;","Ljava/lang/String;","Ljava/lang/String;","Ljava/lang/String;","Ljava/util/Map;","Z"),438,
+    "h","Ll4/r;","I", 0x7f0a026b,0x7f0a02b6,"share_app_btn",0x7f0a0159,0x7f0a0153,0x7f0a0154,0x7f0a0186)
 private val crexify = Spec("com.crexify.tv","4.5","12", "Lcom/crexify/tv/activities/PlayerActivity;", "A",
     listOf("Ljava/lang/String;","Ljava/lang/String;","Ljava/lang/String;","Ljava/lang/String;","Ljava/util/Map;","Z"),441,
     "h","Lg62;","E", 0x7f0a0267,0x7f0a02b1,"share_app_btn",0x7f0a0153,0x7f0a014d,0x7f0a014e,0x7f0a0180)
@@ -281,7 +285,7 @@ private val playzStart=Fingerprint(definingClass=playz.activity,name=playz.strea
 private val sktechStart=Fingerprint(definingClass=sktech.activity,name=sktech.streamMethod,returnType="V",parameters=sktech.streamArgs)
 private val crexifyStart=Fingerprint(definingClass=crexify.activity,name=crexify.streamMethod,returnType="V",parameters=crexify.streamArgs)
 private val criczToggle=Fingerprint(definingClass=cricz.activity,name="E",returnType="V",parameters=emptyList())
-private val playzToggle=Fingerprint(definingClass=playz.activity,name="I",returnType="V",parameters=emptyList())
+private val playzToggle=Fingerprint(definingClass=playz.activity,name="H",returnType="V",parameters=emptyList())
 private val sktechToggle=Fingerprint(definingClass=sktech.activity,name="F",returnType="V",parameters=emptyList())
 private val crexifyToggle=Fingerprint(definingClass=crexify.activity,name="H",returnType="V",parameters=emptyList())
 private val criczShow=Fingerprint(definingClass="Landroidx/media3/ui/PlayerView;",name="g",returnType="V",parameters=listOf("Z"))

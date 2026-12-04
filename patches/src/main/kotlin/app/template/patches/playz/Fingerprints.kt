@@ -3,10 +3,10 @@ package app.template.patches.playz
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.string
 
-internal const val PLAYZ_DATA_HELPER_CLASS = "Lwc/d;"
-internal const val PLAYZ_CONFIG_CLASS = "Lqc/a;"
+internal const val PLAYZ_DATA_HELPER_CLASS = "Led/f;"
+internal const val PLAYZ_CONFIG_CLASS = "Lyc/a;"
 internal const val PLAYZ_APPLICATION_CLASS = "Lcom/playz/tv/app/ProApplication;"
-internal const val PLAYZ_TELEGRAM_DIALOG_CLASS = "Llc/n;"
+internal const val PLAYZ_TELEGRAM_DIALOG_CLASS = "Lsc/m;"
 internal const val PLAYZ_PX_CLASS = "Lcom/playz/tv/utils/Px;"
 
 /**
@@ -48,12 +48,12 @@ internal object PlayZPxAppFingerprint : Fingerprint(
 )
 
 /**
- * Matches `wc.d.u(Context, ProApplication, JSONObject)qc.a`, the central `app.txt` JSON parser
+ * Matches `ed.f.v(Context, ProApplication, JSONObject)yc.a`, the central `app.txt` JSON parser
  * that populates the remote-config fields used for banner/start/support/external ads.
  */
 internal object PlayZParseAppConfigFingerprint : Fingerprint(
     definingClass = PLAYZ_DATA_HELPER_CLASS,
-    name = "u",
+    name = "v",
     returnType = PLAYZ_CONFIG_CLASS,
     parameters = listOf(
         "Landroid/content/Context;",
@@ -70,12 +70,12 @@ internal object PlayZParseAppConfigFingerprint : Fingerprint(
 )
 
 /**
- * Matches `wc.d.y(Context)V`, the timed external/support popunder trigger that starts
+ * Matches `ed.f.z(Context)V`, the timed external/support popunder trigger that starts
  * `CustomBrowserActivity` with `external_ad_url` after repeated player opens.
  */
 internal object PlayZLaunchExternalAdFingerprint : Fingerprint(
     definingClass = PLAYZ_DATA_HELPER_CLASS,
-    name = "y",
+    name = "z",
     returnType = "V",
     parameters = listOf("Landroid/content/Context;"),
     filters = listOf(
@@ -89,7 +89,7 @@ internal object PlayZLaunchExternalAdFingerprint : Fingerprint(
 )
 
 /**
- * Matches `lc.n.a(Context, String)V`, the helper that shows the `dialog_telegram` promo dialog
+ * Matches `sc.m.a(Context, String)V`, the helper that shows the `dialog_telegram` promo dialog
  * when the `tg_dialog` preference allows it.
  */
 internal object PlayZTelegramDialogFingerprint : Fingerprint(

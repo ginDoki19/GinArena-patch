@@ -10,6 +10,9 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import app.template.patches.shared.patching.replaceWithCleanBody
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.OffsetInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 
 /** DEX access-flag bit for `native`; a method given a Java body must not keep it. */
 private const val NATIVE_ACCESS_FLAG = 0x0100
@@ -36,7 +39,7 @@ val playzRemoveAdsAndPopupsPatch = bytecodePatch(
         // `return-void`, so a one-instruction body is the positive evidence the work is already done.
         //
         // The old guard asked the shared apkAlreadyPatched() helper about PLAYZ_DATA_HELPER_CLASS
-        // (Lwc/d;), which is the JSON parser and never loads a native library. That helper reads "no
+        // (then wc.d in 2.3.1), which is the JSON parser and never loads a native library. That helper reads "no
         // loadLibrary present" as "already patched" - true of stock - so it skipped the anti-tamper
         // work on the very first run and the patched APK crashed on launch.
         val pxClinitHere = classDefByOrNull(PLAYZ_PX_CLASS)
@@ -88,7 +91,7 @@ val playzRemoveAdsAndPopupsPatch = bytecodePatch(
         )
         val javaPxApp = pxApp.replaceWithCleanBody(
             owner = pxClass,
-            registerCount = 10,
+            registerCount = 11,
             clearFlags = NATIVE_ACCESS_FLAG,
             smaliBody = """
                 if-eqz p1, :empty_out
@@ -170,30 +173,38 @@ val playzRemoveAdsAndPopupsPatch = bytecodePatch(
             )
         }
 
-        // 1. Sanitize the parsed `app.txt` config at the single choke point (`wc.d.u`).
+        // 1. Sanitize the parsed `app.txt` config at the single choke point (`ed.f.v`).
         //    Stock writes all remote ad fields/preferences first; immediately before
         //    `return-object v0`, force the app's own disabled values:
         //    banner/start = "no", supportAd/supportOpenTutorial = "", external prefs off/empty.
         //    Existing installs are cleaned on the next successful config parse.
         run {
+              // yc.a.w is the server-supplied app_version. Its only two readers are the update-banner
+              // compares in SplashActivity.A and PlayerActivity.v ("if serverVersion > installed, show
+              // banner"). Zeroing it in this same block means that compare can never fire, so the
+              // "update to the latest version" marquee never appears - and keeps not appearing after
+              // future server bumps, which is the point: a patched build keeps its stock versionCode,
+              // so otherwise the banner would return on every release.
             val returnIdx = parseConfig.instructions.indexOfLast { it.opcode == Opcode.RETURN_OBJECT }
-            if (returnIdx < 0) throw PatchException("Could not find return-object in wc.d.u")
+            if (returnIdx < 0) throw PatchException("Could not find return-object in ed.f.v")
             val retReg = (parseConfig.instructions[returnIdx] as OneRegisterInstruction).registerA
-            check(retReg == 0) { "Expected qc.a return register v0 in wc.d.u, got v$retReg" }
+            check(retReg == 0) { "Expected yc.a return register v0 in ed.f.v, got v$retReg" }
 
             parseConfig.addInstructions(
                 returnIdx,
                 """
                     const-string v1, "no"
-                    iput-object v1, v0, Lqc/a;->h:Ljava/lang/String;
-                    iput-object v1, v0, Lqc/a;->i:Ljava/lang/String;
-                    iput-object v1, v0, Lqc/a;->j:Ljava/lang/String;
-                    iput-object v1, v0, Lqc/a;->k:Ljava/lang/String;
+                    iput-object v1, v0, Lyc/a;->h:Ljava/lang/String;
+                    iput-object v1, v0, Lyc/a;->i:Ljava/lang/String;
+                    iput-object v1, v0, Lyc/a;->j:Ljava/lang/String;
+                    iput-object v1, v0, Lyc/a;->k:Ljava/lang/String;
                     const-string v2, ""
-                    iput-object v2, v0, Lqc/a;->p:Ljava/lang/String;
-                    iput-object v2, v0, Lqc/a;->q:Ljava/lang/String;
+                    iput-object v2, v0, Lyc/a;->p:Ljava/lang/String;
+                    iput-object v2, v0, Lyc/a;->q:Ljava/lang/String;
+                    const/4 v6, 0x0
+                    iput v6, v0, Lyc/a;->w:I
                     sget-object v4, Lcom/playz/tv/app/ProApplication;->S:Lcom/playz/tv/app/ProApplication;
-                    invoke-static {v4}, Lwc/d;->j(Landroid/content/Context;)Landroid/content/SharedPreferences${'$'}Editor;
+                    invoke-static {v4}, Led/f;->k(Landroid/content/Context;)Landroid/content/SharedPreferences${'$'}Editor;
                     move-result-object v4
                     const/4 v3, 0x0
                     const-string v5, "tv_external_ad_enabled"
@@ -214,7 +225,7 @@ val playzRemoveAdsAndPopupsPatch = bytecodePatch(
             )
         }
 
-        // 2. Disable the timed external/support browser popunder (`wc.d.y(Context)V`).
+        // 2. Disable the timed external/support browser popunder (`ed.f.z(Context)V`).
         //    Player start paths can still call it; it now returns before reading preferences
         //    or starting Support/CustomBrowser activities.
         launchExternalAd.replaceWithCleanBody(
@@ -223,12 +234,13 @@ val playzRemoveAdsAndPopupsPatch = bytecodePatch(
             smaliBody = "return-void",
         )
 
-        // 3. Suppress only the automatic Telegram promo dialog (`lc.n.a(Context, String)V`).
+        // 3. Suppress only the automatic Telegram promo dialog (`sc.m.a(Context, String)V`).
         //    Explicit Telegram buttons/cards elsewhere are left untouched.
         telegramDialog.replaceWithCleanBody(
             owner = telegramDialogClass,
             registerCount = 3,
             smaliBody = "return-void",
         )
+
     }
 }
