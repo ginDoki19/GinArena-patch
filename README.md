@@ -346,11 +346,17 @@ The bundle summary below is refreshed automatically by the release workflow.
 <summary><b>📺 Shared TV Patches</b> — category pinning, playback controls, TV search &amp; debloat matrix</summary>
 <br>
 
+<a id="hide-playback-controls-at-stream-open-crexify-tv-android-tv"></a>
 <a id="hide-playback-controls-at-stream-open-crexify-tv"></a>
+<a id="hide-playback-controls-at-stream-open-cricfy-tv-android-tv"></a>
 <a id="hide-playback-controls-at-stream-open-cricfy-tv"></a>
+<a id="hide-playback-controls-at-stream-open-cricz-tv-android-tv"></a>
 <a id="hide-playback-controls-at-stream-open-cricz-tv"></a>
+<a id="hide-playback-controls-at-stream-open-playfy-tv-android-tv"></a>
 <a id="hide-playback-controls-at-stream-open-playfy-tv"></a>
+<a id="hide-playback-controls-at-stream-open-playz-tv-android-tv"></a>
 <a id="hide-playback-controls-at-stream-open-playz-tv"></a>
+<a id="hide-playback-controls-at-stream-open-sk-tech-tv-android-tv"></a>
 <a id="hide-playback-controls-at-stream-open-sk-tech-tv"></a>
 
 
@@ -358,22 +364,34 @@ The bundle summary below is refreshed automatically by the release workflow.
 
 *On by default* for **CRICFy TV, CricZ TV, CrexiFy TV, PlayZ TV, SK Tech TV, and Playfy TV**. Keeps player controls hidden when a stream opens or switches between embedded and fullscreen; controls remain available via touch or remote.
 
+<a id="improve-android-tv-playback-controls-cricfy-tv-android-tv"></a>
 <a id="improve-android-tv-playback-controls-cricfy-tv"></a>
+<a id="improve-android-tv-playback-controls-playfy-tv-android-tv"></a>
 <a id="improve-android-tv-playback-controls-playfy-tv"></a>
+<a id="improve-android-tv-playback-controls-cricz-tv-android-tv"></a>
 <a id="improve-android-tv-playback-controls-cricz-tv"></a>
+<a id="improve-android-tv-playback-controls-playz-tv-android-tv"></a>
 <a id="improve-android-tv-playback-controls-playz-tv"></a>
+<a id="improve-android-tv-playback-controls-crexify-tv-android-tv"></a>
 <a id="improve-android-tv-playback-controls-crexify-tv"></a>
+<a id="improve-android-tv-playback-controls-sk-tech-tv-android-tv"></a>
 <a id="improve-android-tv-playback-controls-sk-tech-tv"></a>
 
 ### Improve Android TV playback controls
 
 *On by default* for **CRICFy TV 7.5, CricZ TV 7.3, PlayZ TV 2.5, CrexiFy TV 4.5, SK Tech TV 2.7, and Playfy TV 1.7** (depends on **Hide playback controls at stream open**). Prefers the seekbar over play/pause on TV when controls open, restores player focus across transitions, and on CRICFy multi-source streams helps retain seekbar focus when source tabs auto-focus. Seeking depends on stream support; SK Tech still needs a real-device playback/remote check.
 
+<a id="pin-favourite-categories-to-the-top-crexify-tv-android-tv"></a>
 <a id="pin-favourite-categories-to-the-top-crexify-tv"></a>
+<a id="pin-favourite-categories-to-the-top-cricfy-tv-android-tv"></a>
 <a id="pin-favourite-categories-to-the-top-cricfy-tv"></a>
+<a id="pin-favourite-categories-to-the-top-cricz-tv-android-tv"></a>
 <a id="pin-favourite-categories-to-the-top-cricz-tv"></a>
+<a id="pin-favourite-categories-to-the-top-playfy-tv-android-tv"></a>
 <a id="pin-favourite-categories-to-the-top-playfy-tv"></a>
+<a id="pin-favourite-categories-to-the-top-playz-tv-android-tv"></a>
 <a id="pin-favourite-categories-to-the-top-playz-tv"></a>
+<a id="pin-favourite-categories-to-the-top-sk-tech-tv-android-tv"></a>
 <a id="pin-favourite-categories-to-the-top-sk-tech-tv"></a>
 
 <a id="pin-favourite-categories"></a>
@@ -390,11 +408,17 @@ The bundle summary below is refreshed automatically by the release workflow.
 
 *On by default* for **CRICFy TV 7.5 (build 55)**. Opens search on Android TV, keeps the soft keyboard connected during category searches on TV/phones, and clears TV search when navigating away or closing the search bar (hiding only the keyboard preserves the query).
 
+<a id="remove-ads--restrictions-crexify-tv-android-tv"></a>
 <a id="remove-ads--restrictions-crexify-tv"></a>
+<a id="remove-ads--restrictions-cricfy-tv-android-tv"></a>
 <a id="remove-ads--restrictions-cricfy-tv"></a>
+<a id="remove-ads--restrictions-cricz-tv-android-tv"></a>
 <a id="remove-ads--restrictions-cricz-tv"></a>
+<a id="remove-ads--restrictions-playfy-tv-android-tv"></a>
 <a id="remove-ads--restrictions-playfy-tv"></a>
+<a id="remove-ads--restrictions-playz-tv-android-tv"></a>
 <a id="remove-ads--restrictions-playz-tv"></a>
+<a id="remove-ads--restrictions-sk-tech-tv-android-tv"></a>
 <a id="remove-ads--restrictions-sk-tech-tv"></a>
 
 ### Remove ads & restrictions

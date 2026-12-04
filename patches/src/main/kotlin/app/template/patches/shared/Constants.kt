@@ -3,6 +3,7 @@ package app.template.patches.shared
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
+import app.morphe.patcher.patch.FormFactor
 import app.morphe.patcher.patch.SupportedAbi
 
 object Constants {
@@ -66,7 +67,8 @@ object Constants {
                 minSdk = 24,
                 description = "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 7.0+), build 55"
             )
-        )
+        ),
+        formFactor = FormFactor.TV
     )
 
     val COMPATIBILITY_CRICZ_TV = Compatibility(
@@ -82,7 +84,8 @@ object Constants {
                 minSdk = 23,
                 description = "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 10"
             )
-        )
+        ),
+        formFactor = FormFactor.TV
     )
 
     /** Signing certificate of the tested CrexiFy TV 4.5 (12) universal APK. */
@@ -99,7 +102,8 @@ object Constants {
                 minSdk = 23,
                 description = "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 12"
             )
-        )
+        ),
+        formFactor = FormFactor.TV
     )
 
     val COMPATIBILITY_PLAYZ_TV = Compatibility(
@@ -115,7 +119,8 @@ object Constants {
                 minSdk = 23,
                 description = "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 9"
             )
-        )
+        ),
+        formFactor = FormFactor.TV
     )
 
     val COMPATIBILITY_MX_PLAYER_AD = Compatibility(
@@ -153,7 +158,8 @@ object Constants {
                 minSdk = 23,
                 description = "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 18"
             )
-        )
+        ),
+        formFactor = FormFactor.TV
     )
 
     val COMPATIBILITY_PLAYFY_TV = Compatibility(
@@ -169,7 +175,8 @@ object Constants {
                 minSdk = 21,
                 description = "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 5.0+), build 8"
             )
-        )
+        ),
+        formFactor = FormFactor.TV
     )
 
     val COMPATIBILITY_APK_DECOMPILER = Compatibility(
