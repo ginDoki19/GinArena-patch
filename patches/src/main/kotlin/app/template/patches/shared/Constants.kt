@@ -21,7 +21,7 @@ object Constants {
     /** SHA-256 of the official signing certificate used by CricZ TV 7.3 (10). */
     private const val CRICZ_SIGNER_SHA256 = "9ff349c0c047abd68e169980484b43926b6ff2d251a430fe44e3ae3e2930e1d2"
 
-    /** SHA-256 of the official signing certificate used by PlayZ TV 2.3.1 (8). */
+    /** SHA-256 of the official signing certificate used by PlayZ TV (unchanged across 2.3.1 and 2.5). */
     private const val PLAYZ_TV_SIGNER_SHA256 = "05ecca660d7656ce2c65a878c9e49a169558c2a44976f26c369393eccf9dc44b"
 
     /** SHA-256 of the official signing certificate used by MX Player (com.mxtech.videoplayer.ad). */

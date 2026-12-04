@@ -45,10 +45,10 @@ jobs:
         include:
           - app: playz
             pkg: com.playz.tv
-            version: '2.3.1'
-            versionCode: '8'
-            url: https://files.catbox.moe/n9pvg2.apk
-            sha256: 003c8b6e9afe4a3f17ab45112a99ad8d2bf715f1981a521c61dab5f453a1d827
+            version: '2.5'
+            versionCode: '9'
+            url: https://files.catbox.moe/lbxlb9.apk
+            sha256: 90b2ab6f58925384efa34518b18ad662e5d14fc3be708d913737f1f0acac3d4d
           - app: playfy
             pkg: com.playfy.tv
             version: '1.7'
@@ -152,6 +152,12 @@ jobs:
           jq -e '.success == true' /tmp/validate/defaults.json >/dev/null \
             || { echo "::error::defaults run failed"; cat /tmp/validate/defaults.json; exit 1; }
           jq -r '.appliedPatches[]' /tmp/validate/defaults.json | sed 's/^/  applied: /'
+          # A run where every card was filtered as "incompatible with <pkg> <version>" still exits 0
+          # and still writes a signed APK, so a stale version pin silently ships stock. That is
+          # exactly how PlayZ 2.5 was "patched" without a single patch being applied.
+          APPLIED=$(jq '.appliedPatches | length' /tmp/validate/defaults.json)
+          [ "${APPLIED:-0}" -gt 0 ] \
+            || { echo "::error::0 patches applied for ${{ matrix.pkg }} ${{ matrix.version }} (versionCode ${{ matrix.versionCode }}): every patch was filtered as incompatible, so the compatibility gate and this matrix are out of sync"; exit 1; }
 
       # The run that actually proves the extension contract: force-enable EVERY patch.
       - name: Validate — every patch enabled

@@ -14,12 +14,12 @@ import app.template.patches.shared.patching.alreadyPatched
 import app.template.patches.shared.patching.receiverRegisterOf
 
 /**
- * PlayZ TV 2.3.1 - pin categories to the top of the Category section, at runtime, from the app.
+ * PlayZ TV 2.5 - pin categories to the top of the Category section, at runtime, from the app.
  *
  * Issue #52, ported from Playfy TV. Every anchor below was read off THIS app's disassembly; the
  * notes say what was found, because two of PlayZ's shapes are different from the apps before it.
  *
- * Anchors, verified against PlayZ TV 2.3.1 (versionCode 8),
+ * Anchors, verified against PlayZ TV 2.5 (versionCode 9),
  * sha256 003c8b6e9afe4a3f17ab45112a99ad8d2bf715f1981a521c61dab5f453a1d827:
  *
  *   1. ProApplication.onCreate()V      -> init(Context) + useProfile(2)
