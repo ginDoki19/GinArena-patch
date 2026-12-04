@@ -1,3 +1,9 @@
+## [2.18.0-dev.9](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0-dev.8...v2.18.0-dev.9) (2026-12-04)
+
+### 🐛 Bug Fixes
+
+* **playz:** don't hardcode ProApplication->S, it changed type in 2.5 ([01b6f39](https://github.com/ginDoki19/GinArena-patch/commit/01b6f39d5621b0bcca57519ff306065868d79b77))
+
 ## [2.18.0-dev.8](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0-dev.7...v2.18.0-dev.8) (2026-12-04)
 
 ### ✨ New Features

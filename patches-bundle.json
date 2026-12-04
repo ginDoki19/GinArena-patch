@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-04T12:20:01",
-  "description": "## [2.18.0-dev.8](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0-dev.7...v2.18.0-dev.8) (2026-12-04)\n\n### ✨ New Features\n\n* **playz:** support PlayZ 2.5 (build 9) and drop 2.3.1 ([e7b0a9d](https://github.com/ginDoki19/GinArena-patch/commit/e7b0a9d68a9b0c06cf40257e059cb0baa3a95919))",
-  "download_url": "https://github.com/ginDoki19/GinArena-patch/releases/download/v2.18.0-dev.8/patches-2.18.0-dev.8.mpp",
+  "created_at": "2026-12-04T12:58:35",
+  "description": "## [2.18.0-dev.9](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0-dev.8...v2.18.0-dev.9) (2026-12-04)\n\n### 🐛 Bug Fixes\n\n* **playz:** don't hardcode ProApplication->S, it changed type in 2.5 ([01b6f39](https://github.com/ginDoki19/GinArena-patch/commit/01b6f39d5621b0bcca57519ff306065868d79b77))",
+  "download_url": "https://github.com/ginDoki19/GinArena-patch/releases/download/v2.18.0-dev.9/patches-2.18.0-dev.9.mpp",
   "signature_download_url": "",
-  "version": "2.18.0-dev.8"
+  "version": "2.18.0-dev.9"
 }
