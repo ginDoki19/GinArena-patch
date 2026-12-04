@@ -423,17 +423,17 @@ The bundle summary below is refreshed automatically by the release workflow.
 
 ### Remove ads & restrictions
 
-*On by default* for **CricZ TV 7.3, SK Tech TV 2.7, and Playfy TV 1.7** — removes ads, promo popups, push notifications, and telemetry while keeping channels working:
+*On by default* for **PlayZ TV 2.5, CrexiFy TV 4.5, CricZ TV 7.3, SK Tech TV 2.7, and Playfy TV 1.7** — removes ads, promo popups, push notifications, and telemetry while keeping channels working:
 
-| Option | CricZ TV | SK Tech TV | Playfy TV | Notes |
-|---|:---:|:---:|:---:|---|
-| Hide promo announcement bar | **on** | — | — | Hides top promo banner |
-| Remove push notifications | **on** | **on** | **on** | Blocks promo push & permission prompts |
-| Bypass update & force-update screen | **on** | **on** | **on** | Skips forced update lockouts |
-| Bypass root & sniffer checks | off | off | — | Enable only if stock refuses to open on your device |
-| Bypass sniffer-app check | — | — | off | Enable only if blocked by installed network tools |
-| Strip native & telemetry bloat | off | off | off | Removes unused libs/telemetry to save space |
-| Disable WebActivity (potential ad surface) | — | off | — | Blocks in-app web views (score pages also close) |
+| Option | PlayZ TV | CrexiFy TV | CricZ TV | SK Tech TV | Playfy TV | Notes |
+|---|:---:|:---:|:---:|:---:|:---:|---|
+| Hide promo announcement bar | — | — | **on** | — | **on** | Hides the scrolling promo card on Events and Player |
+| Remove push notifications | **on** | **on** | **on** | **on** | **on** | Unregisters FCM and skips the permission prompt |
+| Bypass update & force-update screen | — | — | **on** | **on** | **on** | Skips forced update lockouts |
+| Bypass root & sniffer checks | — | — | off | off | — | Enable only if stock refuses to open on your device |
+| Bypass sniffer-app check | — | — | — | — | off | Enable only if blocked by installed network tools |
+| Strip native & telemetry bloat | — | — | off | off | off | Removes unused libs/telemetry to save space |
+| Disable WebActivity (potential ad surface) | — | — | — | off | — | Blocks in-app web views (score pages also close) |
 
 </details>
 
@@ -556,6 +556,8 @@ Uses **Remove ads, telemetry & restrictions** *(on by default)* to strip banners
 
 *On by default.* Suppresses startup/banner ads, the automatic Telegram prompt, and the promo ticker (including other server notices on the ticker; manual links remain). Also adapts the signer-bound decoder and disables its startup integrity check for re-signed builds.
 
+- **Remove push notifications — on by default.** Unregisters CrexiFy's `PushService`, Firebase Messaging and the C2DM receiver, blanks the receive handler, and skips the FCM token request that would otherwise crash once the component is gone. The Android 13+ permission prompt is skipped with it.
+
 | Field | Value |
 |---|---|
 | Package & Version | `com.crexify.tv` — **4.5** (build `12`, universal APK). Only `4.5` is supported. |
@@ -570,7 +572,10 @@ Uses **Remove ads, telemetry & restrictions** *(on by default)* to strip banners
 
 #### Remove ads & restrictions
 
-*On by default.* Removes ads, timed popunder pages, and the automatic Telegram popup while keeping manual links, permissions, and channels untouched.
+*On by default.* Removes ads, timed popunder pages, and the automatic Telegram popup while keeping manual links and channels untouched.
+
+- **Push notifications — on by default.** Unregisters PlayZ's own `PushService`, Firebase Messaging and the C2DM receiver, and replaces the receive handler so a message cannot post. The Android 13+ notification permission prompt is skipped in the same pass, so nothing asks for a permission the build no longer holds.
+- **What still works:** channels, search, categories, the player, and every manual Telegram button in the app.
 
 | Field | Value |
 |---|---|
@@ -599,7 +604,12 @@ Uses **Remove ads, telemetry & restrictions** *(on by default)* to skip ads and 
 <summary><b>📺 Playfy TV</b> (<code>1.7</code>, build <code>8</code>) — Ad/telemetry removal &amp; stock APK</summary>
 <br>
 
-Uses **Remove ads, telemetry & restrictions** *(on by default)* to remove pre-roll/banner/sponsor ads, the startup Telegram popup, the player app logo, forced updates, and installed-app checks while keeping channels working. *(Note: on one tested device Playfy stayed on the splash screen — still under investigation.)*
+Uses **Remove ads, telemetry & restrictions** *(on by default)* to remove pre-roll/banner/sponsor ads, the startup Telegram popup, the player app logo, forced updates, and installed-app checks while keeping channels working.
+
+- **Hide promo announcement bar — on by default.** Collapses the scrolling announcement card on the Events list and in the player. The card is filled by a single method that reads one server-supplied string, and that method is the choke point: it now reads an empty string and hides the card, so nothing is left to scroll and its link cannot open.
+- **Remove push notifications — on by default.** Playfy already unregistered FCM; this is unchanged and stays on.
+
+*(Note: on one tested device Playfy stayed on the splash screen — still under investigation.)*
 
 | Field | Value |
 |---|---|

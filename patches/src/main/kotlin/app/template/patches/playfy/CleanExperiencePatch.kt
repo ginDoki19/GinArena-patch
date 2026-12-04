@@ -22,6 +22,8 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction21c
+import com.android.tools.smali.dexlib2.immutable.reference.ImmutableStringReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
@@ -49,6 +51,7 @@ val removeAdsTelemetryAndRestrictionsPatch = bytecodePatch(
     dependsOn(hidePlayerAppLogoPatch)
 
     // Surface all user-configurable options on this single Playfy TV patch.
+    val hidePromoMarquee by hidePromoMarqueeOption
     val removePushNotifications by removePushNotificationsOption()
     val bypassUpdateGate by bypassUpdateGateOption()
     val bypassEnvironmentChecks by bypassEnvironmentChecksOption()
@@ -84,6 +87,9 @@ val removeAdsTelemetryAndRestrictionsPatch = bytecodePatch(
         val telegramDialogPrefIdx = MainActivityOnCreateFingerprint.instructionMatches[0].index
         val telegramDialogGetBooleanIdx = MainActivityOnCreateFingerprint.instructionMatches[1].index
         val telegramDialogResultIdx = MainActivityOnCreateFingerprint.instructionMatches[2].index
+
+        val promoMarquee = PromoMarqueeFingerprint.method
+        val promoMarqueeClick = PromoMarqueeClickFingerprint.method
 
         val appOnCreate = AppOnCreateFingerprint.method
         val pushServiceClass = PushServiceMessageReceivedFingerprint.classDef
@@ -379,7 +385,91 @@ val removeAdsTelemetryAndRestrictionsPatch = bytecodePatch(
         }
 
         // ====================================================================
-        // 5. Push notification removal (`removePushNotifications`)
+        // 5. Promo announcement marquee (`hidePromoMarquee`)
+        // ====================================================================
+        //
+        // PlayZ's scrolling banner was removed in its own patch; Playfy ships the same
+        // surface - a `message_card` inflated into the events list and the player, filled from
+        // a server-supplied announcement string and scrolled with a marquee TextView.
+        //
+        // The card is NOT hidden by touching the layouts. Two layouts include it and the same
+        // binding class is reused, so a layout edit has to find both by id and keep working on
+        // the player's copy. The method that fills it is a single choke point: `cf.m.D` is the
+        // only writer of the ticker's text anywhere in the app, so blanking the value it reads
+        // leaves an empty card that never appears rather than three views to keep in sync.
+        //
+        // Clearing the preference is also the honest fix: the click handler resolves the same
+        // `mu` URL out of it, so a blank announcement cannot open a promotion that is no longer
+        // on screen.
+        if (hidePromoMarquee == true) {
+            // 5a. `cf.m.D(...)`: read no announcement text.
+            //
+            // Stock reads `message` with a "" default and calls setText unconditionally. The
+            // default is already empty, so the cheapest correct change is to make the read
+            // return "" whatever the preference holds - the same shape the app itself would
+            // take on a device whose config never delivered a message.
+            run {
+                val insns = promoMarquee.instructions.toList()
+                val messageIdx = insns.indexOfFirst { insn ->
+                    insn.opcode == Opcode.CONST_STRING &&
+                        ((insn as ReferenceInstruction).reference as? StringReference)?.string == "message"
+                }
+                check(messageIdx >= 0) { "Could not find the announcement preference read in cf.m.D." }
+                promoMarquee.replaceInstruction(
+                    messageIdx,
+                    BuilderInstruction21c(
+                        Opcode.CONST_STRING,
+                        (insns[messageIdx] as OneRegisterInstruction).registerA,
+                        ImmutableStringReference(""),
+                    ),
+                )
+            }
+
+            // 5a2. Collapse the card itself.
+            //
+            // A blank ticker still leaves an empty rounded card with its icon, which reads as a
+            // broken banner rather than as no banner. `D` receives the binding in p0 and has
+            // three scratch locals, so the card is hidden right before the method returns -
+            // after the click listener is attached, so no stock instruction is skipped.
+            run {
+                val returnIdx = promoMarquee.instructions.indexOfLast { it.opcode == Opcode.RETURN_VOID }
+                check(returnIdx >= 0) { "Could not find the return of cf.m.D." }
+                promoMarquee.addInstructions(
+                    returnIdx,
+                    """
+                    iget-object v0, p0, Lcom/playfy/tv/databinding/MessageLyBinding;->a:Lcom/google/android/material/card/MaterialCardView;
+                    const/16 v1, 0x8
+                    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+                    """,
+                )
+            }
+
+            // 5b. `fd.b.onClick`: the card's own click resolves `mu` and opens it.
+            //
+            // The listener is attached to a card that is now empty, but the lambda is shared by
+            // every click case in the app and must not be replaced wholesale. Only the two
+            // instructions that load the default URL are touched; the case itself returns right
+            // after, so a blank URL means the handler does nothing.
+            run {
+                val insns = promoMarqueeClick.instructions.toList()
+                val urlIdx = insns.indexOfFirst { insn ->
+                    insn.opcode == Opcode.CONST_STRING &&
+                        ((insn as ReferenceInstruction).reference as? StringReference)?.string == "https://google.com"
+                }
+                check(urlIdx >= 0) { "Could not find the announcement URL default in fd.b.onClick." }
+                promoMarqueeClick.replaceInstruction(
+                    urlIdx,
+                    BuilderInstruction21c(
+                        Opcode.CONST_STRING,
+                        (insns[urlIdx] as OneRegisterInstruction).registerA,
+                        ImmutableStringReference(""),
+                    ),
+                )
+            }
+        }
+
+        // ====================================================================
+        // 6. Push notification removal (`removePushNotifications`)
         // ====================================================================
         if (removePushNotifications == true) {
             // `App.onCreate` unconditionally obtains an FCM token before
@@ -507,7 +597,7 @@ val removeAdsTelemetryAndRestrictionsPatch = bytecodePatch(
         }
 
         // ====================================================================
-        // 6. Sniffer-app lockout bypass (`bypassEnvironmentChecks`)
+        // 7. Sniffer-app lockout bypass (`bypassEnvironmentChecks`)
         // ====================================================================
         if (bypassEnvironmentChecks == true) {
             snifferCheck.replaceWithCleanBody(

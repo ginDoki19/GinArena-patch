@@ -14,12 +14,98 @@ import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OffsetInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.patch.booleanOption
+import app.morphe.patcher.patch.resourcePatch
+import app.template.patches.shared.patching.removeByAndroidName
+import com.android.tools.smali.dexlib2.builder.BuilderInstruction
+import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
+import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction30t
+import com.android.tools.smali.dexlib2.iface.instruction.Instruction
+import org.w3c.dom.Element
 
 /** DEX access-flag bit for `native`; a method given a Java body must not keep it. */
 private const val NATIVE_ACCESS_FLAG = 0x0100
 
 /** The application class whose `message`/`message_url` fields drive the scrolling banner. */
 private const val APP_APPLICATION = "Lcom/playz/tv/app/ProApplication;"
+
+private const val ANDROID_NS = "http://schemas.android.com/apk/res/android"
+
+/** The app's own FCM listener; the Firebase base class is removed from the manifest. */
+private const val PUSH_SERVICE = "com.playz.tv.firebase.PushService"
+
+/**
+ * Whether to strip push notifications. Mirrors the key the sibling TV apps already use, so a
+ * user who learned the setting on one app finds it in the same place here.
+ *
+ * PlayZ ships a real FCM service (`com.playz.tv.firebase.PushService`) that the patch left
+ * running: only POST_NOTIFICATIONS was ever absent from a device, and a manager posting a
+ * notification is subject to that permission only on Android 13+. On 12 and below nothing
+ * gated it at all. Delivery is therefore removed at the source, and the prompt that asks for
+ * the permission is skipped in the same pass.
+ */
+internal val removePushNotificationsOption = booleanOption(
+    key = "removePushNotifications",
+    default = true,
+    title = "Remove push notifications",
+    description = "Disables FCM push notifications and skips the notification permission prompt.",
+)
+
+// ============================================================================
+// Manifest half of push removal.
+//
+// Kept as a separate resource patch because the resource transformer and the
+// bytecode transformer are different passes: `AndroidManifest.xml` can only be
+// edited where a Document is exposed. It carries no user option of its own -
+// it follows the same `removePushNotifications` key that the visible patch
+// surfaces, read from the option store the patcher shares across a run.
+// ============================================================================
+
+internal val playzPushAndManifestPatch = resourcePatch {
+    compatibleWith(COMPATIBILITY_PLAYZ_TV)
+
+    execute {
+        val removePush = removePushNotificationsOption.value == true
+        if (!removePush) return@execute
+
+        document("AndroidManifest.xml").use { manifest ->
+            // The permission merely gates the prompt; without it the app cannot ask, and
+            // without the components below there is nothing to ask for.
+            manifest.removeByAndroidName(
+                "uses-permission",
+                setOf(
+                    "android.permission.POST_NOTIFICATIONS",
+                    "com.google.android.c2dm.permission.RECEIVE",
+                ),
+            )
+
+            // Registration, in the same order the sibling apps remove it:
+            //  - our own listener, so no message is delivered into the app;
+            //  - the Firebase receiver that routes a message to a service;
+            //  - the FirebaseMessagingService declaration itself.
+            //
+            // `com.google.firebase.components.ComponentDiscoveryService` and the RemoteConfig
+            // registrars stay: RemoteConfig is how the app fetches its config, and cutting the
+            // component loader takes that down with it. Removing only the messaging registrar
+            // is precise enough - Firebase simply has no Messaging component to build.
+            manifest.removeByAndroidName(
+                "service",
+                setOf(PUSH_SERVICE, "com.google.firebase.messaging.FirebaseMessagingService"),
+            )
+            manifest.removeByAndroidName(
+                "receiver",
+                setOf("com.google.firebase.iid.FirebaseInstanceIdReceiver"),
+            )
+            manifest.removeByAndroidName(
+                "meta-data",
+                setOf(
+                    "com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingRegistrar",
+                    "com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingKtxRegistrar",
+                ),
+            )
+        }
+    }
+}
 
 @Suppress("unused")
 val playzRemoveAdsAndPopupsPatch = bytecodePatch(
@@ -28,6 +114,11 @@ val playzRemoveAdsAndPopupsPatch = bytecodePatch(
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PLAYZ_TV)
+
+    dependsOn(playzPushAndManifestPatch)
+
+    // Surfaced here so the user sees it on the patch they already ticked.
+    val removePushNotifications by removePushNotificationsOption
 
     execute {
         // Re-running this patch on an APK it already cleaned up is a no-op, not a failure.
@@ -345,6 +436,58 @@ val playzRemoveAdsAndPopupsPatch = bytecodePatch(
             registerCount = 3,
             smaliBody = "return-void",
         )
+
+        // 4. Push notifications (`removePushNotifications`).
+        //
+        //    The receive path is a real FCM override at `com.playz.tv.firebase.PushService`,
+        //    not an SDK default: stock `c(RemoteMessage)V` reads title/body/imgUrl out of the
+        //    data payload and posts the result with NotificationManager.notify. Nothing in the
+        //    patch touched it, so a patched build still delivered.
+        //
+        //    Two halves, both needed:
+        //      - the manifest half (in `playzPushAndManifestPatch`) unregisters the listener
+        //        and the Firebase Messaging component, which is what stops a message arriving;
+        //      - this body replaces the handler with `return-void` so a message that somehow
+        //        still arrives cannot post.
+        //
+        //    Removing the component without this would crash onCreate: ProApplication asks for
+        //    the messaging instance at startup. That call lives in a different method and is
+        //    neutralised in this same step, below.
+        run {
+            val pushClass = PlayZPushMessageFingerprint.classDef!!
+            val pushMessage = PlayZPushMessageFingerprint.method
+            if (removePushNotifications == true) {
+                pushMessage.replaceWithCleanBody(
+                    owner = pushClass,
+                    registerCount = 2,
+                    smaliBody = "return-void",
+                )
+
+                // Silence the Android 13+ permission prompt in SplashActivity.onCreate.
+                //
+                // Stock shape (2.5):
+                //   sget SDK_INT
+                //   const/16 33
+                //   if-lt SDK_INT, 33, :request      <- the fingerprint match
+                //   const-string "android.permission.POST_NOTIFICATIONS"
+                //   ... checkSelfPermission / rationale / launcher.launch ...
+                // :request  continue with the rest of onCreate
+                //
+                // Turning the if-lt into a branch to its own target skips the whole request
+                // block and resumes exactly where stock resumes on Android 12 and below -
+                // the state a device without the permission is already in. This is the same
+                // edit the sibling TV apps make, and it is why `permissionChecked` is not
+                // touched: nothing later in PlayZ's splash waits on it.
+                val splash = PlayZSplashOnCreateFingerprint.method
+                val splashIfLtIdx = PlayZSplashOnCreateFingerprint.instructionMatches
+                    .first { splash.instructions[it.index].opcode == Opcode.IF_LT }.index
+                val target = (splash.instructions[splashIfLtIdx] as BuilderOffsetInstruction).target
+                splash.replaceInstruction(
+                    splashIfLtIdx,
+                    BuilderInstruction30t(Opcode.GOTO_32, target),
+                )
+            }
+        }
 
     }
 }

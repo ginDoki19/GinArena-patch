@@ -13,6 +13,13 @@ private const val ANDROID_NS = "http://schemas.android.com/apk/res/android"
 // bundle so users switching between them get consistent settings.
 // ============================================================================
 
+internal val hidePromoMarqueeOption = booleanOption(
+    key = "hidePromoMarquee",
+    default = true,
+    title = "Hide promo announcement bar",
+    description = "Hides the scrolling promo announcement card on the Events and Player screens.",
+)
+
 internal val removePushNotificationsOption = booleanOption(
     key = "removePushNotifications",
     default = true,

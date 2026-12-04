@@ -1,6 +1,10 @@
 package app.template.patches.playz
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.methodCall
+import com.android.tools.smali.dexlib2.Opcode
+import app.morphe.patcher.opcode
 import app.morphe.patcher.string
 
 internal const val PLAYZ_DATA_HELPER_CLASS = "Led/f;"
@@ -104,5 +108,51 @@ internal object PlayZTelegramDialogFingerprint : Fingerprint(
         string("DataPreferences"),
         string("tg_dialog"),
         string("is_tv"),
+    ),
+)
+
+// ============================================================================
+// Push notifications
+// ============================================================================
+
+/**
+ * Matches `com.playz.tv.firebase.PushService.c(RemoteMessage)V`, the FCM receive handler that
+ * builds the system notification.
+ *
+ * Anchored on the two payload keys it reads out of `RemoteMessage.getData()` (`title`/`body`)
+ * and the management call that posts the result. The parameter type is deliberately not fixed:
+ * the library's `RemoteMessage` lives in an obfuscated package (`Lub/n;` in 2.5) that moves
+ * whenever Firebase is upgraded, and the keys do not. Exactly one method in the APK carries all
+ * four filters, which is the FirebaseMessagingService override, so this cannot drift onto a
+ * different handler.
+ */
+internal object PlayZPushMessageFingerprint : Fingerprint(
+    definingClass = "Lcom/playz/tv/firebase/PushService;",
+    name = "c",
+    returnType = "V",
+    filters = listOf(
+        string("body"),
+        string("title"),
+        string("imgUrl"),
+        methodCall(
+            definingClass = "Landroid/app/NotificationManager;",
+            name = "notify",
+        ),
+    ),
+)
+
+/**
+ * Matches `SplashActivity.onCreate`, which carries the Android 13+ `POST_NOTIFICATIONS` request.
+ * Used only to silence that prompt once push delivery is gone.
+ */
+internal object PlayZSplashOnCreateFingerprint : Fingerprint(
+    definingClass = "Lcom/playz/tv/activities/SplashActivity;",
+    name = "onCreate",
+    returnType = "V",
+    parameters = listOf("Landroid/os/Bundle;"),
+    filters = listOf(
+        string("player_called"),
+        opcode(Opcode.IF_LT),
+        string("android.permission.POST_NOTIFICATIONS", location = MatchAfterImmediately()),
     ),
 )

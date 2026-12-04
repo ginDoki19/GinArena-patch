@@ -1,15 +1,22 @@
 package app.template.patches.crexify
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.methodCall
+import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.iface.Method
 import app.template.patches.shared.Constants.COMPATIBILITY_CREXIFY_TV
+import app.template.patches.shared.patching.removeByAndroidName
+import app.morphe.patcher.patch.booleanOption
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.patch.rawResourcePatch
 import java.security.MessageDigest
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OffsetInstruction
@@ -24,7 +31,9 @@ import org.w3c.dom.Element
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
+import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
 import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
+import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction30t
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 
 
@@ -218,11 +227,107 @@ private val promoMessageViews = resourcePatch {
         }
     }
 }
+/**
+ * Whether to strip push notifications. Same key and default as the sibling TV apps.
+ *
+ * CrexiFy runs a genuine FCM listener at `com.crexify.tv.firebase.PushService`; `c(RemoteMessage)`
+ * builds the notification and posts it. Nothing in this patch touched that path, so a patched
+ * build still received the same promotions as stock.
+ */
+internal val removePushNotificationsOption = booleanOption(
+    key = "removePushNotifications",
+    default = true,
+    title = "Remove push notifications",
+    description = "Disables FCM push notifications and skips the notification permission prompt.",
+)
+
 private object TelegramPrompt : Fingerprint(definingClass = "Lb33;", name = "a", returnType = "V", parameters = listOf("Landroid/content/Context;", "Ljava/lang/String;"))
 private object TelegramLayout : Fingerprint(definingClass = "Lb33;", name = "onCreate", returnType = "V", parameters = listOf("Landroid/os/Bundle;"))
 
+/**
+ * Matches `com.crexify.tv.firebase.PushService.c(RemoteMessage)V`, the FCM receive handler.
+ *
+ * Anchored on the payload keys it reads and the post it makes, not on the obfuscated
+ * `RemoteMessage` type, which moves with every Firebase upgrade. This patch already pins the
+ * exact version it runs against, so the class is named directly.
+ */
+private object PushServiceType : Fingerprint(
+    definingClass = "Lcom/crexify/tv/firebase/PushService;",
+    name = "c",
+    returnType = "V",
+    filters = listOf(
+        string("title"),
+        string("body"),
+        string("imgUrl"),
+        methodCall(definingClass = "Landroid/app/NotificationManager;", name = "notify"),
+    ),
+)
+
+/**
+ * Matches `PushService.d()V`, which registers the Firebase token. Must be skipped when the
+ * Messaging component is removed from the manifest, or startup crashes.
+ */
+private object TokenRegistrationType : Fingerprint(
+    definingClass = "Lcom/crexify/tv/firebase/PushService;",
+    name = "d",
+    returnType = "V",
+    parameters = emptyList(),
+)
+
+/** Matches `SplashActivity.onCreate`, which carries the Android 13+ notification permission request. */
+private object SplashOnCreateType : Fingerprint(
+    definingClass = "Lcom/crexify/tv/activities/SplashActivity;",
+    name = "onCreate",
+    returnType = "V",
+    parameters = listOf("Landroid/os/Bundle;"),
+    filters = listOf(
+        string("player_called"),
+        opcode(Opcode.IF_LT),
+        string("android.permission.POST_NOTIFICATIONS", location = MatchAfterImmediately()),
+    ),
+)
+
 /** Read-only handle on [TelegramPrompt]'s class, for the re-patch guard. */
 private const val TELEGRAM_PROMPT_TYPE = "Lb33;"
+
+/**
+ * Manifest half of push removal: unregister the listener so no message is delivered.
+ *
+ * Components, in the order the sibling apps remove them:
+ *  - `com.crexify.tv.firebase.PushService`, the app's own FCM override;
+ *  - `com.google.firebase.messaging.FirebaseMessagingService`, the base class it extends;
+ *  - `com.google.firebase.iid.FirebaseInstanceIdReceiver`, which routes a message to a service;
+ *  - the two Messaging component registrars, so Firebase builds no Messaging component at all.
+ *
+ * `ComponentDiscoveryService` and every other registrar stay: RemoteConfig and Installations are
+ * how the app fetches its config, and removing the component loader takes those down too.
+ * POST_NOTIFICATIONS and C2DM RECEIVE go with the components - nothing can post, so nothing
+ * needs to be allowed to.
+ */
+internal val crexifyPushRemoval = resourcePatch {
+    compatibleWith(COMPATIBILITY_CREXIFY_TV)
+    execute {
+        check(packageMetadata.packageName == "com.crexify.tv" && packageMetadata.versionName == "4.5" && packageMetadata.versionCode == "12") { "Unsupported CrexiFy version." }
+        if (removePushNotificationsOption.value != true) return@execute
+        document("AndroidManifest.xml").use { manifest ->
+            listOf(
+                "uses-permission" to setOf(
+                    "android.permission.POST_NOTIFICATIONS",
+                    "com.google.android.c2dm.permission.RECEIVE",
+                ),
+                "service" to setOf(
+                    "com.crexify.tv.firebase.PushService",
+                    "com.google.firebase.messaging.FirebaseMessagingService",
+                ),
+                "receiver" to setOf("com.google.firebase.iid.FirebaseInstanceIdReceiver"),
+                "meta-data" to setOf(
+                    "com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingRegistrar",
+                    "com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingKtxRegistrar",
+                ),
+            ).forEach { (tag, names) -> manifest.removeByAndroidName(tag, names) }
+        }
+    }
+}
 
 @Suppress("unused")
 val removeCrexifyConfiguredAds = bytecodePatch(
@@ -231,7 +336,11 @@ val removeCrexifyConfiguredAds = bytecodePatch(
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_CREXIFY_TV)
-    dependsOn(crexifySigningCompatibility, promoMessageViews)
+    dependsOn(crexifySigningCompatibility, promoMessageViews, crexifyPushRemoval)
+
+    // Surfaced here so it appears on the patch the user already ticks.
+    val removePushNotifications by removePushNotificationsOption
+
     execute {
         check(packageMetadata.packageName == "com.crexify.tv" && packageMetadata.versionName == "4.5" && packageMetadata.versionCode == "12") { "Unsupported CrexiFy version." }
         // Read the prompt by name: `TelegramPrompt.method` would mark its class mutable before the
@@ -279,6 +388,38 @@ val removeCrexifyConfiguredAds = bytecodePatch(
         // Keep the original JSON calls and all fields: only replace the values stored in the two ad fields.
         m.addInstructions(66, "const-string v6, \"no\"")
         m.addInstructions(31, "const-string v1, \"no\"")
+
+        // Push removal, dex half.
+        //
+        // The manifest half above unregisters the listener. That alone is not enough for two
+        // reasons, both of which have to be handled here:
+        //
+        //  1. `PushService.c(RemoteMessage)V` is the method that builds and posts the
+        //     notification. Replacing its body with `return-void` means a message that somehow
+        //     still arrives cannot post.
+        //  2. `PushService.d()` asks Firebase for the registration token. With the Messaging
+        //     component registrar gone from the manifest, that call throws and takes the process
+        //     down with it, so it is skipped too. Leaving `d` alone would turn a clean build into
+        //     a crash on the first service start.
+        //
+        // The Android 13+ permission request in SplashActivity.onCreate is skipped in the same
+        // guard: the permission is no longer declared, and asking for it would be a prompt whose
+        // only possible answer changes nothing.
+        if (removePushNotifications == true) {
+            val pushClass = PushServiceType.classDef
+            PushServiceType.method.fresh(pushClass, 2, "return-void")
+            TokenRegistrationType.method.fresh(pushClass, 1, "return-void")
+            val splash = SplashOnCreateType.method
+            val splashIfLtIdx = SplashOnCreateType.instructionMatches
+                .first { splash.instructions[it.index].opcode == Opcode.IF_LT }.index
+            splash.replaceInstruction(
+                splashIfLtIdx,
+                BuilderInstruction30t(
+                    Opcode.GOTO_32,
+                    (splash.instructions[splashIfLtIdx] as BuilderOffsetInstruction).target,
+                ),
+            )
+        }
     }
 }
 
