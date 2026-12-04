@@ -38,7 +38,7 @@
 The bundle summary below is refreshed automatically by the release workflow.
 
 <!-- PATCHES_START -->
-> **[v2.18.0-dev.7](https://github.com/ginDoki19/GinArena-patch/releases/tag/v2.18.0-dev.7)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;48 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-2.18.0-dev.7.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v2.18.0-dev.7/patches-2.18.0-dev.7.mpp)**
+> **[v2.18.0-dev.8](https://github.com/ginDoki19/GinArena-patch/releases/tag/v2.18.0-dev.8)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;48 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-2.18.0-dev.8.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v2.18.0-dev.8/patches-2.18.0-dev.8.mpp)**
 <details>
 <summary>📦 1DM&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
@@ -214,9 +214,9 @@ The bundle summary below is refreshed automatically by the release workflow.
 
 **🎯 Supported versions:**
 
-| 2.3.1 |
+| 2.5 |
 | :---: |
-| Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 8 |
+| Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 9 |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|

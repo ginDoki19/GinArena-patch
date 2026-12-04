@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "2.18.0-dev.7",
+  "version": "2.18.0-dev.8",
   "patches": [
     {
       "name": "AdBlocker turbo & userscript bundle",
@@ -598,16 +598,16 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.3.1",
+              "version": "2.5",
               "versionCodes": {
-                "ARM64_V8A": 8,
-                "ARMEABI_V7A": 8,
-                "X86_64": 8,
-                "X86": 8
+                "ARM64_V8A": 9,
+                "ARMEABI_V7A": 9,
+                "X86_64": 9,
+                "X86": 9
               },
               "isExperimental": false,
               "minSdk": 23,
-              "description": "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 8"
+              "description": "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 9"
             }
           ]
         }
@@ -768,16 +768,16 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.3.1",
+              "version": "2.5",
               "versionCodes": {
-                "ARM64_V8A": 8,
-                "ARMEABI_V7A": 8,
-                "X86_64": 8,
-                "X86": 8
+                "ARM64_V8A": 9,
+                "ARMEABI_V7A": 9,
+                "X86_64": 9,
+                "X86": 9
               },
               "isExperimental": false,
               "minSdk": 23,
-              "description": "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 8"
+              "description": "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 9"
             }
           ]
         }
@@ -1072,16 +1072,16 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.3.1",
+              "version": "2.5",
               "versionCodes": {
-                "ARM64_V8A": 8,
-                "ARMEABI_V7A": 8,
-                "X86_64": 8,
-                "X86": 8
+                "ARM64_V8A": 9,
+                "ARMEABI_V7A": 9,
+                "X86_64": 9,
+                "X86": 9
               },
               "isExperimental": false,
               "minSdk": 23,
-              "description": "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 8"
+              "description": "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 9"
             }
           ]
         }
@@ -1542,16 +1542,16 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.3.1",
+              "version": "2.5",
               "versionCodes": {
-                "ARM64_V8A": 8,
-                "ARMEABI_V7A": 8,
-                "X86_64": 8,
-                "X86": 8
+                "ARM64_V8A": 9,
+                "ARMEABI_V7A": 9,
+                "X86_64": 9,
+                "X86": 9
               },
               "isExperimental": false,
               "minSdk": 23,
-              "description": "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 8"
+              "description": "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 9"
             }
           ]
         }

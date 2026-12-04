@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-04T08:59:22",
-  "description": "## [2.18.0-dev.7](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0-dev.6...v2.18.0-dev.7) (2026-12-04)\n\n### 🐛 Bug Fixes\n\n* **playz:** stop the idempotency guard from skipping the anti-tamper patch ([c129b1e](https://github.com/ginDoki19/GinArena-patch/commit/c129b1e2f3fd12caa4a46465a44446a538775075))",
-  "download_url": "https://github.com/ginDoki19/GinArena-patch/releases/download/v2.18.0-dev.7/patches-2.18.0-dev.7.mpp",
+  "created_at": "2026-12-04T12:20:01",
+  "description": "## [2.18.0-dev.8](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0-dev.7...v2.18.0-dev.8) (2026-12-04)\n\n### ✨ New Features\n\n* **playz:** support PlayZ 2.5 (build 9) and drop 2.3.1 ([e7b0a9d](https://github.com/ginDoki19/GinArena-patch/commit/e7b0a9d68a9b0c06cf40257e059cb0baa3a95919))",
+  "download_url": "https://github.com/ginDoki19/GinArena-patch/releases/download/v2.18.0-dev.8/patches-2.18.0-dev.8.mpp",
   "signature_download_url": "",
-  "version": "2.18.0-dev.7"
+  "version": "2.18.0-dev.8"
 }

@@ -1,3 +1,9 @@
+## [2.18.0-dev.8](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0-dev.7...v2.18.0-dev.8) (2026-12-04)
+
+### ✨ New Features
+
+* **playz:** support PlayZ 2.5 (build 9) and drop 2.3.1 ([e7b0a9d](https://github.com/ginDoki19/GinArena-patch/commit/e7b0a9d68a9b0c06cf40257e059cb0baa3a95919))
+
 ## [2.18.0-dev.7](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0-dev.6...v2.18.0-dev.7) (2026-12-04)
 
 ### 🐛 Bug Fixes
