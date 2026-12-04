@@ -1,3 +1,9 @@
+## [2.18.0-dev.4](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0-dev.3...v2.18.0-dev.4) (2026-12-04)
+
+### 🐛 Bug Fixes
+
+* **1dm:** no-op the three patches that broke a second run ([1d14730](https://github.com/ginDoki19/GinArena-patch/commit/1d1473063d7776b094381e442578e776182e3b57))
+
 ## [2.18.0-dev.3](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0-dev.2...v2.18.0-dev.3) (2026-12-03)
 
 ### 🐛 Bug Fixes
