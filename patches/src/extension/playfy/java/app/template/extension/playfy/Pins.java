@@ -435,6 +435,72 @@ public final class Pins {
     private static volatile WeakReference<List> lastList = new WeakReference<List>(null);
 
     /**
+     * Every category adapter this process has submitted a list through, most recent LAST, with the
+     * list it submitted.
+     *
+     * Issue #52, PlayZ 2.5. "Last adapter seen" is not the same thing as "adapter on screen". The
+     * Category screen and the Live/Sports screen are two live adapters of the same shape (oc.d and
+     * oc.i, both extending oc.b), and the one being looked at is not necessarily the one that
+     * submitted most recently - the sports screen answers a background fetch and re-submits while
+     * the category rows are the ones drawn. A redraw aimed at "last seen" then went to the screen
+     * the user was NOT looking at: the pin was saved, the log said "redraw -> ok", and the visible
+     * rows did not move until the app itself rebuilt the list.
+     *
+     * The acted-on category's id is the reliable key instead. The row that was pressed is drawn by
+     * one adapter, so that adapter's list is the one that contains the id, and THAT is where the
+     * redraw belongs - whatever submitted last.
+     *
+     * Entries are weak on both sides and pruned on every submit, so a destroyed screen takes its
+     * entry with it and a new adapter never inherits an old one's slot.
+     */
+    /**
+     * The category whose menu is open, i.e. the row the user is acting on right now.
+     *
+     * PlayZ 2.5 keeps two category adapters alive and only one of them is on screen; a redraw aimed
+     * at "whichever adapter submitted last" went to the other one. Every action sets this, and
+     * resubmit() uses it to find the adapter that actually draws that row.
+     */
+    private static volatile String actingId;
+    private static final List<Object[]> ADAPTERS =
+        java.util.Collections.synchronizedList(new ArrayList<Object[]>());
+
+    /** How many rows of this list are category rows; 0 means this is not a category screen at all. */
+    @SuppressWarnings("unused")
+    private static int categoryRows(List list) {
+        try {
+            if (list == null || list.isEmpty()) return 0;
+            String model = modelName();
+            int n = 0;
+            for (int i = 0; i < list.size(); i++) {
+                Object item = list.get(i);
+                if (item != null && model.equals(item.getClass().getName())) n++;
+            }
+            return n;
+        } catch (Throwable ignored) { }
+        return 0;
+    }
+
+    /** Record that this adapter is showing this list, and move it to the recent end. */
+    private static void rememberAdapter(Object adapter, List list) {
+        try {
+            if (adapter == null) return;
+            int rows = categoryRows(list);
+            synchronized (ADAPTERS) {
+                for (int i = ADAPTERS.size() - 1; i >= 0; i--) {
+                    Object[] e = ADAPTERS.get(i);
+                    Object a = e[0] == null ? null : ((WeakReference<?>) e[0]).get();
+                    if (a == null || a == adapter) ADAPTERS.remove(i);
+                }
+                ADAPTERS.add(new Object[]{
+                        new WeakReference<Object>(adapter),
+                        new WeakReference<List>(list),
+                        Integer.valueOf(rows)});
+                while (ADAPTERS.size() > 16) ADAPTERS.remove(0);   // bounded: this is not a cache
+            }
+        } catch (Throwable ignored) { }
+    }
+
+    /**
      * What each adapter's list looks like with NOTHING pinned, keyed by the adapter itself.
      *
      * Issue #52 stage 5. The sort was "stable within two groups, original relative order kept",
@@ -685,6 +751,7 @@ public final class Pins {
 
             lastAdapter = new WeakReference<Object>(adapter);
             lastList = new WeakReference<List>(list);
+            rememberAdapter(adapter, list);
 
             // A different category screen (or a filter) that does not contain the card being
             // arranged means the user has moved on: drop the mode instead of leaving it armed
@@ -857,6 +924,62 @@ public final class Pins {
             if (adapter == null) return;
             lastAdapter = new WeakReference<Object>(adapter);
         } catch (Throwable ignored) { }
+    }
+
+    /**
+     * The live adapter whose own list contains `id`, preferring one that is attached to a window.
+     *
+     * Issue #52, PlayZ 2.5: two category adapters are alive at the same time and the wrong one was
+     * being redrawn - the pin was saved, the log reported a successful redraw, and the visible rows
+     * did not move. Which screen the user is on is not recorded anywhere reachable, but which screen
+     * draws the row they just pressed is: that row's category id is in exactly that adapter's list.
+     *
+     * Returns null when no remembered adapter draws it, which leaves the caller on the old
+     * last-seen path. Never throws: a redraw that cannot be aimed must fall back, not fail.
+     */
+    private static Object adapterShowing(String id) {
+        try {
+            if (id == null) return null;
+            List<Object> found = new ArrayList<Object>();
+            synchronized (ADAPTERS) {
+                for (int i = ADAPTERS.size() - 1; i >= 0; i--) {
+                    Object[] e = ADAPTERS.get(i);
+                    Object a = e[0] == null ? null : ((WeakReference<?>) e[0]).get();
+                    if (a == null) { ADAPTERS.remove(i); continue; }
+                    if (countRows(a, id) > 0) found.add(a);
+                }
+            }
+            if (found.isEmpty()) return null;
+            if (found.size() == 1) return found.get(0);
+            // Both screens list it (sports and category overlap). The one that is actually attached
+            // to a window is the one the user is looking at; if neither is reachable, the most
+            // recent wins, which is the old behaviour and never worse than it.
+            for (int i = 0; i < found.size(); i++) {
+                ViewGroup rv = findRecyclerForAdapter(found.get(i));
+                if (rv != null && rv.isAttachedToWindow()) return found.get(i);
+            }
+            for (int i = 0; i < found.size(); i++) {
+                if (findRecyclerForAdapter(found.get(i)) != null) return found.get(i);
+            }
+            return found.get(0);
+        } catch (Throwable ignored) { }
+        return null;
+    }
+
+    /** How many rows of that adapter's own list carry this id; 0 when it cannot draw it at all. */
+    private static int countRows(Object adapter, String id) {
+        try {
+            if (adapter == null || id == null) return 0;
+            List list = adapterList(adapter);
+            if (list == null) return 0;
+            int n = 0;
+            for (int i = 0; i < list.size(); i++) {
+                Object raw = field(list.get(i), idFieldName());
+                if (raw != null && id.equals(String.valueOf(raw))) n++;
+            }
+            return n;
+        } catch (Throwable ignored) { }
+        return 0;
     }
 
     /** Does this list still show that category? */
@@ -1761,6 +1884,7 @@ public final class Pins {
     private static void ask(final Context ctx, final String id, final String title,
                          final boolean byFinger) {
         if (ctx == null) return;
+        actingId = id;
         init(ctx);
         final boolean isPinned = isPinnedId(id, current());
 
@@ -1850,6 +1974,7 @@ public final class Pins {
     private static synchronized void move(Context ctx, String id, int delta) {
         try {
             if (id == null || id.length() == 0 || "null".equals(id)) return;
+            actingId = id;
             trace("move: '" + id + "' by " + delta + ", " + current().size() + " pinned");
             List<String> order = new ArrayList<String>(pinned);
             int from = order.indexOf(id);
@@ -1881,7 +2006,7 @@ public final class Pins {
             lastSay = null;                                          // a real move earned new feedback
             final boolean postLayoutFocus = (differField == null) && (isArranging || remoteInput(ctx));
             final ViewGroup capturedRv = postLayoutFocus ? captureRecyclerFocus(id, isArranging) : null;
-            resubmit();
+            resubmit(id);
             restampRows();
             if (postLayoutFocus) {
                 schedulePostLayoutFocus(capturedRv, id, isArranging, true);
@@ -1901,6 +2026,7 @@ public final class Pins {
     private static void moveBy(Context ctx, String id, int places) {
         try {
             if (id == null || places == 0) return;
+            actingId = id;
             final int dir = places > 0 ? 1 : -1;
             final int count = Math.abs(places);
             boolean moved = false;
@@ -1921,7 +2047,7 @@ public final class Pins {
             lastSay = null;
             final boolean postLayoutFocus = (differField == null) && (isArranging || remoteInput(ctx));
             final ViewGroup capturedRv = postLayoutFocus ? captureRecyclerFocus(id, isArranging) : null;
-            resubmit();
+            resubmit(id);
             restampRows();
             if (postLayoutFocus) {
                 schedulePostLayoutFocus(capturedRv, id, isArranging, true);
@@ -1935,6 +2061,7 @@ public final class Pins {
     private static synchronized void moveToTop(Context ctx, String id) {
         try {
             if (id == null || id.length() == 0 || "null".equals(id)) return;
+            actingId = id;
             trace("movetotop: '" + id + "', " + current().size() + " pinned");   // proves which build ran
             List<String> order = new ArrayList<String>(pinned);
             int from = order.indexOf(id);
@@ -1959,7 +2086,7 @@ public final class Pins {
             lastSay = null;
             final boolean postLayoutFocus = (differField == null) && (isArranging || remoteInput(ctx));
             final ViewGroup capturedRv = postLayoutFocus ? captureRecyclerFocus(id, isArranging) : null;
-            resubmit();
+            resubmit(id);
             restampRows();
             if (postLayoutFocus) {
                 schedulePostLayoutFocus(capturedRv, id, isArranging, true);
@@ -2396,6 +2523,7 @@ public final class Pins {
     private static synchronized void applyPin(Context ctx, String id, boolean wantPinned) {
         try {
             if (id == null || id.length() == 0 || "null".equals(id)) return;
+            actingId = id;
             if (isPinnedId(id, current()) == wantPinned) return;     // already there: nothing to do
             if (!wantPinned && id.equals(arrangingId)) {             // the card being moved is leaving
                 arrangingId = null;
@@ -2409,7 +2537,7 @@ public final class Pins {
             say(ctx, wantPinned ? "Pinned to top" : "Unpinned");
             final boolean postLayoutFocus = (differField == null) && remoteInput(ctx);
             final ViewGroup capturedRv = postLayoutFocus ? captureRecyclerFocus(id, false) : null;
-            resubmit();
+            resubmit(id);
             restampRows();
             if (postLayoutFocus) {
                 schedulePostLayoutFocus(capturedRv, id, false, wantPinned);
@@ -2446,6 +2574,7 @@ public final class Pins {
             save();
             lastSay = null;
             say(ctx, gone == 1 ? "Cleared 1 stranded pin" : "Cleared " + gone + " stranded pins");
+            actingId = null;                                  // not about one row: keep last-seen
             final boolean postLayoutFocus = (differField == null) && remoteInput(ctx);
             final ViewGroup capturedRv = postLayoutFocus ? captureRecyclerFocus(arrangingId, false) : null;
             resubmit();
@@ -2510,9 +2639,27 @@ public final class Pins {
      * redrawn must not crash the app, and the pin state is already saved, so the next bind or the
      * next launch shows the truth.
      */
-    private static void resubmit() {
+    private static void resubmit() { resubmit(actingId); }
+
+    /**
+     * Re-submit the list of the screen that owns `id`, so the rows re-order and repaint.
+     *
+     * PlayZ 2.5 keeps two category adapters alive at once - the Category screen's and the sports
+     * screen's - and they are the same shape, so "the adapter seen last" is not "the adapter the
+     * user is looking at". The category whose row was pressed decides which list to redraw: the
+     * adapter whose list contains that id is the one drawing the row under the user's finger.
+     *
+     * When the id is in no remembered list the anchor is ignored and the last adapter is used, so
+     * every other app behaves exactly as it did.
+     */
+    private static void resubmit(String anchorId) {
         try {
-            Object adapter = lastAdapter.get();
+            // Which adapter owns the row that was acted on: the one whose LIVE list contains that
+            // id. Checked against the adapter's own field, never a remembered snapshot, so a list
+            // the app has since replaced cannot win.
+            Object adapter = anchorId == null ? null : adapterShowing(anchorId);
+            if (adapter != null) trace("resubmit: anchor '" + anchorId + "' -> the adapter that draws it");
+            else adapter = lastAdapter.get();
             if (adapter == null) { trace("resubmit: no adapter registered -> nothing redrawn"); return; }
 
             // The list to re-sort must come from the ADAPTER, not from a remembered reference.
@@ -2525,6 +2672,13 @@ public final class Pins {
             // rows are currently drawn from, and it cannot go stale while the adapter lives.
             List list = adapterList(adapter);
             if (list == null) {
+                // The remembered list belongs to whichever adapter was seen last, so it may only
+                // stand in for THAT adapter. Using it for one found by anchor would hand a screen
+                // the other screen's rows - the same class of mistake this anchor exists to fix.
+                if (adapter != lastAdapter.get()) {
+                    trace("resubmit: anchored adapter exposes no list -> nothing redrawn");
+                    return;
+                }
                 list = lastList.get();
                 if (list == null) {
                     trace("resubmit: no list on the adapter and none registered -> nothing redrawn");
@@ -2542,7 +2696,9 @@ public final class Pins {
                 List sorted = sortedCopy(list, adapter);
                 if (sorted == null) { trace("resubmit: sortedCopy failed -> nothing redrawn"); return; }
                 trace("resubmit: via setter '" + app.setter + "', items=" + list.size()
-                        + ", moved=" + (sorted != list) + ", base=" + baseSize(adapter));
+                        + ", moved=" + (sorted != list) + ", base=" + baseSize(adapter)
+                        + ", listHasAnchor=" + (anchorId != null && listContains(anchorId, list))
+                        + ", rowsWithAnchor=" + (anchorId == null ? -1 : countRows(adapter, anchorId)));
                 if (differField != null && differSubmitName != null) {
                     if (sorted != list) submitWithAnchor(adapter, sorted);
                     return;
