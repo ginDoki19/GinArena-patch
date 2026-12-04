@@ -289,13 +289,36 @@ private val playzShow=Fingerprint(definingClass="Landroidx/media3/ui/PlayerView;
 private val sktechShow=Fingerprint(definingClass="Landroidx/media3/ui/PlayerView;",name="g",returnType="V",parameters=listOf("Z"))
 private val crexifyShow=Fingerprint(definingClass="Landroidx/media3/ui/PlayerView;",name="h",returnType="V",parameters=listOf("Z"))
 
-private fun BytecodePatchContext.applyRemote(s: Spec, start: Fingerprint, show: Fingerprint, toggle: Fingerprint) {
-    val owner=start.classDef
+/**
+ * True when this player activity already carries the `ginTv*` helpers [applyRemote] injects.
+ *
+ * Reads the class by name on purpose. `start.classDef` would mark it mutable while answering, and a
+ * mutable class is re-emitted into a fresh dex - so the guard would cause the very churn it is meant
+ * to prevent on every rerun.
+ */
+private fun BytecodePatchContext.remoteAlreadyApplied(activityType: String): Boolean =
+    classDefByOrNull(activityType)?.methods?.any { it.name.startsWith("ginTv") } ?: false
+
+/**
+ * Applies the TV-remote helpers for [s].
+ *
+ * Takes the fingerprints lazily, as a lambda, and only after its guard: passing `Fingerprint`
+ * objects as arguments resolves them at the call site, which marks their classes mutable before
+ * [remoteAlreadyApplied] can answer. That is what kept repackaging dex on every rerun even though
+ * the guard was correct.
+ */
+private fun BytecodePatchContext.applyRemote(s: Spec, targets: () -> Triple<Fingerprint, Fingerprint, Fingerprint>) {
     // Idempotent on purpose: this patch adds the ginTv* helpers and their call sites, so if the
     // helpers are already there the work is done and every shape check below would fail on our own
     // output. Re-patching an APK to add a *different* patch is the normal workflow, and the bundle
     // re-enables every default patch on each run, so this must no-op rather than abort the run.
-    if (owner.methods.any { it.name.startsWith("ginTv") }) return@applyRemote
+    //
+    // The check reads the class by name and returns a Boolean. `start.classDef` would mark the class
+    // mutable before the guard could answer, which repackages dex on every rerun for nothing, and
+    // `return@applyRemote` alone is not enough either - it leaves the caller's execute block running.
+    if (remoteAlreadyApplied(s.activity)) return
+    val (start, show, toggle) = targets()
+    val owner=start.classDef
     val m=start.method
     val xs=m.instructions.toList()
     if(s.count!=0) check(xs.size==s.count) { "Unexpected stream method size" }
@@ -333,18 +356,18 @@ private fun BytecodePatchContext.applyRemote(s: Spec, start: Fingerprint, show: 
 
 @Suppress("unused") val criczTvRemote=bytecodePatch(name="Improve Android TV playback controls",description="Helps the Android TV remote reveal native playback controls and focus the seekbar when available. Live streams may not be seekable.",default=true) {
     compatibleWith(COMPATIBILITY_CRICZ_TV); dependsOn(criczRes,criczHide)
-    execute { check(packageMetadata.packageName==cricz.pkg && packageMetadata.versionName==cricz.ver && packageMetadata.versionCode==cricz.code); applyRemote(cricz,criczStart,criczShow,criczToggle) }
+    execute { check(packageMetadata.packageName==cricz.pkg && packageMetadata.versionName==cricz.ver && packageMetadata.versionCode==cricz.code); applyRemote(cricz) { Triple(criczStart,criczShow,criczToggle) } }
 }
 @Suppress("unused") val playzTvRemote=bytecodePatch(name="Improve Android TV playback controls",description="Helps the Android TV remote reveal native playback controls and focus the seekbar when available. Live streams may not be seekable.",default=true) {
     compatibleWith(COMPATIBILITY_PLAYZ_TV); dependsOn(playzRes,playzHide)
-    execute { check(packageMetadata.packageName==playz.pkg && packageMetadata.versionName==playz.ver && packageMetadata.versionCode==playz.code); applyRemote(playz,playzStart,playzShow,playzToggle) }
+    execute { check(packageMetadata.packageName==playz.pkg && packageMetadata.versionName==playz.ver && packageMetadata.versionCode==playz.code); applyRemote(playz) { Triple(playzStart,playzShow,playzToggle) } }
 }
 @Suppress("unused") val crexifyTvRemote=bytecodePatch(name="Improve Android TV playback controls",description="Helps the Android TV remote reveal native playback controls and focus the seekbar when available. Live streams may not be seekable.",default=true) {
     compatibleWith(COMPATIBILITY_CREXIFY_TV); dependsOn(crexifyRes,crexifyHide)
-    execute { check(packageMetadata.packageName==crexify.pkg && packageMetadata.versionName==crexify.ver && packageMetadata.versionCode==crexify.code); applyRemote(crexify,crexifyStart,crexifyShow,crexifyToggle) }
+    execute { check(packageMetadata.packageName==crexify.pkg && packageMetadata.versionName==crexify.ver && packageMetadata.versionCode==crexify.code); applyRemote(crexify) { Triple(crexifyStart,crexifyShow,crexifyToggle) } }
 }
 
 @Suppress("unused") val sktechTvRemote=bytecodePatch(name="Improve Android TV playback controls",description="Helps the Android TV remote reveal native playback controls and focus the seekbar when available. Live streams may not be seekable.",default=true) {
     compatibleWith(COMPATIBILITY_SK_TECH_TV); dependsOn(sktechRes,sktechHide)
-    execute { check(packageMetadata.packageName==sktech.pkg && packageMetadata.versionName==sktech.ver && packageMetadata.versionCode==sktech.code); applyRemote(sktech,sktechStart,sktechShow,sktechToggle) }
+    execute { check(packageMetadata.packageName==sktech.pkg && packageMetadata.versionName==sktech.ver && packageMetadata.versionCode==sktech.code); applyRemote(sktech) { Triple(sktechStart,sktechShow,sktechToggle) } }
 }

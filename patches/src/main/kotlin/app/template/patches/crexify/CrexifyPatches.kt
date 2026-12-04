@@ -1,6 +1,8 @@
 package app.template.patches.crexify
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.patch.PatchException
+import com.android.tools.smali.dexlib2.iface.Method
 import app.template.patches.shared.Constants.COMPATIBILITY_CREXIFY_TV
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
@@ -53,6 +55,9 @@ private object HelloCheck : Fingerprint(definingClass = "Lcom/crexify/tv/utils/H
 private object HelloDecode : Fingerprint(definingClass = "Lcom/crexify/tv/utils/Hello;", name = "app", returnType = "[B", parameters = listOf("Landroid/content/Context;", "Ljava/lang/String;"))
 private object HelloEncode : Fingerprint(definingClass = "Lcom/crexify/tv/utils/Hello;", name = "encode", returnType = "Ljava/lang/String;", parameters = listOf("Ljava/lang/String;"))
 
+/** Read-only handle on the class all four [HelloInit]/[HelloCheck]/[HelloDecode]/[HelloEncode] share. */
+private const val HELLO_TYPE = "Lcom/crexify/tv/utils/Hello;"
+
 private fun MutableMethod.fresh(owner: MutableClass, registers: Int, code: String): MutableMethod {
     val replacement = ImmutableMethod(definingClass, name, parameters, returnType,
         accessFlags and 0x0100.inv(), annotations, hiddenApiRestrictions,
@@ -87,20 +92,35 @@ private val crexifySigningCompatibility = bytecodePatch {
     dependsOn(stockBridgeGuard)
     execute {
         check(packageMetadata.packageName == "com.crexify.tv" && packageMetadata.versionName == "4.5" && packageMetadata.versionCode == "12") { "Unsupported CrexiFy version." }
-        val owner = HelloInit.classDef
-        val clinit = HelloInit.method.instructions.toList()
-        val startup = HelloCheck.method
-        val decoder = HelloDecode.method
-        val encoder = HelloEncode.method
+        // Everything below keys on one obfuscated class, so it is read by name once, without
+        // resolving a Fingerprint. `HelloInit.classDef` and friends mark the class mutable while
+        // answering - which repackages its dex on every rerun even though the guard then returns -
+        // and the five declarations would bind four more classes before the guard could speak.
+        val helloClass = classDefByOrNull(HELLO_TYPE)
+            ?: throw PatchException("Could not find CrexiFy's native bridge class.")
+        fun helloMethod(name: String, ret: String, params: List<String>) : Method =
+            helloClass.methods.firstOrNull {
+                it.name == name && it.returnType == ret && it.parameterTypes.toList() == params
+            } ?: throw PatchException("Could not find Hello.$name in CrexiFy.")
+        val clinit = helloMethod("<clinit>", "V", emptyList())
+            .implementation?.instructions?.toList() ?: emptyList()
+        val roStartup = helloMethod("check", "V", listOf("Landroid/content/Context;"))
+        val roDecoder = helloMethod("app", "[B", listOf("Landroid/content/Context;", "Ljava/lang/String;"))
+        val roEncoder = helloMethod("encode", "Ljava/lang/String;", listOf("Ljava/lang/String;"))
         // Re-patching an output must no-op, not abort. After this patch has run, <clinit> no longer
         // loads native-lib and the bridge methods are no longer native, so the shape check below
         // would fail on work that is already done.
         val bridgeAlreadyPorted = clinit.none { i -> str(i) == "native-lib" } ||
-            listOf(startup, decoder, encoder).any { it.accessFlags and 0x0100 == 0 }
+            listOf(roStartup, roDecoder, roEncoder).any { it.accessFlags and 0x0100 == 0 }
         if (bridgeAlreadyPorted) return@execute
+        // Guard passed: only now resolve the Fingerprints, which is what marks the class mutable.
+        val owner = HelloInit.classDef
+        val startup = HelloCheck.method
+        val decoder = HelloDecode.method
+        val encoder = HelloEncode.method
         check(clinit.size == 3 && clinit[0].opcode == Opcode.CONST_STRING && str(clinit[0]) == "native-lib" &&
             clinit[1].opcode == Opcode.INVOKE_STATIC && method(clinit[1])?.definingClass == "Ljava/lang/System;" && method(clinit[1])?.name == "loadLibrary" && clinit[2].opcode == Opcode.RETURN_VOID &&
-            listOf(startup, decoder, encoder).all { it.accessFlags and 0x0108 == 0x0108 && it.implementation == null }) { "Unexpected CrexiFy native bridge." }
+            listOf(roStartup, roDecoder, roEncoder).all { it.accessFlags and 0x0108 == 0x0108 && it.implementation == null }) { "Unexpected CrexiFy native bridge." }
         startup.fresh(owner, 1, "return-void")
         val port = decoder.fresh(owner, 10, """
             if-eqz p0, :empty
@@ -201,6 +221,9 @@ private val promoMessageViews = resourcePatch {
 private object TelegramPrompt : Fingerprint(definingClass = "Lb33;", name = "a", returnType = "V", parameters = listOf("Landroid/content/Context;", "Ljava/lang/String;"))
 private object TelegramLayout : Fingerprint(definingClass = "Lb33;", name = "onCreate", returnType = "V", parameters = listOf("Landroid/os/Bundle;"))
 
+/** Read-only handle on [TelegramPrompt]'s class, for the re-patch guard. */
+private const val TELEGRAM_PROMPT_TYPE = "Lb33;"
+
 @Suppress("unused")
 val removeCrexifyConfiguredAds = bytecodePatch(
     name = "Remove ads & restrictions",
@@ -211,11 +234,21 @@ val removeCrexifyConfiguredAds = bytecodePatch(
     dependsOn(crexifySigningCompatibility, promoMessageViews)
     execute {
         check(packageMetadata.packageName == "com.crexify.tv" && packageMetadata.versionName == "4.5" && packageMetadata.versionCode == "12") { "Unsupported CrexiFy version." }
-        val prompt = TelegramPrompt.method
-        val promptInsns = prompt.instructions.toList()
+        // Read the prompt by name: `TelegramPrompt.method` would mark its class mutable before the
+        // guard below can answer, repackaging dex on every rerun for nothing.
+        val promptInsns = classDefByOrNull(TELEGRAM_PROMPT_TYPE)
+            ?.methods
+            ?.firstOrNull {
+                it.name == "a" && it.returnType == "V" &&
+                    it.parameterTypes.toList() == listOf("Landroid/content/Context;", "Ljava/lang/String;")
+            }
+            ?.implementation?.instructions?.toList()
+            ?: throw PatchException("Could not find CrexiFy's Telegram prompt.")
         // This patch replaces the prompt body with `return-void`, so a one-instruction body means the
         // work is already done: no-op rather than abort when the bundle re-runs over its own output.
         if (promptInsns.size == 1 && promptInsns[0].opcode == Opcode.RETURN_VOID) return@execute
+        // Guard passed: only now resolve the Fingerprints, which is what marks the classes mutable.
+        val prompt = TelegramPrompt.method
         val dialogLayout = TelegramLayout.method.instructions.toList()
         check(prompt.accessFlags and 0x8 == 0x8 && prompt.implementation?.registerCount == 6 && promptInsns.size == 27 &&
             promptInsns[2].opcode == Opcode.CONST_STRING && str(promptInsns[2]) == "tg_dialog" &&
@@ -271,6 +304,11 @@ private val startupPolicy = resourcePatch {
 private object Fullscreen : Fingerprint(definingClass = "Lcom/crexify/tv/activities/PlayerActivity;", name = "H", returnType = "V", parameters = emptyList())
 private object Hide : Fingerprint(definingClass = "Landroidx/media3/ui/PlayerView;", name = "b", returnType = "V", parameters = emptyList())
 
+/** Read-only handles for the re-patch guard; see the comment in the hide-controls `execute`. */
+private const val PLAYER_VIEW_TYPE = "Landroidx/media3/ui/PlayerView;"
+private const val PLAYER_ACTIVITY_TYPE = "Lcom/crexify/tv/activities/PlayerActivity;"
+private const val TOGGLE_METHOD = "H"
+
 @Suppress("unused")
 val crexifyPlaybackControls = bytecodePatch(
     name = "Hide playback controls at stream open",
@@ -281,16 +319,30 @@ val crexifyPlaybackControls = bytecodePatch(
     dependsOn(startupPolicy, crexifySigningCompatibility)
     execute {
         check(packageMetadata.packageName == "com.crexify.tv" && packageMetadata.versionName == "4.5" && packageMetadata.versionCode == "12") { "Unsupported CrexiFy version." }
-        val h = Hide.method.instructions.toList(); val call = method(h.getOrNull(2) ?: error("Missing native hide."))
+        // Read both methods by name before resolving anything: `Fingerprint.method` marks the class
+        // mutable, so the "already done" guard below would repackage dex on every rerun even when it
+        // answers yes. Only raw instructions are read here.
+        val h = classDefByOrNull(PLAYER_VIEW_TYPE)
+            ?.methods
+            ?.firstOrNull { it.name == "b" && it.returnType == "V" && it.parameterTypes.isEmpty() }
+            ?.implementation?.instructions?.toList()
+            ?: throw PatchException("Could not find PlayerView.b() to hide playback controls.")
+        val call = method(h.getOrNull(2) ?: error("Missing native hide."))
         check(h.size == 4 && h[0].opcode == Opcode.IGET_OBJECT && field(h[0])?.type == "Lg62;" &&
               h[1].opcode == Opcode.IF_EQZ && h[2].opcode == Opcode.INVOKE_VIRTUAL &&
               call?.definingClass == "Lg62;" && call.name == "f" && call.returnType == "V" && call.parameterTypes.isEmpty() &&
               h[3].opcode == Opcode.RETURN_VOID) { "Unexpected native controller hide method." }
-        val m = Fullscreen.method; val xs = m.instructions.toList()
+        val xs = classDefByOrNull(PLAYER_ACTIVITY_TYPE)
+            ?.methods
+            ?.firstOrNull { it.name == TOGGLE_METHOD && it.returnType == "V" && it.parameterTypes.isEmpty() }
+            ?.implementation?.instructions?.toList()
+            ?: throw PatchException("Could not find PlayerActivity." + TOGGLE_METHOD + " to patch.")
         // This patch is what puts PlayerView.b() calls in this method and stock has none, so
         // finding one means the work is already done. No-op rather than abort: re-patching an
         // output to add another patch is the normal workflow.
         if (xs.any { x -> method(x)?.let { it.definingClass == "Landroidx/media3/ui/PlayerView;" && it.name == "b" } == true }) return@execute
+        // Guard passed: only now is it safe to resolve the Fingerprint, which marks the class mutable.
+        val m = Fullscreen.method
         check(m.implementation?.registerCount == 4 && xs.size == 58) { "Unexpected fullscreen toggle." }
         val state = field(xs[0])
         check(xs[0].opcode == Opcode.IGET_BOOLEAN && state?.definingClass == "Lcom/crexify/tv/activities/PlayerActivity;" && state.name == "o0" && state.type == "Z" && a(xs[0]) == 0 && b(xs[0]) == 3 && xs[2].opcode == Opcode.IF_EQZ && a(xs[2]) == 0) { "Unexpected fullscreen branch." }

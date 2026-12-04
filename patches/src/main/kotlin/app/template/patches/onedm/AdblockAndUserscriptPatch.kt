@@ -77,6 +77,10 @@ val adblockAndUserscriptPatch = bytecodePatch(
 ) {
     compatibleWith(COMPATIBILITY_ONEDM)
 
+    // Run after the manifest patch: it is the card that reads and stamps the run marker, and
+    // extendWith below injects this extension's dex, which must not happen twice.
+    dependsOn(manifestAndBloatPatch)
+
     extendWith("extensions/onedm.mpe")
 
     val adblockerMode by stringOption(
@@ -105,6 +109,7 @@ val adblockAndUserscriptPatch = bytecodePatch(
         // the auto-update flag; all three break the anchors below on a second run. Re-running the
         // bundle over its own output is the normal way to add another patch, so no-op here instead
         // of aborting on our own work.
+        if (idmAlreadyPatched) return@execute
         if (adblockEngineAlreadyPatched()) return@execute
 
         val selectedMode = adblockerMode?.trim()?.lowercase()
@@ -698,7 +703,13 @@ val adblockAndUserscriptPatch = bytecodePatch(
  * remaining steps.
  */
 private fun BytecodePatchContext.adblockEngineAlreadyPatched(): Boolean {
-    val settingsInit = AdblockerSettingsInfoInitFingerprint.method
+    // Read the class by name, not through the Fingerprint: resolving a Fingerprint marks its class
+    // mutable, so the guard would repackage dex on every rerun even when it answers "already done".
+    // Everything below reads raw instructions only.
+    val settingsInit = classDefByOrNull(ADBLOCKER_SETTINGS_INFO)
+        ?.methods
+        ?.firstOrNull { it.name == "<init>" && it.parameterTypes.isEmpty() }
+        ?: return false
     val putIdx = settingsInit.instructions.indexOfFirst { insn ->
         insn.opcode == Opcode.IPUT_BOOLEAN &&
             insn.getReference<FieldReference>()?.let {

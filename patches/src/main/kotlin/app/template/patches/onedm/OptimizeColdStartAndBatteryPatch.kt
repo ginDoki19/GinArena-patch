@@ -46,6 +46,12 @@ val optimizeColdStartAndBatteryPatch = bytecodePatch(
     compatibleWith(COMPATIBILITY_ONEDM)
 
     execute {
+        // The marker this bundle stamps in [manifestAndBloatPatch] is the only reliable evidence of
+        // an earlier run: every anchor below has already been rewritten by then, and matching a
+        // Fingerprint would itself repackage dex. Return instead of aborting - re-running a bundle
+        // over its own output is a normal workflow.
+        if (idmAlreadyPatched) return@execute
+
         // 1. BrowserApp.initApp & BrowserApp.lambda$initApp$1:
         //    (a) Guard WebView.setWebContentsDebuggingEnabled(z) with `if (z)` so the default
         //        `false` path never loads the 120+ MB Android WebView engine on cold start in
