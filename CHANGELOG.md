@@ -1,3 +1,13 @@
+## [2.18.0-dev.14](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0-dev.13...v2.18.0-dev.14) (2026-12-05)
+
+### 🐛 Bug Fixes
+
+* blank PlayZ's token registration too, so its dex half stands alone ([2dcf040](https://github.com/ginDoki19/GinArena-patch/commit/2dcf0408c71ab1003fb76fab188ace717fe0e459))
+
+### ✨ New Features
+
+* remove PlayZ and CrexiFy push, and Playfy's promo marquee ([2f0dae8](https://github.com/ginDoki19/GinArena-patch/commit/2f0dae847f1de19e7ad8c9462e90e01d06064408))
+
 ## [2.18.0-dev.13](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0-dev.12...v2.18.0-dev.13) (2026-12-04)
 
 ### ✨ New Features
