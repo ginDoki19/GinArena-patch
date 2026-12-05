@@ -83,6 +83,12 @@ jobs:
             versionCode: '18'
             url: https://files.catbox.moe/8au7mw.apk
             sha256: a7999aab90edf0cda3d2175d7f4bf5eff989eed2ac1a198ef6ecf48c4110f742
+          - app: fctv33
+            pkg: com.fctv77.app
+            version: '3.0.324'
+            versionCode: '324'
+            url: https://files.catbox.moe/rfmvab.apk
+            sha256: cebb247150046ec83809a55c49a365264fb51c6fb3115afa5480ef13381504a4
 
     steps:
       - name: Checkout
@@ -207,7 +213,10 @@ jobs:
             echo "all ${#ARGS[@]} requested patches applied"
 
       # Explicit assertion that the shared extension resolved, since it is the most fragile link.
+      # Only the six apps whose bundle includes the Pin patch can satisfy it; fctv33 does not use
+      # extensions/playfy.mpe, so running the assertion there would fail a perfectly good build.
       - name: Assert extension resolved
+        if: matrix.app != 'fctv33'
         run: |
           set -euo pipefail
           if jq -e '.appliedPatches[] | select(test("Pin favourite categories"))' \

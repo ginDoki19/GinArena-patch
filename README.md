@@ -38,7 +38,7 @@
 The bundle summary below is refreshed automatically by the release workflow.
 
 <!-- PATCHES_START -->
-> **[v2.18.0](https://github.com/ginDoki19/GinArena-patch/releases/tag/v2.18.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;48 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-2.18.0.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v2.18.0/patches-2.18.0.mpp)**
+> **[v2.19.0-dev.2](https://github.com/ginDoki19/GinArena-patch/releases/tag/v2.19.0-dev.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;50 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-2.19.0-dev.2.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v2.19.0-dev.2/patches-2.19.0-dev.2.mpp)**
 <details>
 <summary>📦 1DM&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
@@ -56,6 +56,23 @@ The bundle summary below is refreshed automatically by the release workflow.
 | [Optimize cold start and battery](#optimize-cold-start-and-battery) | Makes the app open faster, use less battery in the background, and stay in Recents when you press Back. |  |
 | [Preset browser settings](#preset-browser-settings) | Sets Brave as the default search engine on fresh installs. You can change it anytime in 1DM. | • Search engine<br>• Search suggestions<br>• Search by image |
 | [Remove ads and promotions](#remove-ads-and-promotions) | Removes banner and popup ads, upgrade offers, and sponsored shortcuts. |  |
+
+</details>
+
+<details>
+<summary>📺 fctv33 (Android TV)&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 3.0.324 |
+| :---: |
+| Universal APK (arm64-v8a / armeabi-v7a, Android 5.0+), build 324 |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Allow patched install](#allow-patched-install) | Lets the app open after it has been re-signed. Without this it closes itself on the splash screen. |  |
+| [Remove stream ads](#remove-stream-ads) | Stops the full-screen ad that appears when you tap a stream. Playback is not affected, videos start straight away. |  |
 
 </details>
 
@@ -315,7 +332,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 <!-- PATCHES_END -->
 
 <details>
-<summary><b>🗺️ Supported Apps at a Glance</b> — 15 apps, exact target builds &amp; input formats</summary>
+<summary><b>🗺️ Supported Apps at a Glance</b> — 16 apps, exact target builds &amp; input formats</summary>
 <br>
 
 | App | Package | Target Version (Build) | Input Format |
@@ -335,6 +352,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 | **PlayZ TV** | `com.playz.tv` | `2.5` (`9`) | Universal APK |
 | **SK Tech TV** | `com.live.sktechtv` | `2.7` (`17`) | Universal APK |
 | **Playfy TV** | `com.playfy.tv` | `1.7` (`8`) | Universal APK |
+| **fctv33** | `com.fctv77.app` | `3.0.324` (`324`) | Universal APK |
 
 </details>
 
@@ -619,6 +637,29 @@ Uses **Remove ads, telemetry & restrictions** *(on by default)* to remove pre-ro
 | Signing Cert SHA-256 | `38cde288f060fa8f476ab6811ff215767c35117bf6248fd8ad157cd4566898cc` |
 
 </details>
+
+<details>
+<summary><b>📺 fctv33</b> (<code>3.0.324</code>, build <code>324</code>) — Ad removal, signer fix &amp; stock APK</summary>
+<br>
+
+Two patches, both on by default. **Allow patched install** is required: fctv33 compares its own
+signing certificate at launch and closes itself on the splash screen when it does not match, and
+re-signing a patched APK always changes that certificate. **Remove stream ads** turns off the switch
+behind the full-screen ad shown when you tap a stream; its preload and the DirectLink ad sit behind
+the same switch, so all three go at once. Playback is unaffected, and home-screen banners are out of
+scope.
+
+| Field | Value |
+|---|---|
+| Package & Version | `com.fctv77.app` — **3.0.324** (build `324`, universal APK). Only `3.0.324` is supported. |
+| Stock Download | [fctv app download page](https://app96.ycutt15mm.cfd/apk-download-fctv-app) |
+| APK SHA-256 | `cebb247150046ec83809a55c49a365264fb51c6fb3115afa5480ef13381504a4` |
+| Signing Cert SHA-256 | `9dc7d4202e31b81fcef60937d02cfeac67e260559c299b47d82cc0c521f9117e` |
+
+</details>
+
+<a id="allow-patched-install"></a>
+<a id="remove-stream-ads"></a>
 
 <details>
 <summary><b>📦 Daylio</b> (<code>1.72.0</code>, build <code>291</code>) — Local premium, MicroG Drive backup &amp; stock APKM</summary>
