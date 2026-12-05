@@ -38,7 +38,7 @@
 The bundle summary below is refreshed automatically by the release workflow.
 
 <!-- PATCHES_START -->
-> **[v2.18.0](https://github.com/ginDoki19/GinArena-patch/releases/tag/v2.18.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;48 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-2.18.0.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v2.18.0/patches-2.18.0.mpp)**
+> **[v2.18.0](https://github.com/ginDoki19/GinArena-patch/releases/tag/v2.18.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;50 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-2.18.0.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v2.18.0/patches-2.18.0.mpp)**
 <details>
 <summary>📦 1DM&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
@@ -56,6 +56,23 @@ The bundle summary below is refreshed automatically by the release workflow.
 | [Optimize cold start and battery](#optimize-cold-start-and-battery) | Makes the app open faster, use less battery in the background, and stay in Recents when you press Back. |  |
 | [Preset browser settings](#preset-browser-settings) | Sets Brave as the default search engine on fresh installs. You can change it anytime in 1DM. | • Search engine<br>• Search suggestions<br>• Search by image |
 | [Remove ads and promotions](#remove-ads-and-promotions) | Removes banner and popup ads, upgrade offers, and sponsored shortcuts. |  |
+
+</details>
+
+<details>
+<summary>📺 fctv33 (Android TV)&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 3.0.324 |
+| :---: |
+| Universal APK (arm64-v8a / armeabi-v7a, Android 5.0+), build 324 |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Allow patched install](#allow-patched-install) | Lets the app open after it has been re-signed. Without this it closes itself on the splash screen. |  |
+| [Remove stream ads](#remove-stream-ads) | Stops the full-screen ad that appears when you tap a stream. Playback is not affected, videos start straight away. |  |
 
 </details>
 
@@ -849,6 +866,25 @@ bash gradlew :patches:buildAndroid
 <details>
 <summary><b>🙏 Credits, Disclaimer &amp; License</b> — upstream acknowledgements &amp; GPL-3.0</summary>
 <br>
+
+### Allow patched install
+
+*On by default.* fctv33 checks its own signing certificate at launch and closes itself at the splash
+screen when it is not the vendor's. Re-signing a patched APK always changes that certificate, so
+without this patch a patched build cannot start at all.
+
+The patch makes exactly one method report success. The app is still signed normally, and nothing else
+in it verifies the certificate. If the surrounding code ever changes shape, the patch refuses to
+build rather than granting something broader than intended.
+
+### Remove stream ads
+
+*On by default.* fctv33 shows a full-screen ad when you tap a stream. That ad, its preload, and the
+DirectLink ad all sit behind one switch, so turning the switch off removes all three and the stream
+opens straight away.
+
+Playback is untouched, and home-screen banners and other placements are out of scope. The ad bridge
+is left in place because it only shows what it has already loaded, and loading stops at this gate.
 
 ### Credits
 
