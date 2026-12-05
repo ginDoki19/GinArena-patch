@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "2.19.0-dev.1",
+  "version": "2.19.0-dev.2",
   "patches": [
     {
       "name": "AdBlocker turbo & userscript bundle",
@@ -247,7 +247,7 @@
           "apkFileType": "APK",
           "appIconColor": "#67B346",
           "signatures": [
-            "bdcc3c69c26d4627773ae6d7e7e5b2c89e94ed8dc02261525ff80ac4c9412db7"
+            "7e23148da1c93e19d3b1d7e96e3d30741af07b2dacc19cf2a4251c542b4db7c3"
           ],
           "formFactor": "MOBILE",
           "targets": [
@@ -1971,7 +1971,7 @@
           "apkFileType": "APK",
           "appIconColor": "#67B346",
           "signatures": [
-            "bdcc3c69c26d4627773ae6d7e7e5b2c89e94ed8dc02261525ff80ac4c9412db7"
+            "7e23148da1c93e19d3b1d7e96e3d30741af07b2dacc19cf2a4251c542b4db7c3"
           ],
           "formFactor": "MOBILE",
           "targets": [

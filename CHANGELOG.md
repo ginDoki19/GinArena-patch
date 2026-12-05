@@ -1,3 +1,9 @@
+## [2.19.0-dev.2](https://github.com/ginDoki19/GinArena-patch/compare/v2.19.0-dev.1...v2.19.0-dev.2) (2026-12-05)
+
+### 🐛 Bug Fixes
+
+* correct AdGuard Mini signing certificate signature in patches-list.json ([e4238de](https://github.com/ginDoki19/GinArena-patch/commit/e4238dedbb1cd2c8502e353fdd4a3834b54b2101))
+
 ## [2.19.0-dev.1](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0...v2.19.0-dev.1) (2026-12-05)
 
 ### 🐛 Bug Fixes
