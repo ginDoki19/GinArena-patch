@@ -332,7 +332,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 <!-- PATCHES_END -->
 
 <details>
-<summary><b>🗺️ Supported Apps at a Glance</b> — 15 apps, exact target builds &amp; input formats</summary>
+<summary><b>🗺️ Supported Apps at a Glance</b> — 16 apps, exact target builds &amp; input formats</summary>
 <br>
 
 | App | Package | Target Version (Build) | Input Format |
@@ -352,6 +352,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 | **PlayZ TV** | `com.playz.tv` | `2.5` (`9`) | Universal APK |
 | **SK Tech TV** | `com.live.sktechtv` | `2.7` (`17`) | Universal APK |
 | **Playfy TV** | `com.playfy.tv` | `1.7` (`8`) | Universal APK |
+| **fctv33** | `com.fctv77.app` | `3.0.324` (`324`) | Universal APK |
 
 </details>
 
@@ -638,6 +639,29 @@ Uses **Remove ads, telemetry & restrictions** *(on by default)* to remove pre-ro
 </details>
 
 <details>
+<summary><b>📺 fctv33</b> (<code>3.0.324</code>, build <code>324</code>) — Ad removal, signer fix &amp; stock APK</summary>
+<br>
+
+Two patches, both on by default. **Allow patched install** is required: fctv33 compares its own
+signing certificate at launch and closes itself on the splash screen when it does not match, and
+re-signing a patched APK always changes that certificate. **Remove stream ads** turns off the switch
+behind the full-screen ad shown when you tap a stream; its preload and the DirectLink ad sit behind
+the same switch, so all three go at once. Playback is unaffected, and home-screen banners are out of
+scope.
+
+| Field | Value |
+|---|---|
+| Package & Version | `com.fctv77.app` — **3.0.324** (build `324`, universal APK). Only `3.0.324` is supported. |
+| Stock Download | [fctv app download page](https://app96.ycutt15mm.cfd/apk-download-fctv-app) |
+| APK SHA-256 | `cebb247150046ec83809a55c49a365264fb51c6fb3115afa5480ef13381504a4` |
+| Signing Cert SHA-256 | `9dc7d4202e31b81fcef60937d02cfeac67e260559c299b47d82cc0c521f9117e` |
+
+</details>
+
+<a id="allow-patched-install"></a>
+<a id="remove-stream-ads"></a>
+
+<details>
 <summary><b>📦 Daylio</b> (<code>1.72.0</code>, build <code>291</code>) — Local premium, MicroG Drive backup &amp; stock APKM</summary>
 <br>
 
@@ -866,25 +890,6 @@ bash gradlew :patches:buildAndroid
 <details>
 <summary><b>🙏 Credits, Disclaimer &amp; License</b> — upstream acknowledgements &amp; GPL-3.0</summary>
 <br>
-
-### Allow patched install
-
-*On by default.* fctv33 checks its own signing certificate at launch and closes itself at the splash
-screen when it is not the vendor's. Re-signing a patched APK always changes that certificate, so
-without this patch a patched build cannot start at all.
-
-The patch makes exactly one method report success. The app is still signed normally, and nothing else
-in it verifies the certificate. If the surrounding code ever changes shape, the patch refuses to
-build rather than granting something broader than intended.
-
-### Remove stream ads
-
-*On by default.* fctv33 shows a full-screen ad when you tap a stream. That ad, its preload, and the
-DirectLink ad all sit behind one switch, so turning the switch off removes all three and the stream
-opens straight away.
-
-Playback is untouched, and home-screen banners and other placements are out of scope. The ad bridge
-is left in place because it only shows what it has already loaded, and loading stops at this gate.
 
 ### Credits
 
