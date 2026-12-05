@@ -456,10 +456,24 @@ val playzRemoveAdsAndPopupsPatch = bytecodePatch(
         run {
             val pushClass = PlayZPushMessageFingerprint.classDef!!
             val pushMessage = PlayZPushMessageFingerprint.method
+            val pushToken = PlayZPushTokenFingerprint.method
             if (removePushNotifications == true) {
                 pushMessage.replaceWithCleanBody(
                     owner = pushClass,
                     registerCount = 2,
+                    smaliBody = "return-void",
+                )
+
+                // `PushService.d()` overrides `FirebaseMessagingService.d()` (`onNewToken`) and
+                // asks Firebase for the registration token. With the service and the messaging
+                // component gone from the manifest nothing can start it, so this is dead code in
+                // a patched build - but blanking it costs one method body and means the dex half
+                // stands on its own if the manifest half is ever switched off. CrexiFy's
+                // equivalent needs this; PlayZ's does not call it from onCreate, so the two apps
+                // differ only in where the call lives.
+                pushToken.replaceWithCleanBody(
+                    owner = pushClass,
+                    registerCount = 1,
                     smaliBody = "return-void",
                 )
 

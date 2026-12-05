@@ -156,3 +156,16 @@ internal object PlayZSplashOnCreateFingerprint : Fingerprint(
         string("android.permission.POST_NOTIFICATIONS", location = MatchAfterImmediately()),
     ),
 )
+
+/**
+ * Matches `PushService.d()V`, the `onNewToken` override that registers the device with Firebase.
+ *
+ * Nothing starts this service once the manifest half removes it, so in a patched build the body
+ * is unreachable; it is blanked so the dex half does not depend on the manifest half.
+ */
+internal object PlayZPushTokenFingerprint : Fingerprint(
+    definingClass = "Lcom/playz/tv/firebase/PushService;",
+    name = "d",
+    returnType = "V",
+    parameters = emptyList(),
+)
