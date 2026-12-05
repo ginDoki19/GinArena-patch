@@ -213,7 +213,10 @@ jobs:
             echo "all ${#ARGS[@]} requested patches applied"
 
       # Explicit assertion that the shared extension resolved, since it is the most fragile link.
+      # Only the six apps whose bundle includes the Pin patch can satisfy it; fctv33 does not use
+      # extensions/playfy.mpe, so running the assertion there would fail a perfectly good build.
       - name: Assert extension resolved
+        if: matrix.app != 'fctv33'
         run: |
           set -euo pipefail
           if jq -e '.appliedPatches[] | select(test("Pin favourite categories"))' \
