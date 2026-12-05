@@ -1,14 +1,11 @@
 package app.template.patches.fctv33
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.template.patches.shared.Constants.COMPATIBILITY_FCTV33
 import app.template.patches.shared.patching.replaceWithCleanBody
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.Method
-import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -55,7 +52,7 @@ val fctv33SignatureCheckPatch = bytecodePatch(
         // reference picture below no longer holds once the body has been replaced. Stock starts
         // `const/4 v0, 0x0`; ours is the two-instruction `const/4 v0, 0x1 / return v0`. Nothing is
         // renamed or wrapped, so a second run converges rather than nesting.
-        if (isAlreadyStubbed(checkMethod)) {
+        if (checkMethod.returnsBooleanLiteral(1)) {
             println("fctv33: signature check already disabled — nothing to do.")
             return@execute
         }
@@ -164,17 +161,4 @@ val fctv33SignatureCheckPatch = bytecodePatch(
                 "(1 caller, no other certificate reader).",
         )
     }
-}
-
-/**
- * True when [method] already carries this patch's body: `const/4 v0, 0x1; return v0`.
- *
- * Stock opens with `const/4 v0, 0x0`, so the literal is what distinguishes the two — not the
- * instruction count alone.
- */
-private fun isAlreadyStubbed(method: Method): Boolean {
-    val insns = method.implementation?.instructions?.toList() ?: return false
-    if (insns.size != 2) return false
-    if (insns[0].opcode != Opcode.CONST_4 || insns[1].opcode != Opcode.RETURN) return false
-    return (insns[0] as? NarrowLiteralInstruction)?.narrowLiteral == 1
 }
