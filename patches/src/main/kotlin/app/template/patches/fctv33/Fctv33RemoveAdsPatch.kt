@@ -31,11 +31,9 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
  */
 @Suppress("unused")
 val fctv33RemoveAdsPatch = bytecodePatch(
-    name = "Remove ads",
-    description = "Turns off the player ad switch so streams open directly. The ad is a full-screen " +
-        "interstitial shown when a stream is tapped, and the preload and the DirectLink ad are behind " +
-        "the same switch. Playback is unaffected — this is the path the app itself takes for a user " +
-        "whose activation succeeded. Player ad only; banners and other placements are out of scope.",
+    name = "Remove stream ads",
+    description = "Stops the full-screen ad that appears when you tap a stream. " +
+        "Playback is not affected, videos start straight away.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_FCTV33)

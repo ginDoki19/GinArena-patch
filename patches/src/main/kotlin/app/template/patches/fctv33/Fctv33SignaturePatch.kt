@@ -36,11 +36,9 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
  */
 @Suppress("unused")
 val fctv33SignatureCheckPatch = bytecodePatch(
-    name = "Disable signature check",
-    description = "Neutralises the launch-time self-signature check so the app opens on a re-signed " +
-        "build. fctv33 closes itself at the splash screen when its signing certificate is not the " +
-        "stock one; this makes that one check report success. Signing still happens normally — " +
-        "nothing else in the app verifies the certificate.",
+    name = "Allow patched install",
+    description = "Lets the app open after it has been re-signed. " +
+        "Without this it closes itself on the splash screen.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_FCTV33)
