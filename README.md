@@ -585,8 +585,13 @@ Uses **Remove ads, telemetry & restrictions** *(on by default)* to strip banners
 </details>
 
 <details>
-<summary><b>📺 PlayZ TV</b> (<code>2.5</code>, build <code>9</code>) — Ad/popup removal &amp; stock APK</summary>
+<summary><b>📺 PlayZ TV</b> (<code>2.5</code>, build <code>9</code>) — Ad/popup removal, search navigation &amp; stock APK</summary>
 <br>
+
+<a id="clear-search-on-navigation"></a>
+#### Clear search on navigation
+
+*On by default.* Closes the expanded search bar before navigating back or switching screens, so a previous query does not remain on screen. Back dismisses the keyboard without clearing the query when the keyboard handles it; the next Back closes search and stays on the current list. The search cross remains available to clear text.
 
 #### Remove ads & restrictions
 
