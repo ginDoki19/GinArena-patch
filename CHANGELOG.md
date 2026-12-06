@@ -1,3 +1,9 @@
+## [2.19.0-dev.3](https://github.com/ginDoki19/GinArena-patch/compare/v2.19.0-dev.2...v2.19.0-dev.3) (2026-12-06)
+
+### 🐛 Bug Fixes
+
+* **sktech:** correct ProApplication field ref in section 7b (I -> J) ([ec475cd](https://github.com/ginDoki19/GinArena-patch/commit/ec475cd6dc425c4613d768ea6fdf9a6e4d189cdb))
+
 ## [2.19.0-dev.2](https://github.com/ginDoki19/GinArena-patch/compare/v2.19.0-dev.1...v2.19.0-dev.2) (2026-12-05)
 
 ### 🐛 Bug Fixes
