@@ -1,3 +1,9 @@
+## [2.19.0-dev.4](https://github.com/ginDoki19/GinArena-patch/compare/v2.19.0-dev.3...v2.19.0-dev.4) (2026-12-07)
+
+### 🐛 Bug Fixes
+
+* **playz:** close search on back and navigation ([da8d890](https://github.com/ginDoki19/GinArena-patch/commit/da8d8900476831125a0aec8ac3ec4ffaa33455d0))
+
 ## [2.19.0-dev.3](https://github.com/ginDoki19/GinArena-patch/compare/v2.19.0-dev.2...v2.19.0-dev.3) (2026-12-06)
 
 ### 🐛 Bug Fixes
