@@ -38,7 +38,7 @@
 The bundle summary below is refreshed automatically by the release workflow.
 
 <!-- PATCHES_START -->
-> **[v2.19.0-dev.4](https://github.com/ginDoki19/GinArena-patch/releases/tag/v2.19.0-dev.4)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;51 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-2.19.0-dev.4.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v2.19.0-dev.4/patches-2.19.0-dev.4.mpp)**
+> **[v2.19.0](https://github.com/ginDoki19/GinArena-patch/releases/tag/v2.19.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;51 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-2.19.0.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v2.19.0/patches-2.19.0.mpp)**
 <details>
 <summary>📦 1DM&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
