@@ -1,3 +1,9 @@
+## [2.20.0-dev.1](https://github.com/ginDoki19/GinArena-patch/compare/v2.19.0...v2.20.0-dev.1) (2026-12-09)
+
+### ✨ New Features
+
+* **fctv33:** improve phone player controls ([3245298](https://github.com/ginDoki19/GinArena-patch/commit/3245298873cd6177c993ab98c910dafaabd63b9d))
+
 ## [2.19.0](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0...v2.19.0) (2026-12-08)
 
 ### 🐛 Bug Fixes

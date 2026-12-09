@@ -38,7 +38,7 @@
 The bundle summary below is refreshed automatically by the release workflow.
 
 <!-- PATCHES_START -->
-> **[v2.19.0](https://github.com/ginDoki19/GinArena-patch/releases/tag/v2.19.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;51 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-2.19.0.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v2.19.0/patches-2.19.0.mpp)**
+> **[v2.20.0-dev.1](https://github.com/ginDoki19/GinArena-patch/releases/tag/v2.20.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;54 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-2.20.0-dev.1.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v2.20.0-dev.1/patches-2.20.0-dev.1.mpp)**
 <details>
 <summary>📦 1DM&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
@@ -60,7 +60,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 </details>
 
 <details>
-<summary>📺 fctv33 (Android TV)&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<summary>📦 fctv33&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -71,7 +71,10 @@ The bundle summary below is refreshed automatically by the release workflow.
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
+| [Add fullscreen back button](#add-fullscreen-back-button) | Adds a fullscreen back button and hides the embedded back arrow along with the player controls. |  |
 | [Allow patched install](#allow-patched-install) | Lets the app open after it has been re-signed. Without this it closes itself on the splash screen. |  |
+| [Enable player swipe controls](#enable-player-swipe-controls) | Swipe vertically on the left for brightness or the right for volume. Live-stream seeking remains disabled. |  |
+| [Fit or stretch video in fullscreen](#fit-or-stretch-video-in-fullscreen) | The expansion button switches between fit and stretch without cropping. Stretch may distort the picture. |  |
 | [Remove stream ads](#remove-stream-ads) | Stops the full-screen ad that appears when you tap a stream. Playback is not affected, videos start straight away. |  |
 
 </details>
