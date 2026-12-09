@@ -388,6 +388,6 @@ object Constants {
                 description = "Universal APK (arm64-v8a / armeabi-v7a, Android 5.0+), build 324",
             )
         ),
-        formFactor = FormFactor.TV
+        formFactor = FormFactor.MOBILE
     )
 }

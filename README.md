@@ -645,15 +645,23 @@ Uses **Remove ads, telemetry & restrictions** *(on by default)* to remove pre-ro
 </details>
 
 <details>
-<summary><b>📺 fctv33</b> (<code>3.0.324</code>, build <code>324</code>) — Ad removal, signer fix &amp; stock APK</summary>
+<summary><b>📺 fctv33</b> (<code>3.0.324</code>, build <code>324</code>) — Player improvements, ad removal &amp; stock APK</summary>
 <br>
 
-Two patches, both on by default. **Allow patched install** is required: fctv33 compares its own
-signing certificate at launch and closes itself on the splash screen when it does not match, and
-re-signing a patched APK always changes that certificate. **Remove stream ads** turns off the switch
-behind the full-screen ad shown when you tap a stream; its preload and the DirectLink ad sit behind
-the same switch, so all three go at once. Playback is unaffected, and home-screen banners are out of
-scope.
+All five patches are on by default:
+
+- **Allow patched install** bypasses the launch-time signature check and marks TV support optional
+  so the universal APK can be installed on phones. The phone and TV launchers are retained.
+- **Remove stream ads** disables the player interstitial, its preload and the DirectLink ad.
+  Home-screen banners are outside this patch's scope.
+- **Enable player swipe controls** adjusts brightness on the left and volume on the right.
+  Horizontal live-stream seeking remains disabled.
+- **Fit or stretch video in fullscreen** changes the expansion button to toggle between fit and
+  stretch rather than zooming and cropping. Stretch may distort the picture; fit can show bars.
+- **Add fullscreen back button** adds a top-left fullscreen exit and makes the embedded player's
+  back arrow follow the player controls. Tap the video to show the controls when hidden.
+
+The new player controls target the phone player; the separate TV player is unchanged.
 
 | Field | Value |
 |---|---|
@@ -664,7 +672,10 @@ scope.
 
 </details>
 
+<a id="add-fullscreen-back-button"></a>
 <a id="allow-patched-install"></a>
+<a id="enable-player-swipe-controls"></a>
+<a id="fit-or-stretch-video-in-fullscreen"></a>
 <a id="remove-stream-ads"></a>
 
 <details>
