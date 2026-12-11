@@ -700,16 +700,16 @@
           "formFactor": "TV",
           "targets": [
             {
-              "version": "7.3",
+              "version": "7.4",
               "versionCodes": {
-                "ARM64_V8A": 10,
-                "ARMEABI_V7A": 10,
-                "X86_64": 10,
-                "X86": 10
+                "ARM64_V8A": 11,
+                "ARMEABI_V7A": 11,
+                "X86_64": 11,
+                "X86": 11
               },
               "isExperimental": false,
               "minSdk": 23,
-              "description": "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 10"
+              "description": "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 11"
             }
           ]
         }
@@ -904,16 +904,16 @@
           "formFactor": "TV",
           "targets": [
             {
-              "version": "7.3",
+              "version": "7.4",
               "versionCodes": {
-                "ARM64_V8A": 10,
-                "ARMEABI_V7A": 10,
-                "X86_64": 10,
-                "X86": 10
+                "ARM64_V8A": 11,
+                "ARMEABI_V7A": 11,
+                "X86_64": 11,
+                "X86": 11
               },
               "isExperimental": false,
               "minSdk": 23,
-              "description": "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 10"
+              "description": "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 11"
             }
           ]
         }
@@ -1158,7 +1158,7 @@
     },
     {
       "name": "Pin favourite categories to the top",
-      "description": "Long-press a category to pin it to the top of the Category list. Long-press a pinned category to reorder it. On Android TV the menu offers Arrange to move several in one go, Move to top, Move left and Move right one place, and Move up and Move down a whole row. On a phone it offers Move left, Move right, Move to top and Unpin, one place at a time. The order you choose is the order you get, and it survives a restart. Nothing moves until you pin something.",
+      "description": "Long-press categories to pin, reorder or unpin them. Your order is saved.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -1174,16 +1174,16 @@
           "formFactor": "TV",
           "targets": [
             {
-              "version": "7.3",
+              "version": "7.4",
               "versionCodes": {
-                "ARM64_V8A": 10,
-                "ARMEABI_V7A": 10,
-                "X86_64": 10,
-                "X86": 10
+                "ARM64_V8A": 11,
+                "ARMEABI_V7A": 11,
+                "X86_64": 11,
+                "X86": 11
               },
               "isExperimental": false,
               "minSdk": 23,
-              "description": "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 10"
+              "description": "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 11"
             }
           ]
         }
@@ -1545,7 +1545,7 @@
     },
     {
       "name": "Remove ads & restrictions",
-      "description": "Removes ads, promo popups, and tracking, and keeps channels working after patching.",
+      "description": "Reduces ads and promo popups and offers optional restriction and debloat controls.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -1561,16 +1561,16 @@
           "formFactor": "TV",
           "targets": [
             {
-              "version": "7.3",
+              "version": "7.4",
               "versionCodes": {
-                "ARM64_V8A": 10,
-                "ARMEABI_V7A": 10,
-                "X86_64": 10,
-                "X86": 10
+                "ARM64_V8A": 11,
+                "ARMEABI_V7A": 11,
+                "X86_64": 11,
+                "X86": 11
               },
               "isExperimental": false,
               "minSdk": 23,
-              "description": "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 10"
+              "description": "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 11"
             }
           ]
         }
@@ -1588,7 +1588,7 @@
         {
           "key": "removePushNotifications",
           "title": "Remove push notifications",
-          "description": "Disables PushService and Firebase Cloud Messaging, skips Android 13+ notification permission prompts, and removes notification permissions and receivers.",
+          "description": "Disables the app push service and notification delivery, skips Android 13+ notification permission prompts, and removes notification permissions and receivers.",
           "required": false,
           "type": "kotlin.Boolean",
           "default": true,
@@ -1615,7 +1615,7 @@
         {
           "key": "stripNativeAndTelemetryBloat",
           "title": "Strip native & telemetry bloat",
-          "description": "Deletes unused libraries and tracking components to save space. Not needed for ad removal.",
+          "description": "Removes selected native libraries and telemetry components. Firebase providers remain for compatibility.",
           "required": false,
           "type": "kotlin.Boolean",
           "default": false,

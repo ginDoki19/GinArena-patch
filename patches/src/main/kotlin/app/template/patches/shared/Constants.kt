@@ -87,10 +87,10 @@ object Constants {
         signatures = setOf(CRICZ_SIGNER_SHA256),
         targets = listOf(
             AppTarget(
-                version = "7.3",
-                versionCode = 10,
+                version = "7.4",
+                versionCode = 11,
                 minSdk = 23,
-                description = "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 10"
+                description = "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 11"
             )
         ),
         formFactor = FormFactor.TV
