@@ -1,3 +1,9 @@
+## [2.20.0-dev.3](https://github.com/ginDoki19/GinArena-patch/compare/v2.20.0-dev.2...v2.20.0-dev.3) (2026-12-11)
+
+### 🚀 Updated App Support
+
+* **readme:** refine patch descriptions ([10cc30e](https://github.com/ginDoki19/GinArena-patch/commit/10cc30e65301b3e4cc7ff7afb07a3be5bcde6b7e))
+
 ## [2.20.0-dev.2](https://github.com/ginDoki19/GinArena-patch/compare/v2.20.0-dev.1...v2.20.0-dev.2) (2026-12-11)
 
 ### 🚀 Updated App Support
