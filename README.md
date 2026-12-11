@@ -60,7 +60,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 </details>
 
 <details>
-<summary>📦 fctv33&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
+<summary>📦 FCTV33&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -113,7 +113,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 | [Clear search on navigation](#clear-search-on-navigation) | Closes search before navigating back and clears it when changing screens. |  |
 | [Hide playback controls at stream open](#hide-playback-controls-at-stream-open-playz-tv-android-tv) | Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available. |  |
 | [Improve Android TV playback controls](#improve-android-tv-playback-controls-playz-tv-android-tv) | Helps the Android TV remote reveal native playback controls and focus the seekbar when available. Live streams may not be seekable. |  |
-| [Pin favourite categories to the top](#pin-favourite-categories-to-the-top-playz-tv-android-tv) | Long-press a category to pin it to the top of the Category list. Long-press a pinned category to reorder it. On Android TV the menu offers Arrange to move several in one go, Move to top, Move left and Move right one place, and Move up and Move down a whole row. On a phone it offers Move left, Move right, Move to top and Unpin, one place at a time. The order you choose is the order you get, and it survives a restart. Nothing moves until you pin something. |  |
+| [Pin favourite categories to the top](#pin-favourite-categories-to-the-top-playz-tv-android-tv) | Long-press categories to pin, reorder or unpin them. Your order is saved. |  |
 | [Remove ads & restrictions](#remove-ads--restrictions-playz-tv-android-tv) | Removes ads, promo popups and push notifications, and keeps channels working after patching. |  |
 
 </details>
@@ -130,8 +130,8 @@ The bundle summary below is refreshed automatically by the release workflow.
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Disable AdGuard Mini analytics](#disable-adguard-mini-analytics) | Forces the crash-reporting and telemetry settings off at the storage layer and neuters the Sentry client, init provider and NDK entry points. Optional — the unlock patch works fine without it. |  |
-| [Unlock AdGuard Mini Premium](#unlock-adguard-mini-premium) | Unlocks the paid features by forging the locally-built license models into a valid lifetime Premium subscription. No purchase screens, no upsell, no license-expiration notifications. Filtering, DNS protection and billing are left untouched. |  |
+| [Disable AdGuard Mini analytics](#disable-adguard-mini-analytics) | Disables crash-reporting and telemetry settings and Sentry entry points. Optional. |  |
+| [Unlock AdGuard Mini Premium](#unlock-adguard-mini-premium) | Unlocks local Premium features and suppresses license and upgrade prompts. |  |
 
 </details>
 
@@ -147,10 +147,10 @@ The bundle summary below is refreshed automatically by the release workflow.
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Enable premium](#enable-premium) | Unlocks Daylio's local premium state. Account- or server-dependent features (restore purchase, cloud entitlements) still behave as they do on a free account; this is not a purchase. |  |
-| [Google Drive backup via MicroG RE](#google-drive-backup-via-microg-re) | Makes the Google Drive backup sign-in work on a re-signed Daylio by signing in as the original app, and stops the "won't run without Google Play services" dialog. Needs MicroG RE installed with a Google account added. Daylio's local journal and every other feature are unaffected. | • Sign in as the original app<br>• Send Google calls to MicroG<br>• Let the app find Google and MicroG |
-| [Remove promos & partner ads](#remove-promos--partner-ads) | Removes Daylio's built-in advertising: the BetterHelp partner offer, the cross-promotion cards for the developer's other apps, and the "More Great Apps" row that opens a screen of their app catalogue. Daylio has no ad network; the journal, statistics and backups are untouched. | • Hide the BetterHelp partner banner<br>• Hide the "try our other app" cards |
-| [Remove tracking & marketing](#remove-tracking--marketing) | Daylio ships no ad SDK - this build has none to block. It does ship Firebase Analytics, Tag Manager, Crashlytics and the advertising-ID permissions; this turns those off. Every part is switchable. | • Turn off analytics<br>• Turn off crash reporting<br>• Remove advertising-ID and install-referrer access<br>• Remove discount notifications |
+| [Enable premium](#enable-premium) | Unlocks local premium features. Server-dependent purchases and cloud entitlements are unchanged. |  |
+| [Google Drive backup via MicroG RE](#google-drive-backup-via-microg-re) | Enables Google Drive backup sign-in on re-signed Daylio. Requires MicroG RE with a Google account. | • Sign in as the original app<br>• Send Google calls to MicroG<br>• Let the app find Google and MicroG |
+| [Remove promos & partner ads](#remove-promos--partner-ads) | Removes the partner offer, cross-promotions and More Great Apps row. | • Hide the BetterHelp partner banner<br>• Hide the "try our other app" cards |
+| [Remove tracking & marketing](#remove-tracking--marketing) | Disables selected analytics, tracking and crash reporting. Each part is configurable. | • Turn off analytics<br>• Turn off crash reporting<br>• Remove advertising-ID and install-referrer access<br>• Remove discount notifications |
 
 </details>
 
@@ -169,7 +169,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 | [Fix search keyboard focus](#fix-search-keyboard-focus) | Opens search on Android TV and helps keep the keyboard connected during category searches on TV and phones. Clears TV search on navigation or close. |  |
 | [Hide playback controls at stream open](#hide-playback-controls-at-stream-open-cricfy-tv-android-tv) | Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available. |  |
 | [Improve Android TV playback controls](#improve-android-tv-playback-controls-cricfy-tv-android-tv) | On Android TV, prefers the seekbar when controls open and helps retain focus when live-source tabs auto-focus. Seeking depends on the stream. |  |
-| [Pin favourite categories to the top](#pin-favourite-categories-to-the-top-cricfy-tv-android-tv) | Long-press a category to pin it to the top of the Category list. Long-press a pinned category to reorder it. On Android TV the menu offers Arrange to move several in one go, Move to top, Move left and Move right one place, and Move up and Move down a whole row. On a phone it offers Move left, Move right, Move to top and Unpin, one place at a time. The order you choose is the order you get, and it survives a restart. Nothing moves until you pin something. |  |
+| [Pin favourite categories to the top](#pin-favourite-categories-to-the-top-cricfy-tv-android-tv) | Long-press categories to pin, reorder or unpin them. Your order is saved. |  |
 | [Remove ads & restrictions](#remove-ads--restrictions-cricfy-tv-android-tv) | Stops background bandwidth sharing, removes ads, and hides the player app logo on 7.5. | • Hide promo marquee ticker<br>• Bypass update & force-update screen<br>• Block promotional push notifications<br>• Bypass clone, work-profile & sniffer checks<br>• Strip unused ad native libraries |
 
 </details>
@@ -186,8 +186,8 @@ The bundle summary below is refreshed automatically by the release workflow.
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Google sign-in via MicroG RE](#google-sign-in-via-microg-re) | Makes Google sign-in work on a re-signed WPS by signing in as the original app. Needs MicroG RE installed with a Google account added. WPS account login is unaffected. | • Sign in as the original app<br>• Send Google calls to MicroG<br>• Report Play services as available<br>• Route notifications through MicroG<br>• Let the app find Google and MicroG |
-| [Unlock premium features](#unlock-premium-features) | Opens the paid tools - PDF, export, editing, fonts and templates - by answering the app's payment checks. Every part has its own switch, so you choose what is unlocked. Sign in first: signed out, WPS reports no membership at all. | • Unlock premium tools (main switch)<br>• Show a Pro account<br>• Open Pro menus<br>• Pass ownership checks<br>• Remove ads<br>• Hide the "already a member" popup<br>• Hide the upgrade banner on tool pages<br>• Turn AI features off<br>• Skip the ad pre-check<br>• Report the stock signature |
+| [Google sign-in via MicroG RE](#google-sign-in-via-microg-re) | Enables Google sign-in on re-signed WPS using MicroG RE. A Google account is required. | • Sign in as the original app<br>• Send Google calls to MicroG<br>• Report Play services as available<br>• Route notifications through MicroG<br>• Let the app find Google and MicroG |
+| [Unlock premium features](#unlock-premium-features) | Unlocks selected local premium tools. Sign in first; options let you choose which tools to enable. | • Unlock premium tools (main switch)<br>• Show a Pro account<br>• Open Pro menus<br>• Pass ownership checks<br>• Remove ads<br>• Hide the "already a member" popup<br>• Hide the upgrade banner on tool pages<br>• Turn AI features off<br>• Skip the ad pre-check<br>• Report the stock signature |
 
 </details>
 
@@ -205,7 +205,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 |----------|----------------|-----------|
 | [Hide playback controls at stream open](#hide-playback-controls-at-stream-open-crexify-tv-android-tv) | Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available. |  |
 | [Improve Android TV playback controls](#improve-android-tv-playback-controls-crexify-tv-android-tv) | Helps the Android TV remote reveal native playback controls and focus the seekbar when available. Live streams may not be seekable. |  |
-| [Pin favourite categories to the top](#pin-favourite-categories-to-the-top-crexify-tv-android-tv) | Long-press a category to pin it to the top of the Category list. Long-press a pinned category to reorder it. On Android TV the menu offers Arrange to move several in one go, Move to top, Move left and Move right one place, and Move up and Move down a whole row. On a phone it offers Move left, Move right, Move to top and Unpin, one place at a time. The order you choose is the order you get, and it survives a restart. Nothing moves until you pin something. |  |
+| [Pin favourite categories to the top](#pin-favourite-categories-to-the-top-crexify-tv-android-tv) | Long-press categories to pin, reorder or unpin them. Your order is saved. |  |
 | [Remove ads & restrictions](#remove-ads--restrictions-crexify-tv-android-tv) | Suppresses configured startup/banner ads, push notifications, the Telegram prompt and message ticker. |  |
 
 </details>
@@ -243,7 +243,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 |----------|----------------|-----------|
 | [Hide playback controls at stream open](#hide-playback-controls-at-stream-open-playfy-tv-android-tv) | Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available. |  |
 | [Improve Android TV playback controls](#improve-android-tv-playback-controls-playfy-tv-android-tv) | On Android TV, prefers the seekbar over play/pause when controls open. Seeking depends on the stream. |  |
-| [Pin favourite categories to the top](#pin-favourite-categories-to-the-top-playfy-tv-android-tv) | Long-press a category to pin it to the top of the Category list. Long-press a pinned category to reorder it. On Android TV the menu offers Arrange to move several in one go, Move to top, Move left and Move right one place, and Move up and Move down a whole row. On a phone it offers Move left, Move right, Move to top and Unpin, one place at a time. The order you choose is the order you get, and it survives a restart. Nothing moves until you pin something. |  |
+| [Pin favourite categories to the top](#pin-favourite-categories-to-the-top-playfy-tv-android-tv) | Long-press categories to pin, reorder or unpin them. Your order is saved. |  |
 | [Remove ads & restrictions](#remove-ads--restrictions-playfy-tv-android-tv) | Removes ads and tracking, and hides the player app logo. | • Remove push notifications<br>• Bypass update & force-update screen<br>• Bypass sniffer-app check<br>• Strip native & telemetry bloat |
 
 </details>
@@ -262,7 +262,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 |----------|----------------|-----------|
 | [Hide playback controls at stream open](#hide-playback-controls-at-stream-open-sk-tech-tv-android-tv) | Controls stay hidden when a stream opens or the player switches to fullscreen. Still reachable by remote. Experimental: works, but untested on a device. |  |
 | [Improve Android TV playback controls](#improve-android-tv-playback-controls-sk-tech-tv-android-tv) | Helps the Android TV remote reveal native playback controls and focus the seekbar when available. Live streams may not be seekable. |  |
-| [Pin favourite categories to the top](#pin-favourite-categories-to-the-top-sk-tech-tv-android-tv) | Long-press a category to pin it above the rest; long-press a pinned one to reorder it. The order survives restarts and reloads. Experimental, and it needs the bundled playfy extension. Off by default. |  |
+| [Pin favourite categories to the top](#pin-favourite-categories-to-the-top-sk-tech-tv-android-tv) | Long-press categories to pin, reorder or unpin them. Your order is saved. |  |
 | [Remove ads & restrictions](#remove-ads--restrictions-sk-tech-tv-android-tv) | Removes ads, tracking, and forced updates, and keeps channels working after patching. | • Remove push notifications<br>• Bypass update & force-update screen<br>• Bypass root & sniffer checks<br>• Strip native & telemetry bloat<br>• Disable WebActivity (potential ad surface)<br>• Show a marquee in the player<br>• Marquee wording |
 
 </details>
@@ -279,8 +279,8 @@ The bundle summary below is refreshed automatically by the release workflow.
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Neutralize Quick Rename Pairip license check](#neutralize-quick-rename-pairip-license-check) | No-ops the Pairip Play licence check and kills every exit path (paywall/error doors, System.exit action, 30-scheduled shutdown) so the re-signed build boots and runs. Mirrors the audited community PairIP bypass. |  |
-| [Unlock Quick Rename Pro](#unlock-quick-rename-pro) | Forces the DataStore-backed Pro entitlement flow (pro_owned \|\| reviewer_pro) to always resolve true, unlocking Smart Rename and every Pro-gated feature without touching the billing stack. |  |
+| [Neutralize Quick Rename Pairip license check](#neutralize-quick-rename-pairip-license-check) | Bypasses the local Pairip license check and related shutdown paths on re-signed builds. |  |
+| [Unlock Quick Rename Pro](#unlock-quick-rename-pro) | Unlocks local Pro features, including Smart Rename, without changing billing. |  |
 
 </details>
 
@@ -296,8 +296,8 @@ The bundle summary below is refreshed automatically by the release workflow.
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Spoof Xodo APK signature](#spoof-xodo-apk-signature) | Hooks PackageManager so every signature query observes Xodo's original certificate (bytecode-only replica of the mod's ApkSignatureKillerEx, no dex additions). Optional — the Pro unlock works without it on 11.4.0. |  |
-| [Unlock Xodo PDF Pro](#unlock-xodo-pdf-pro) | Forces XodoProStatus.isPro() to always return true, exactly like the audited 11.4.0 mod, and neuters the hidden self-signature check that would otherwise natively crash the re-signed app seconds after launch. Pro feature gates unlock; signing, billing and every other component stay stock. |  |
+| [Spoof Xodo APK signature](#spoof-xodo-apk-signature) | Makes Xodo signature queries return the original certificate. Optional on version 11.4.0. |  |
+| [Unlock Xodo PDF Pro](#unlock-xodo-pdf-pro) | Unlocks local Pro features and bypasses the self-signature check that can crash re-signed builds. |  |
 
 </details>
 
@@ -356,7 +356,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 | **PlayZ TV** | `com.playz.tv` | `2.5` (`9`) | Universal APK |
 | **SK Tech TV** | `com.live.sktechtv` | `2.7` (`17`) | Universal APK |
 | **Playfy TV** | `com.playfy.tv` | `1.7` (`8`) | Universal APK |
-| **fctv33** | `com.fctv77.app` | `3.0.324` (`324`) | Universal APK |
+| **FCTV33** | `com.fctv77.app` | `3.0.324` (`324`) | Universal APK |
 
 </details>
 
@@ -420,7 +420,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 
 ### Pin favourite categories to the top
 
-*Off by default* across all six TV apps (tick when patching if you want category pinning).
+*On by default* across all six TV apps.
 
 - **Pin / Unpin & Reorder:** Long-press any category to pin it to the top of the list; long-press a pinned category to reorder (`Arrange`, `Move to top`, `Move left/right`, `Move up/down` on TV; one-step move & `Unpin` on phones).
 - **Local & non-intrusive:** Order is stored locally in app preferences; nothing moves until you pin something, and stock long-press on non-category items is untouched.
@@ -652,7 +652,7 @@ Uses **Remove ads, telemetry & restrictions** *(on by default)* to remove pre-ro
 </details>
 
 <details>
-<summary><b>📺 fctv33</b> (<code>3.0.324</code>, build <code>324</code>) — Player improvements, ad removal &amp; stock APK</summary>
+<summary><b>📺 FCTV33</b> (<code>3.0.324</code>, build <code>324</code>) — Player improvements, ad removal &amp; stock APK</summary>
 <br>
 
 All five patches are on by default:
@@ -821,15 +821,15 @@ Targets the phone APK (`adguard-mini-3.1.1.apk`, GitHub release `AdguardTeam/Con
 
 #### Unlock Xodo PDF Pro
 
-*On by default.* Forces the single Pro gate `XodoProStatus.isPro()` to always return `true` — exactly the one edit the audited 11.4.0 mod makes. All 30 premium-gated consumers (viewer, themes, settings, billing UIs) read that one method, so every Pro feature unlocks with no licence data forged. The obfuscated ProStatus class is derived at patch time from a readable upsell card and cross-checked against an independent caller, and the patch fails closed if any shape drifts.
+*On by default.* Forces the single Pro gate `XodoProStatus.isPro()` to always return `true` — the local check used by Pro features. All 30 premium-gated consumers (viewer, themes, settings, billing UIs) read that one method, so every Pro feature unlocks with no licence data forged. The obfuscated ProStatus class is derived at patch time from a readable upsell card and cross-checked against an independent caller, and the patch fails closed if any shape drifts.
 
 This patch also neuters Xodo's hidden self-verification (`XodoVerificationHelper`): it digests the app's signing certificates and — on mismatch, which is always the case after re-signing — schedules a random-delayed (0–14 s) native crash seconds after entering the app. A field-tested crash; the neuter removes it entirely. Only five classes are modified — every native library (PDFNet, Scanbot, ML Kit), asset and resource stays byte-identical to stock.
 
-**32-bit &amp; 64-bit:** Xodo ships two standalone per-ABI builds of this release — `armeabi-v7a` 32-bit (build `111040001`) and `arm64-v8a` 64-bit (build `211040001`); the ABI is the leading digit of the build number. Their dex bytecode is identical (verified class-by-class against both builds and both audited mods), so this one patch covers both — pick the APK matching your device's architecture.
+**32-bit &amp; 64-bit:** Xodo ships two standalone per-ABI builds of this release — `armeabi-v7a` 32-bit (build `111040001`) and `arm64-v8a` 64-bit (build `211040001`); the ABI is the leading digit of the build number. Their dex bytecode is identical (checked class-by-class against both stock builds), so this one patch covers both — pick the APK matching your device's architecture.
 
 #### Spoof Xodo APK signature
 
-*Off by default.* Bytecode-only replica of the mod's `ApkSignatureKillerEx`: hooks `PackageManager` so every signature query — including the `SigningInfo` path the self-verification digests — observes Xodo's original certificate even after re-signing (no extra dex — the hook lives inside an unused marker class and starts from the app's `Application` chain). The Pro unlock works without this patch (its tamper-check neuter already removes the crash); enable it for defence-in-depth parity with the mod, covering any signature consumer the audit did not enumerate.
+*Off by default.* Hooks `PackageManager` so every signature query — including the `SigningInfo` path the self-verification digests — observes Xodo's original certificate even after re-signing (no extra dex — the hook lives inside an unused marker class and starts from the app's `Application` chain). The Pro unlock works without this patch (its tamper-check neuter already removes the crash); enable it if another feature needs the original certificate response.
 
 | Field | Value |
 |---|---|

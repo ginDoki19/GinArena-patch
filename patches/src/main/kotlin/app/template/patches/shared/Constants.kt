@@ -375,7 +375,7 @@ object Constants {
      * whole app rather than a form factor.
      */
     val COMPATIBILITY_FCTV33 = Compatibility(
-        name = "fctv33",
+        name = "FCTV33",
         packageName = "com.fctv77.app",
         apkFileType = ApkFileType.APK,
         appIconColor = 0x1B5E20,
