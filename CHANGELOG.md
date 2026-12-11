@@ -1,3 +1,9 @@
+## [2.20.0-dev.2](https://github.com/ginDoki19/GinArena-patch/compare/v2.20.0-dev.1...v2.20.0-dev.2) (2026-12-11)
+
+### 🚀 Updated App Support
+
+* **cricz:** support CricZ TV 7.4 ([4a545d5](https://github.com/ginDoki19/GinArena-patch/commit/4a545d58acdec64a1bca094b45d3e0a9d1db8a82))
+
 ## [2.20.0-dev.1](https://github.com/ginDoki19/GinArena-patch/compare/v2.19.0...v2.20.0-dev.1) (2026-12-09)
 
 ### ✨ New Features
