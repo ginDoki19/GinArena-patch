@@ -1,3 +1,13 @@
+## [3.0.0-dev.1](https://github.com/ginDoki19/GinArena-patch/compare/v2.20.0...v3.0.0-dev.1) (2026-12-13)
+
+### ⚠ BREAKING CHANGES
+
+* Daylio, Quick Rename and APK Decompiler patches are removed from the bundle.
+
+### ✨ New Features
+
+* migrate to Patcher 2.8.2, drop Daylio, Quick Rename, APK Decompiler ([1f34449](https://github.com/ginDoki19/GinArena-patch/commit/1f34449ec1ed36e8f214d2424c243e50dff5b679))
+
 ## [2.20.0](https://github.com/ginDoki19/GinArena-patch/compare/v2.19.0...v2.20.0) (2026-12-11)
 
 ### ✨ New Features
