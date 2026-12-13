@@ -10,6 +10,7 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.template.patches.shared.Constants.COMPATIBILITY_WPS_OFFICE
+import app.template.patches.shared.patching.addOptionMarker
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.ClassDef
@@ -118,6 +119,13 @@ internal val addMicrogQueriesOption = booleanOption(
         "Stock WPS declares neither, so leaving this on changes nothing else.",
 )
 
+private const val WPS_MICROG_MARKER = "ginWpsMicrog1651Options"
+private const val WPS_MICROG_MANIFEST_MARKER = "app.ginarena.wps.MICROG_OPTIONS"
+private const val WPS_MICROG_OWNER = "Lcom/google/android/gms/common/GooglePlayServicesUtilLight;"
+private fun wpsMicrogOptionBits() = "v" + listOf(spoofOriginalIdentityOption.value, routeGoogleServicesOption.value,
+    forceAvailabilityOption.value, routePushOption.value, addMicrogQueriesOption.value)
+    .joinToString("") { if (it == true) "1" else "0" }
+
 // ============================================================================
 // Manifest
 // ============================================================================
@@ -130,6 +138,29 @@ internal val wpsMicroGManifestPatch = resourcePatch {
             )
             val application = document.getElementsByTagName("application").item(0) as? Element
                 ?: throw PatchException("WPS MicroG patch: AndroidManifest.xml has no <application>")
+
+            val markerEntries = (0 until application.childNodes.length).mapNotNull { index ->
+                val entry = application.childNodes.item(index) as? Element ?: return@mapNotNull null
+                if (entry.tagName == "meta-data" && entry.getAttributeNS(ANDROID_NS, "name") == WPS_MICROG_MANIFEST_MARKER) entry else null
+            }
+            val bits = wpsMicrogOptionBits()
+            if (markerEntries.isNotEmpty()) {
+                if (markerEntries.size != 1 || markerEntries.single().getAttributeNS(ANDROID_NS, "value") != bits)
+                    throw PatchException("WPS MicroG options changed; patch the verified stock APKM instead.")
+            } else {
+                val elements = document.getElementsByTagName("*")
+                for (i in 0 until elements.length) {
+                    val attrs = elements.item(i).attributes ?: continue
+                    for (j in 0 until attrs.length) {
+                        if ((attrs.item(j).nodeValue ?: "").contains(MICROG_VENDOR))
+                            throw PatchException("WPS MicroG manifest is already modified or unrecognized; patch the stock APKM.")
+                    }
+                }
+                val marker = document.createElement("meta-data")
+                marker.setAttributeNS(ANDROID_NS, "android:name", WPS_MICROG_MANIFEST_MARKER)
+                marker.setAttributeNS(ANDROID_NS, "android:value", bits)
+                application.appendChild(marker)
+            }
 
             if (spoofOriginalIdentityOption.value == true) {
                 val existing = application.childNodes
@@ -288,6 +319,28 @@ internal val wpsMicroGSignInPatch = bytecodePatch(
     addMicrogQueriesOption()
 
     execute {
+        val existingMarkers = classDefByOrNull(WPS_MICROG_OWNER)?.methods
+            ?.filter { it.name.startsWith(WPS_MICROG_MARKER) }?.map { it.name }?.toList()
+            ?: throw PatchException("WPS MicroG option guard anchor missing; patch the stock APKM.")
+        val expectedMarker = WPS_MICROG_MARKER + wpsMicrogOptionBits()
+        val optionMarker = if (existingMarkers.isNotEmpty()) {
+            if (existingMarkers != listOf(expectedMarker))
+                throw PatchException("WPS MicroG options changed; patch the verified stock APKM instead.")
+            null
+        } else {
+            if (!wpsMicrogStockShapesMatch())
+                throw PatchException("WPS MicroG availability code is already modified or unrecognized; patch the stock APKM.")
+            var hasMicrogString = false
+            classDefForEach { cls ->
+                if (!hasMicrogString) hasMicrogString = cls.methods.any { method ->
+                    method.safeInstructions().any { insn ->
+                        ((insn as? ReferenceInstruction)?.reference as? StringReference)?.string?.contains(MICROG_VENDOR) == true
+                    }
+                }
+            }
+            if (hasMicrogString) throw PatchException("WPS MicroG code is already modified or unrecognized; patch the stock APKM.")
+            expectedMarker
+        }
         // Resolve these first: both match on the literal "com.google.android.gms"
         // that the rewrite below removes.
         val availability = if (forceAvailabilityOption.value == true) {
@@ -396,6 +449,7 @@ internal val wpsMicroGSignInPatch = bytecodePatch(
             )
         }
 
+        addOptionMarker(WPS_MICROG_OWNER, optionMarker)
         println(
             "MicroG: identity is $WPS_ORIGINAL_PACKAGE signed by $WPS_ORIGINAL_SIGNER_SHA1; " +
                 "MicroG RE must be installed as $MICROG_PACKAGE.",

@@ -27,8 +27,7 @@ val removeAdsAndBloatPatch = bytecodePatch(
     extendWith("extensions/mxplayer.mpe")
 
     execute {
-        // Adding this card to an already-patched APK must still work, so skip only when this
-        // card itself has run before - the marker is written at the end of the body below.
+        mxSelections.add("ads")
         if (mxAlreadyPatched) return@execute
         // A rerun stops in mxIntegrityCorePatch, which this patch depends on; see the marker note there.
 

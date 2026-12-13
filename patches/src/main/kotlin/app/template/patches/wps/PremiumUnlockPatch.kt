@@ -9,6 +9,7 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.template.patches.shared.Constants.COMPATIBILITY_WPS_OFFICE
+import app.template.patches.shared.patching.addOptionMarker
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
@@ -115,7 +116,7 @@ internal val denyAiPrivilegesOption = booleanOption(
     key = "denyAiPrivileges",
     default = false,
     title = "Turn AI features off",
-    description = "Answers every AI request as not owned. Use it only if an AI tool keeps loading forever.",
+    description = "Deny AI-like IDs in the synchronous ownership checks. Does not block every AI path or the main interceptor bypass.",
 )
 
 internal val reportAdGateOfflineOption = booleanOption(
@@ -156,6 +157,20 @@ val wpsPremiumPatch = bytecodePatch(
     val passSignatureCheck by passSignatureCheckOption()
 
     execute {
+        val markerPrefix = "ginWpsPremium1651Options"
+        val markers = classDefByOrNull(WPS_PRIVILEGE_ASSEMBLY)?.methods
+            ?.filter { it.name.startsWith(markerPrefix) }?.map { it.name }?.toList()
+            ?: throw PatchException("WPS option guard anchor missing; patch the verified stock APKM.")
+        val expected = markerPrefix + listOf(bypassPrivilegeInterceptor, unlockPremiumIdentity, unlockMemberLevel,
+            unlockPrivilegeChecks, removeAds, hideOwnedPrivilegeDialog, bypassAsyncPrivilegeChecks,
+            denyAiPrivileges, reportAdGateOffline, passSignatureCheck).joinToString("") { if (it == true) "1" else "0" }
+        val optionMarker = if (markers.isNotEmpty()) {
+            if (markers != listOf(expected)) throw PatchException("WPS options changed; patch the verified stock APKM instead.")
+            null
+        } else {
+            if (!wpsPremiumStockShapesMatch()) throw PatchException("WPS is already modified or unrecognized; patch the verified stock APKM instead.")
+            expected
+        }
         // --------------------------------------------------------------------
         // 1. Premium identity - EnVas pay sheet + KEnVas pay entry points.
         //    All five are pure boolean readers over `EnVasPrivilegeUtil.b()`;
@@ -258,17 +273,17 @@ val wpsPremiumPatch = bytecodePatch(
                     const-string v1, "ai"
                     invoke-virtual {p1, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
                     move-result v1
-                    if-eqz v1, :deny
+                    if-nez v1, :deny
 
                     const-string v1, "_ai"
                     invoke-virtual {p1, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
                     move-result v1
-                    if-eqz v1, :deny
+                    if-nez v1, :deny
 
                     const-string v1, "aigc"
                     invoke-virtual {p1, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
                     move-result v1
-                    if-eqz v1, :deny
+                    if-nez v1, :deny
 
                     :grant
                     const/4 v0, 0x1
@@ -289,17 +304,17 @@ val wpsPremiumPatch = bytecodePatch(
                     const-string v1, "ai"
                     invoke-virtual {p0, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
                     move-result v1
-                    if-eqz v1, :deny
+                    if-nez v1, :deny
 
                     const-string v1, "_ai"
                     invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
                     move-result v1
-                    if-eqz v1, :deny
+                    if-nez v1, :deny
 
                     const-string v1, "aigc"
                     invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
                     move-result v1
-                    if-eqz v1, :deny
+                    if-nez v1, :deny
 
                     :grant
                     const/4 v0, 0x1
@@ -503,6 +518,7 @@ val wpsPremiumPatch = bytecodePatch(
                 """,
             )
         }
+        addOptionMarker(WPS_PRIVILEGE_ASSEMBLY, optionMarker)
     }
 }
 

@@ -182,8 +182,12 @@ val customCodecPatch = bytecodePatch(
     dependsOn(mxIntegrityCorePatch, customCodecResourcePatch)
 
     execute {
-        // Same rerun rule as the other cards: skip only when this card itself already ran, so
-        // adding it to an already-patched APK still works.
+        // Bind the selection to codec bytes, not its filename; paths can be reused for other files.
+        val selectedCodec = File(codecFileOption.value?.trim().orEmpty())
+        if (!selectedCodec.isFile || !selectedCodec.canRead() || selectedCodec.length() > MAX_CODEC_FILE_BYTES)
+            throw PatchException("Cannot read the selected custom codec file.")
+        val codecHash = selectedCodec.readBytes().sha256Hex()
+        mxSelections.add("codec-" + codecHash + "-" + (allowUnverifiedCodecOption.value == true))
         if (mxAlreadyPatched) return@execute
         // 1. Disable `CustomCodecCheckerAsync.c()V` so MX Player does not scan `/sdcard/Download`
         //    on startup or prompt to re-import the same `.zip` file that is already bundled in `lib/`.
@@ -486,7 +490,7 @@ private fun parseAndValidateMxCodecElf(entryName: String, bytes: ByteArray): Str
     if (soname != "libffmpeg.mx.so") invalid("unexpected SONAME")
     if (!bytes.containsSequence(CODEC_3_1_0_MARKER)) {
         throw PatchException(
-            "Outdated custom codec '$entryName': MX Player 3.4.1/3.4.3 requires Custom Codec v3.1.0 " +
+            "Outdated custom codec '$entryName': MX Player 3.4.3 requires Custom Codec v3.1.0 " +
                 "(FFmpeg 4.2 + dav1d, e.g. aio-v3.1.0_r1.zip).",
         )
     }
