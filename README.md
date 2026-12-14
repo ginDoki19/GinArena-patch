@@ -450,14 +450,15 @@ Makes free **1DM 20.0** (`idm.internet.download.manager`) a fast, ad-free downlo
 
 Turns free **MX Player** (`com.mxtech.videoplayer.ad`) into a lightweight local player with minimal toggles. *(For deep customization, see [BlazeFTL/FTL-Patches](https://github.com/BlazeFTL/FTL-Patches).)*
 
+#### Bring back network stream
+
+*On by default.* Restores the offline **Network Stream** feature: an mpvRx-styled **Play Link** sheet (Cancel / Play + History) opened from the **Me-tab tile** or the folders **FAB speed-dial** menu (Open File / Recently Played / Open Link), and renames the chip to **Network Stream** in all lists. The **Place in Me tab** and **mpvRx-style FAB menu** options control the two entrances.
+
 <a id="remove-ads-bloat"></a>
 #### Remove ads & bloat
 
 *On by default.* Removes all ads and disables **Live TV**, **OTT**, **MX Tube**, **Shorts**, and **Games**, keeping **Local Music**, **Continue Watching**, and all **32 Classic Themes**.
 
-#### Clean Me page
-
-*On by default.* Removes Status Saver, Legal, Help, and promos from the **Me** tab while keeping App Theme, Settings, Data Privacy, and Custom Pop-up Play.
 
 #### Remove bottom navigation bar
 
