@@ -1,3 +1,9 @@
+## [3.0.0-dev.2](https://github.com/ginDoki19/GinArena-patch/compare/v3.0.0-dev.1...v3.0.0-dev.2) (2026-12-14)
+
+### ✨ New Features
+
+* **mxplayer:** bring back Network Stream, target MX Player 3.7.1 ([04c1e4e](https://github.com/ginDoki19/GinArena-patch/commit/04c1e4e049d323aba6798ec1f29646d7fb4c9ad6))
+
 ## [3.0.0-dev.1](https://github.com/ginDoki19/GinArena-patch/compare/v2.20.0...v3.0.0-dev.1) (2026-12-13)
 
 ### ⚠ BREAKING CHANGES

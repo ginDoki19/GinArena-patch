@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "3.0.0-dev.1",
+  "version": "3.0.0-dev.2",
   "patches": [
     {
       "name": "AdBlocker turbo & userscript bundle",
@@ -128,6 +128,57 @@
       "options": []
     },
     {
+      "name": "Bring back network stream",
+      "description": "Restores the offline Network Stream feature: mpvRx-styled Play Link sheet (Cancel / Download / Play + History), optional Me-tab tile, mpvRx-style FAB speed dial, and the chip rename to \"Network Stream\".",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.mxtech.videoplayer.ad",
+          "name": "MX Player",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#0080FF",
+          "signatures": [
+            "0d9b4c778672e753d45aba4f10df31e1d10bf75b1245469131ef01b82f0f91b6"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.7.1",
+              "versionCodes": {
+                "ARM64_V8A": 2001003591,
+                "ARMEABI_V7A": 2001003591
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": "Standalone APK (arm64-v8a / armeabi-v7a, Android 7.0+), build 2001003591"
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "placeInMeTab",
+          "title": "Place in Me tab",
+          "description": "Adds a Network Stream tile to the Me tab grid. Tapping it opens the Play Link dialog.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "fabMenu",
+          "title": "mpvRx-style FAB menu",
+          "description": "The folders FAB opens a speed-dial menu (Open File / Recently Played / Open Link) on every click, styled after mpvRx. Open Link opens the Play Link sheet.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Browser setup prompts only once",
       "description": "Shows the one-time browser setup prompts only once, even if you close the browser early.",
       "default": false,
@@ -155,38 +206,6 @@
               "isExperimental": false,
               "minSdk": 24,
               "description": "Universal APKM (160-640 dpi, Android 7.0+), build 30257"
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Clean Me page",
-      "description": "Removes Status Saver, Legal, and Help from the Me page.",
-      "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "com.mxtech.videoplayer.ad",
-          "name": "MX Player",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#0080FF",
-          "signatures": [
-            "0d9b4c778672e753d45aba4f10df31e1d10bf75b1245469131ef01b82f0f91b6"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "3.4.3",
-              "versionCodes": {
-                "ARM64_V8A": 2001003553,
-                "ARMEABI_V7A": 2001003553
-              },
-              "isExperimental": false,
-              "minSdk": 24,
-              "description": "Standalone APK (arm64-v8a / armeabi-v7a, Android 7.0+), build 2001003553"
             }
           ]
         }
@@ -245,14 +264,14 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "3.4.3",
+              "version": "3.7.1",
               "versionCodes": {
-                "ARM64_V8A": 2001003553,
-                "ARMEABI_V7A": 2001003553
+                "ARM64_V8A": 2001003591,
+                "ARMEABI_V7A": 2001003591
               },
               "isExperimental": false,
               "minSdk": 24,
-              "description": "Standalone APK (arm64-v8a / armeabi-v7a, Android 7.0+), build 2001003553"
+              "description": "Standalone APK (arm64-v8a / armeabi-v7a, Android 7.0+), build 2001003591"
             }
           ]
         }
@@ -1251,14 +1270,14 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "3.4.3",
+              "version": "3.7.1",
               "versionCodes": {
-                "ARM64_V8A": 2001003553,
-                "ARMEABI_V7A": 2001003553
+                "ARM64_V8A": 2001003591,
+                "ARMEABI_V7A": 2001003591
               },
               "isExperimental": false,
               "minSdk": 24,
-              "description": "Standalone APK (arm64-v8a / armeabi-v7a, Android 7.0+), build 2001003553"
+              "description": "Standalone APK (arm64-v8a / armeabi-v7a, Android 7.0+), build 2001003591"
             }
           ]
         }
@@ -1714,14 +1733,14 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "3.4.3",
+              "version": "3.7.1",
               "versionCodes": {
-                "ARM64_V8A": 2001003553,
-                "ARMEABI_V7A": 2001003553
+                "ARM64_V8A": 2001003591,
+                "ARMEABI_V7A": 2001003591
               },
               "isExperimental": false,
               "minSdk": 24,
-              "description": "Standalone APK (arm64-v8a / armeabi-v7a, Android 7.0+), build 2001003553"
+              "description": "Standalone APK (arm64-v8a / armeabi-v7a, Android 7.0+), build 2001003591"
             }
           ]
         }
