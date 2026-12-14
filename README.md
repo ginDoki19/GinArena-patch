@@ -785,6 +785,7 @@ bash gradlew :patches:buildAndroid
 
 - [Epxec/android-patches](https://github.com/Epxec/android-patches) — original Daylio premium patch idea (`1.69.2`, re-derived for `1.71.1` and `1.72.0`).
 - [BlazeFTL/FTL-Patches](https://github.com/BlazeFTL/FTL-Patches) — inspiration for MX Player patches.
+- [Riteshp2001/mpvRx](https://github.com/Riteshp2001/mpvRx) — UI design reference for the Play Link sheet and the folders FAB speed-dial menu.
 - [hoo-dles/morphe-patches](https://github.com/hoo-dles/morphe-patches) — earlier WPS Office & AdGuard patch ideas (rebuilt from scratch for current builds).
 - [callMeBeyonder/morphe-patches](https://github.com/callMeBeyonder/morphe-patches) — initial CRICFy TV patch inspiration.
 - [rushiranpise/morphe-patches](https://github.com/rushiranpise/morphe-patches) — earlier AdGuard patch reference.
