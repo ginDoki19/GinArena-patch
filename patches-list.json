@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "3.0.0-dev.4",
+  "version": "3.0.0-dev.5",
   "patches": [
     {
       "name": "AdBlocker turbo & userscript bundle",
@@ -177,6 +177,38 @@
           "values": null
         }
       ]
+    },
+    {
+      "name": "Bring back online subtitle",
+      "description": "Brings back both stock online-subtitle entries that MX hides at runtime: the player-menu \"Search\" item and the Subtitle panel's \"Online subtitles\" header link. Both open the built-in OpenSubtitles search for the video being played.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.mxtech.videoplayer.ad",
+          "name": "MX Player",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#0080FF",
+          "signatures": [
+            "0d9b4c778672e753d45aba4f10df31e1d10bf75b1245469131ef01b82f0f91b6"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.7.1",
+              "versionCodes": {
+                "ARM64_V8A": 2001003591,
+                "ARMEABI_V7A": 2001003591
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": "Standalone APK (arm64-v8a / armeabi-v7a, Android 7.0+), build 2001003591"
+            }
+          ]
+        }
+      ],
+      "options": []
     },
     {
       "name": "Browser setup prompts only once",

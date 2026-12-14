@@ -38,7 +38,7 @@
 The bundle summary below is refreshed automatically by the release workflow.
 
 <!-- PATCHES_START -->
-> **[v3.0.0-dev.4](https://github.com/ginDoki19/GinArena-patch/releases/tag/v3.0.0-dev.4)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;47 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-3.0.0-dev.4.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v3.0.0-dev.4/patches-3.0.0-dev.4.mpp)**
+> **[v3.0.0-dev.5](https://github.com/ginDoki19/GinArena-patch/releases/tag/v3.0.0-dev.5)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;48 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-3.0.0-dev.5.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v3.0.0-dev.5/patches-3.0.0-dev.5.mpp)**
 <details>
 <summary>📦 1DM&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
@@ -80,7 +80,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 </details>
 
 <details>
-<summary>📦 MX Player&nbsp;&nbsp;•&nbsp;&nbsp;4 patches</summary>
+<summary>📦 MX Player&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -92,6 +92,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [Bring back network stream](#bring-back-network-stream) | Restores the offline Network Stream feature: mpvRx-styled Play Link sheet (Cancel / Play + History), optional Me-tab tile, mpvRx-style FAB speed dial, and the chip rename to "Network Stream". | • Place in Me tab<br>• mpvRx-style FAB menu |
+| [Bring back online subtitle](#bring-back-online-subtitle) | Brings back both stock online-subtitle entries that MX hides at runtime: the player-menu "Search" item and the Subtitle panel's "Online subtitles" header link. Both open the built-in OpenSubtitles search for the video being played. |  |
 | [Custom codec](#custom-codec) | Bundles an MX Player custom codec; official v3.1.0_r1 codecs are verified. | • Custom codec file<br>• Allow unverified codecs |
 | [Remove ads & bloat](#remove-ads--bloat) | Removes ads and online extras like Live TV, Tube, Shorts, and Games for a clean local player. |  |
 | [Remove bottom navigation bar](#remove-bottom-navigation-bar) | Removes the bottom navigation bar and moves Me to the top-right corner. |  |

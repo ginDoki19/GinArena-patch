@@ -1,3 +1,9 @@
+## [3.0.0-dev.5](https://github.com/ginDoki19/GinArena-patch/compare/v3.0.0-dev.4...v3.0.0-dev.5) (2026-12-14)
+
+### ✨ New Features
+
+* **mxplayer:** bring back online subtitle entry ([06595a9](https://github.com/ginDoki19/GinArena-patch/commit/06595a91df6adce9409ae693b9087304527349c7))
+
 ## [3.0.0-dev.4](https://github.com/ginDoki19/GinArena-patch/compare/v3.0.0-dev.3...v3.0.0-dev.4) (2026-12-14)
 
 ### 🐛 Bug Fixes
