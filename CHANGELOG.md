@@ -1,3 +1,9 @@
+## [3.0.0-dev.4](https://github.com/ginDoki19/GinArena-patch/compare/v3.0.0-dev.3...v3.0.0-dev.4) (2026-12-14)
+
+### 🐛 Bug Fixes
+
+* **mxplayer:** offline-safe codec re-patch; credit mpvRx design ([7221a07](https://github.com/ginDoki19/GinArena-patch/commit/7221a07e48e160c4008db3ba247f6410addbd673))
+
 ## [3.0.0-dev.3](https://github.com/ginDoki19/GinArena-patch/compare/v3.0.0-dev.2...v3.0.0-dev.3) (2026-12-14)
 
 ### 🐛 Bug Fixes
