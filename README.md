@@ -38,7 +38,7 @@
 The bundle summary below is refreshed automatically by the release workflow.
 
 <!-- PATCHES_START -->
-> **[v3.0.0-dev.2](https://github.com/ginDoki19/GinArena-patch/releases/tag/v3.0.0-dev.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;47 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-3.0.0-dev.2.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v3.0.0-dev.2/patches-3.0.0-dev.2.mpp)**
+> **[v3.0.0-dev.3](https://github.com/ginDoki19/GinArena-patch/releases/tag/v3.0.0-dev.3)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;47 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-3.0.0-dev.3.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v3.0.0-dev.3/patches-3.0.0-dev.3.mpp)**
 <details>
 <summary>📦 1DM&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
@@ -91,7 +91,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Bring back network stream](#bring-back-network-stream) | Restores the offline Network Stream feature: mpvRx-styled Play Link sheet (Cancel / Download / Play + History), optional Me-tab tile, mpvRx-style FAB speed dial, and the chip rename to "Network Stream". | • Place in Me tab<br>• mpvRx-style FAB menu |
+| [Bring back network stream](#bring-back-network-stream) | Restores the offline Network Stream feature: mpvRx-styled Play Link sheet (Cancel / Play + History), optional Me-tab tile, mpvRx-style FAB speed dial, and the chip rename to "Network Stream". | • Place in Me tab<br>• mpvRx-style FAB menu |
 | [Custom codec](#custom-codec) | Bundles an MX Player custom codec; official v3.1.0_r1 codecs are verified. | • Custom codec file<br>• Allow unverified codecs |
 | [Remove ads & bloat](#remove-ads--bloat) | Removes ads and online extras like Live TV, Tube, Shorts, and Games for a clean local player. |  |
 | [Remove bottom navigation bar](#remove-bottom-navigation-bar) | Removes the bottom navigation bar and moves Me to the top-right corner. |  |

@@ -1,3 +1,9 @@
+## [3.0.0-dev.3](https://github.com/ginDoki19/GinArena-patch/compare/v3.0.0-dev.2...v3.0.0-dev.3) (2026-12-14)
+
+### 🐛 Bug Fixes
+
+* **mxplayer:** drop Download from Network Stream card description ([eb75193](https://github.com/ginDoki19/GinArena-patch/commit/eb751935c54c59684a134268c3934fdb8dbca0f7))
+
 ## [3.0.0-dev.2](https://github.com/ginDoki19/GinArena-patch/compare/v3.0.0-dev.1...v3.0.0-dev.2) (2026-12-14)
 
 ### ✨ New Features

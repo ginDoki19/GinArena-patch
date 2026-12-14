@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-14T04:13:29",
-  "description": "## [3.0.0-dev.2](https://github.com/ginDoki19/GinArena-patch/compare/v3.0.0-dev.1...v3.0.0-dev.2) (2026-12-14)\n\n### ✨ New Features\n\n* **mxplayer:** bring back Network Stream, target MX Player 3.7.1 ([04c1e4e](https://github.com/ginDoki19/GinArena-patch/commit/04c1e4e049d323aba6798ec1f29646d7fb4c9ad6))",
-  "download_url": "https://github.com/ginDoki19/GinArena-patch/releases/download/v3.0.0-dev.2/patches-3.0.0-dev.2.mpp",
+  "created_at": "2026-12-14T04:26:27",
+  "description": "## [3.0.0-dev.3](https://github.com/ginDoki19/GinArena-patch/compare/v3.0.0-dev.2...v3.0.0-dev.3) (2026-12-14)\n\n### 🐛 Bug Fixes\n\n* **mxplayer:** drop Download from Network Stream card description ([eb75193](https://github.com/ginDoki19/GinArena-patch/commit/eb751935c54c59684a134268c3934fdb8dbca0f7))",
+  "download_url": "https://github.com/ginDoki19/GinArena-patch/releases/download/v3.0.0-dev.3/patches-3.0.0-dev.3.mpp",
   "signature_download_url": "",
-  "version": "3.0.0-dev.2"
+  "version": "3.0.0-dev.3"
 }

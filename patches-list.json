@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "3.0.0-dev.2",
+  "version": "3.0.0-dev.3",
   "patches": [
     {
       "name": "AdBlocker turbo & userscript bundle",
@@ -129,7 +129,7 @@
     },
     {
       "name": "Bring back network stream",
-      "description": "Restores the offline Network Stream feature: mpvRx-styled Play Link sheet (Cancel / Download / Play + History), optional Me-tab tile, mpvRx-style FAB speed dial, and the chip rename to \"Network Stream\".",
+      "description": "Restores the offline Network Stream feature: mpvRx-styled Play Link sheet (Cancel / Play + History), optional Me-tab tile, mpvRx-style FAB speed dial, and the chip rename to \"Network Stream\".",
       "default": true,
       "category": null,
       "compatiblePackages": [
