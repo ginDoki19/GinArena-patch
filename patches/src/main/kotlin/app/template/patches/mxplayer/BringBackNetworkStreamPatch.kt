@@ -46,7 +46,7 @@ private val fabMenuOption = booleanOption(
 @Suppress("unused")
 val bringBackNetworkStreamPatch = bytecodePatch(
     name = "Bring back network stream",
-    description = "Restores the offline Network Stream feature: mpvRx-styled Play Link sheet (Cancel / Download / Play + History), optional Me-tab tile, mpvRx-style FAB speed dial, and the chip rename to \"Network Stream\".",
+    description = "Restores the offline Network Stream feature: mpvRx-styled Play Link sheet (Cancel / Play + History), optional Me-tab tile, mpvRx-style FAB speed dial, and the chip rename to \"Network Stream\".",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_MX_PLAYER_AD)
