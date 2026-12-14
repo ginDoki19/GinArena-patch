@@ -139,10 +139,10 @@ object Constants {
         signatures = setOf(MXPLAYER_SIGNER_SHA256),
         targets = listOf(
             AppTarget(
-                version = "3.4.3",
-                versionCodes = mapOf(SupportedAbi.ARM64_V8A to 2001003553, SupportedAbi.ARMEABI_V7A to 2001003553),
+                version = "3.7.1",
+                versionCodes = mapOf(SupportedAbi.ARM64_V8A to 2001003591, SupportedAbi.ARMEABI_V7A to 2001003591),
                 minSdk = 24,
-                description = "Standalone APK (arm64-v8a / armeabi-v7a, Android 7.0+), build 2001003553"
+                description = "Standalone APK (arm64-v8a / armeabi-v7a, Android 7.0+), build 2001003591"
             ),
         )
     )

@@ -290,7 +290,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 | App | Package | Target Version (Build) | Input Format |
 |---|---|---|---|
 | **1DM** | `idm.internet.download.manager` | `20.0` (`30257`) | Universal APKM |
-| **MX Player** | `com.mxtech.videoplayer.ad` | `3.4.3` (`2001003553`) | Standalone APK |
+| **MX Player** | `com.mxtech.videoplayer.ad` | `3.7.1` (`2001003591`) | Standalone APK |
 | **WPS Office** | `cn.wps.moffice_eng` | `26.11.1` (`1651`) | APKM split bundle (`arm64-v8a`) |
 | **AdGuard** | `com.adguard.android` | `4.16.1` (`42421001`) | Universal APK |
 | **AdGuard Mini** | `com.adguard.android.contentblocker` | `3.1.1` (`30705001`) | Universal APK |
@@ -445,7 +445,7 @@ Makes free **1DM 20.0** (`idm.internet.download.manager`) a fast, ad-free downlo
 </details>
 
 <details>
-<summary><b>📦 MX Player</b> (<code>3.4.3</code>) — Ad-free local player, custom codec &amp; stock APKs</summary>
+<summary><b>📦 MX Player</b> (<code>3.7.1</code>) — Ad-free local player, custom codec &amp; stock APKs</summary>
 <br>
 
 Turns free **MX Player** (`com.mxtech.videoplayer.ad`) into a lightweight local player with minimal toggles. *(For deep customization, see [BlazeFTL/FTL-Patches](https://github.com/BlazeFTL/FTL-Patches).)*
@@ -468,13 +468,13 @@ Turns free **MX Player** (`com.mxtech.videoplayer.ad`) into a lightweight local 
 *Off by default.* Bundles official `v3.1.0_r1` **AIO**, **ARMv7**, or **ARM64** codec ZIPs (dual-ABI APKs fetch and verify the companion codec automatically when online). Unverified codecs require **Allow unverified codecs** and must cover all APK ABIs.
 
 > [!IMPORTANT]
-> Download the **standalone `.apk`** (~111 MB), **not** an `.xapk`, `.apkm`, or split `BUNDLE`.
+> Download the **standalone `.apk`** (~108 MB), **not** an `.xapk`, `.apkm`, or split `BUNDLE`.
 
 | Field | Value |
 |---|---|
-| Package & Version | `com.mxtech.videoplayer.ad` — **3.4.3** (`2001003553`), standalone APK (`arm64-v8a` + `armeabi-v7a`, Android 7.0+). `3.4.1` is dropped. |
-| Stock APK | [APKMirror (`3.4.3` standalone APK)](https://www.apkmirror.com/apk/amazon-mobile-llc/mx-player/mx-player-3-4-3-release/mx-player-3-4-3-2-android-apk-download/) |
-| `3.4.3` APK SHA-256 | `1ef16313405b9e02267c59dbb0451012495847b54e475a2b08d6fb2d2b2db671` |
+| Package & Version | `com.mxtech.videoplayer.ad` — **3.7.1** (`2001003591`), standalone APK (`arm64-v8a` + `armeabi-v7a`, Android 7.0+). `3.4.3` and `3.4.1` are dropped. |
+| Stock APK | [APKMirror (`3.7.1-4` standalone APK)](https://www.apkmirror.com/apk/amazon-mobile-llc/mx-player/mx-player-3-7-1-release/mx-player-3-7-1-4-android-apk-download/) *(the exact stock APK this patch targets)* |
+| `3.7.1` APK SHA-256 | `01fdf4ab673c939f5d02ca808a8a21b929be243ab03a467568b7a3dd31c4d862` |
 | Signing Cert SHA-256 | `0d9b4c778672e753d45aba4f10df31e1d10bf75b1245469131ef01b82f0f91b6` |
 | Optional Codec (`v3.1.0_r1`) | [`aio-v3.1.0_r1.zip`](https://github.com/iDNA420/MX-FFmpeg/releases/tag/v3.1.0_r1) (`SHA-256: ebb0bd5db0f855caca6167747987a229836d7cc0062a2d5c23dbf91d057c617b` — keep zipped) |
 
