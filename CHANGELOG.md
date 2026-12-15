@@ -1,3 +1,9 @@
+## [3.0.0-dev.6](https://github.com/ginDoki19/GinArena-patch/compare/v3.0.0-dev.5...v3.0.0-dev.6) (2026-12-15)
+
+### ✨ New Features
+
+* **mxplayer:** add Immersive playback patch ([645f0cf](https://github.com/ginDoki19/GinArena-patch/commit/645f0cf2629d3247249945a1bd6958ca7ca3ddd2))
+
 ## [3.0.0-dev.5](https://github.com/ginDoki19/GinArena-patch/compare/v3.0.0-dev.4...v3.0.0-dev.5) (2026-12-14)
 
 ### ✨ New Features
