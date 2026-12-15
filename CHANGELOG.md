@@ -1,3 +1,9 @@
+## [3.0.0-dev.7](https://github.com/ginDoki19/GinArena-patch/compare/v3.0.0-dev.6...v3.0.0-dev.7) (2026-12-15)
+
+### ✨ New Features
+
+* **adguard:** support 4.16.2 phone and Android TV builds ([9917e72](https://github.com/ginDoki19/GinArena-patch/commit/9917e72fe66969bb51bee00fbc6596e30671244c))
+
 ## [3.0.0-dev.6](https://github.com/ginDoki19/GinArena-patch/compare/v3.0.0-dev.5...v3.0.0-dev.6) (2026-12-15)
 
 ### ✨ New Features
