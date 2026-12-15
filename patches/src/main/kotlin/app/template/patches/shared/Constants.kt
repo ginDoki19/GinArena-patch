@@ -200,7 +200,13 @@ object Constants {
     /** SHA-256 of the official AdGuard signing certificate (C=RU, ST=Moscow, O=Adguard). */
     private const val ADGUARD_SIGNER_SHA256 = "bdcc3c69c26d4627773ae6d7e7e5b2c89e94ed8dc02261525ff80ac4c9412db7"
 
-    /** AdGuard for Android. Single universal APK, no splits. */
+    /** AdGuard for Android 4.16.2 ships as two builds of the same release:
+     *  phone build 42422001 and Android TV build 42422002 — both universal
+     *  APKs (arm64-v8a, armeabi-v7a, x86, x86_64), same package, same
+     *  signer. One AppTarget holds both version codes in the versionCodes
+     *  map (same shape as Xodo): the patcher matches on the map values, so
+     *  both builds pass. The ABI keys are labels only — both builds ship
+     *  every ABI. */
     val COMPATIBILITY_ADGUARD = Compatibility(
         name = "AdGuard",
         packageName = "com.adguard.android",
@@ -209,10 +215,14 @@ object Constants {
         signatures = setOf(ADGUARD_SIGNER_SHA256),
         targets = listOf(
             AppTarget(
-                version = "4.16.1",
-                versionCode = 42421001,
+                version = "4.16.2",
+                versionCodes = mapOf(
+                    SupportedAbi.ARMEABI_V7A to 42422001, // phone build
+                    SupportedAbi.ARM64_V8A to 42422002,   // Android TV build
+                ),
                 minSdk = 28,
-                description = "Universal APK (arm64-v8a, armeabi-v7a, x86, x86_64), Android 9+"
+                description = "Universal APK (arm64-v8a, armeabi-v7a, x86, x86_64), Android 9+ — " +
+                    "phone build 42422001, Android TV build 42422002"
             )
         )
     )
