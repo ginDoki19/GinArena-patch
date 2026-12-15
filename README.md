@@ -456,6 +456,14 @@ Turns free **MX Player** (`com.mxtech.videoplayer.ad`) into a lightweight local 
 
 *On by default.* Restores the offline **Network Stream** feature: an mpvRx-styled **Play Link** sheet (Cancel / Play + History) opened from the **Me-tab tile** or the folders **FAB speed-dial** menu (Open File / Recently Played / Open Link), and renames the chip to **Network Stream** in all lists. The **Place in Me tab** and **mpvRx-style FAB menu** options control the two entrances.
 
+#### Bring back online subtitle
+
+*On by default.* Brings back both stock **online-subtitle** entries that MX hides at runtime: the player-menu **Search** item and the Subtitle panel's **Online subtitles** header link. Both open the built-in OpenSubtitles search for the video being played.
+
+#### Immersive playback
+
+*On by default.* Keeps the **notification and navigation bars hidden** while the player is open — a tap shows only the playback controls, and touching the screen never brings the system bars back. Adds a compact single-line scrolling (marquee) title.
+
 <a id="remove-ads-bloat"></a>
 #### Remove ads & bloat
 
