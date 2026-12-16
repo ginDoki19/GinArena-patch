@@ -1,3 +1,9 @@
+## [3.0.0-dev.9](https://github.com/ginDoki19/GinArena-patch/compare/v3.0.0-dev.8...v3.0.0-dev.9) (2026-12-16)
+
+### ✨ New Features
+
+* **wps:** support 26.11.2 and fix scan export hang ([0b2b5ce](https://github.com/ginDoki19/GinArena-patch/commit/0b2b5cef3e87aef6a68dbc898e451aad73ecdd13))
+
 ## [3.0.0-dev.8](https://github.com/ginDoki19/GinArena-patch/compare/v3.0.0-dev.7...v3.0.0-dev.8) (2026-12-16)
 
 ### ✨ New Features
