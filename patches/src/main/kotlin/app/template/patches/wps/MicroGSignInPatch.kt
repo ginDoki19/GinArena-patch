@@ -53,7 +53,7 @@ import org.w3c.dom.Element
 //     - the account type is `app.revanced`;
 //     - it exports the `app.revanced.*` service actions, permissions and provider
 //       authorities this patch routes to (checked one by one in its manifest).
-//   WPS Office 26.11.1 b1651, APK sha256-verified against the audited stock
+//   WPS Office 26.11.2 b1653, APK sha256-verified against the audited stock
 //     bundle; the signing certificate SHA-256 matches WPS_OFFICE_SIGNER_SHA256.
 // ============================================================================
 
@@ -119,7 +119,7 @@ internal val addMicrogQueriesOption = booleanOption(
         "Stock WPS declares neither, so leaving this on changes nothing else.",
 )
 
-private const val WPS_MICROG_MARKER = "ginWpsMicrog1651Options"
+private const val WPS_MICROG_MARKER = "ginWpsMicrog1653Options"
 private const val WPS_MICROG_MANIFEST_MARKER = "app.ginarena.wps.MICROG_OPTIONS"
 private const val WPS_MICROG_OWNER = "Lcom/google/android/gms/common/GooglePlayServicesUtilLight;"
 private fun wpsMicrogOptionBits() = "v" + listOf(spoofOriginalIdentityOption.value, routeGoogleServicesOption.value,
@@ -146,14 +146,14 @@ internal val wpsMicroGManifestPatch = resourcePatch {
             val bits = wpsMicrogOptionBits()
             if (markerEntries.isNotEmpty()) {
                 if (markerEntries.size != 1 || markerEntries.single().getAttributeNS(ANDROID_NS, "value") != bits)
-                    throw PatchException("WPS MicroG options changed; patch the verified stock APKM instead.")
+                    throw PatchException("WPS MicroG options changed; patch the verified stock APK instead.")
             } else {
                 val elements = document.getElementsByTagName("*")
                 for (i in 0 until elements.length) {
                     val attrs = elements.item(i).attributes ?: continue
                     for (j in 0 until attrs.length) {
                         if ((attrs.item(j).nodeValue ?: "").contains(MICROG_VENDOR))
-                            throw PatchException("WPS MicroG manifest is already modified or unrecognized; patch the stock APKM.")
+                            throw PatchException("WPS MicroG manifest is already modified or unrecognized; patch the stock APK.")
                     }
                 }
                 val marker = document.createElement("meta-data")
@@ -321,15 +321,15 @@ internal val wpsMicroGSignInPatch = bytecodePatch(
     execute {
         val existingMarkers = classDefByOrNull(WPS_MICROG_OWNER)?.methods
             ?.filter { it.name.startsWith(WPS_MICROG_MARKER) }?.map { it.name }?.toList()
-            ?: throw PatchException("WPS MicroG option guard anchor missing; patch the stock APKM.")
+            ?: throw PatchException("WPS MicroG option guard anchor missing; patch the stock APK.")
         val expectedMarker = WPS_MICROG_MARKER + wpsMicrogOptionBits()
         val optionMarker = if (existingMarkers.isNotEmpty()) {
             if (existingMarkers != listOf(expectedMarker))
-                throw PatchException("WPS MicroG options changed; patch the verified stock APKM instead.")
+                throw PatchException("WPS MicroG options changed; patch the verified stock APK instead.")
             null
         } else {
             if (!wpsMicrogStockShapesMatch())
-                throw PatchException("WPS MicroG availability code is already modified or unrecognized; patch the stock APKM.")
+                throw PatchException("WPS MicroG availability code is already modified or unrecognized; patch the stock APK.")
             var hasMicrogString = false
             classDefForEach { cls ->
                 if (!hasMicrogString) hasMicrogString = cls.methods.any { method ->
@@ -338,7 +338,7 @@ internal val wpsMicroGSignInPatch = bytecodePatch(
                     }
                 }
             }
-            if (hasMicrogString) throw PatchException("WPS MicroG code is already modified or unrecognized; patch the stock APKM.")
+            if (hasMicrogString) throw PatchException("WPS MicroG code is already modified or unrecognized; patch the stock APK.")
             expectedMarker
         }
         // Resolve these first: both match on the literal "com.google.android.gms"
@@ -347,7 +347,7 @@ internal val wpsMicroGSignInPatch = bytecodePatch(
             WpsPlayServicesAvailabilityFingerprint.methodOrNull
                 ?: throw PatchException(
                     "WPS MicroG patch: GooglePlayServicesUtilLight.isGooglePlayServicesAvailable " +
-                        "not found. Supported build: WPS 26.11.1 (b1651). 26.11.0 support was dropped.",
+                        "not found. Supported build: WPS 26.11.2 (b1653).",
                 )
         } else {
             null
@@ -356,16 +356,25 @@ internal val wpsMicroGSignInPatch = bytecodePatch(
             WpsPlayServicesEnsureFingerprint.methodOrNull
                 ?: throw PatchException(
                     "WPS MicroG patch: ensurePlayServicesAvailable not found. " +
-                        "Supported build: WPS 26.11.1 (b1651). 26.11.0 support was dropped.",
+                        "Supported build: WPS 26.11.2 (b1653).",
                 )
         } else {
             null
         }
 
         if (routeGoogleServicesOption.value == true) {
-            val replacements = gmsStringReplacements()
+            if (optionMarker == null) {
+                // An exact marker means this patch already completed with the same
+                // option values. Do not rescan every instruction in every dex on a
+                // repatch: besides wasting time, the stock WPS bundle is large enough
+                // for repeated full-dex walks to create avoidable memory pressure.
+                println(
+                    "MicroG: option marker matches this configuration; Google Play services rewrite already applied. Skipping dex scan.",
+                )
+            } else {
+                val replacements = gmsStringReplacements()
 
-            // Collect first: classes must not be mutated while iterating them.
+                // Collect first: classes must not be mutated while iterating them.
             //
             // Every body read here is guarded. dexlib2 parses a code item lazily,
             // so `implementation.instructions` can throw on a structurally
@@ -429,6 +438,7 @@ internal val wpsMicroGSignInPatch = bytecodePatch(
                 }
             } else {
                 println("MicroG: rewrote $edits Google Play services string(s) in ${targets.size} class(es).")
+            }
             }
         }
 

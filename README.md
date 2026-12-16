@@ -180,14 +180,14 @@ The bundle summary below is refreshed automatically by the release workflow.
 
 **🎯 Supported versions:**
 
-| 26.11.1 |
+| 26.11.2 |
 | :---: |
-| APKM split bundle (arm64-v8a, Android 10+), build 1651, APKMirror |
+| Standalone APK (arm64-v8a, Android 7.0+), build 1653, APKMirror |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [Google sign-in via MicroG RE](#google-sign-in-via-microg-re) | Enables Google sign-in on re-signed WPS using MicroG RE. A Google account is required. | • Sign in as the original app<br>• Send Google calls to MicroG<br>• Report Play services as available<br>• Route notifications through MicroG<br>• Let the app find Google and MicroG |
-| [Unlock premium features](#unlock-premium-features) | Unlocks selected local premium tools. Sign in first; options let you choose which tools to enable. | • Unlock premium tools (main switch)<br>• Show a Pro account<br>• Open Pro menus<br>• Pass ownership checks<br>• Remove ads<br>• Hide the "already a member" popup<br>• Hide the upgrade banner on tool pages<br>• Turn AI features off<br>• Skip the ad pre-check<br>• Report the stock signature |
+| [Unlock premium features](#unlock-premium-features) | Unlocks selected local premium tools. Sign in first; options let you choose which tools to enable. | • Unlock premium tools (main switch)<br>• Show a Pro account<br>• Open Pro menus<br>• Pass ownership checks<br>• Remove ads<br>• Hide the "already a member" popup<br>• Hide the upgrade banner on tool pages<br>• Complete scan editor membership checks<br>• Complete premium scan effect checks<br>• Turn AI features off<br>• Skip the ad pre-check<br>• Report the stock signature |
 
 </details>
 
@@ -294,7 +294,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 |---|---|---|---|
 | **1DM** | `idm.internet.download.manager` | `20.0` (`30257`) | Universal APKM |
 | **MX Player** | `com.mxtech.videoplayer.ad` | `3.7.1` (`2001003591`) | Standalone APK |
-| **WPS Office** | `cn.wps.moffice_eng` | `26.11.1` (`1651`) | APKM split bundle (`arm64-v8a`) |
+| **WPS Office** | `cn.wps.moffice_eng` | `26.11.2` (`1653`) | Standalone APK (`arm64-v8a`) |
 | **AdGuard** | `com.adguard.android` | `4.16.2` (`42422001` phone / `42422002` TV) | Universal APK (phone + Android TV builds) |
 | **AdGuard Mini** | `com.adguard.android.contentblocker` | `3.1.1` (`30705001`) | Universal APK |
 | **Xodo PDF** | `com.xodo.pdf.reader` | `11.4.0` (`111040001` 32-bit / `211040001` 64-bit) | Standalone APK (`armeabi-v7a` / `arm64-v8a`, separate builds) |
@@ -644,7 +644,7 @@ The new player controls target the phone player; the separate TV player is uncha
 
 
 <details>
-<summary><b>📦 WPS Office</b> (<code>26.11.1</code>, build <code>1651</code>) — Local Pro tools, MicroG sign-in &amp; stock APKM</summary>
+<summary><b>📦 WPS Office</b> (<code>26.11.2</code>, build <code>1653</code>) — Local Pro tools, MicroG sign-in &amp; stock APK</summary>
 <br>
 
 > [!IMPORTANT]
@@ -652,13 +652,15 @@ The new player controls target the phone player; the separate TV player is uncha
 
 #### Unlock premium features
 
-*On by default.* Unlocks **on-device** tools (PDF split/merge/compress, image export, watermark-free save, local OCR, bundled Pro fonts/templates). Cloud AI, cloud conversion/OCR, cloud storage, and remote `func_switch`/`/auth_query` features are server-authorized and cannot be unlocked client-side.
+*On by default.* Unlocks **on-device** tools (PDF split/merge/compress, image export, watermark-free save, local OCR, bundled Pro fonts/templates). Cloud AI, cloud conversion/OCR, cloud storage, and remote `func_switch`/`/auth_query` features are server-authorized and cannot be unlocked client-side. The scan-editor entitlement checks are handled separately from image processing; Remove Handwriting export was verified on-device with this patch.
 
 | Option | Default | Effect |
 |---|:---:|---|
 | **Unlock premium tools (main switch)** | **on** | Answers local entitlement checks as Pro |
 | Show a Pro account / Open Pro menus / Pass ownership checks | **on** | Displays Pro status and opens local tools/fonts/templates |
 | Remove ads / Hide "already a member" / Hide tool-page upgrade banner | **on** | Removes ads and membership banners/popups |
+| Complete scan editor membership checks | **on** | Completes the scan editor's callback-based membership check instead of waiting indefinitely |
+| Complete premium scan effect checks | **on** | Resolves diamond-effect checks such as Remove Handwriting; the image-processing/export pipeline is not rewritten |
 | Turn AI features off / Skip the ad pre-check / Report the stock signature | **off** | Optional troubleshooting & analytics tweaks |
 
 #### Google sign-in via MicroG RE
@@ -667,9 +669,9 @@ The new player controls target the phone player; the separate TV player is uncha
 
 | Field | Value |
 |---|---|
-| Package & Version | `cn.wps.moffice_eng` — **26.11.1** (build `1651`, APKM split bundle `arm64-v8a`, Android 10+). `26.11.0` is dropped. |
-| Stock Download | [Verified `26.11.1` APKM](https://files.catbox.moe/xqvaam.apkm) |
-| APKM SHA-256 | `52e85ad91f2835b23bed634fe27f73c30d78a0b30ae81408805e061580e2ece8` |
+| Package & Version | `cn.wps.moffice_eng` — **26.11.2** (build `1653`, standalone `arm64-v8a` APK, Android 7.0+). |
+| Stock Download | [APKMirror — WPS Office 26.11.2](https://www.apkmirror.com/apk/wps-software-pte-ltd/wps-office-pdf/wps-office-pdf-word-sheet-26-11-2-release/) (choose the standalone APK, build `1653`, arm64-v8a) |
+| Stock APK SHA-256 (audited input) | `718177c1ddd78e38346e0266af50f21083d4b9038eb2cd17eb4963946fb107db` |
 | Signing Cert SHA-256 | `643990878d3ca83952a5be5f3e58d9f8bb6cdc57bf0f228700212071c68db3d7` |
 
 </details>

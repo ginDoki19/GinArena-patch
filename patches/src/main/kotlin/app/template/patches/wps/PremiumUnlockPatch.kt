@@ -28,7 +28,7 @@ import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 //                    - answers the VAS interceptor chain with success (see
 //                      bypassPrivilegeInterceptor) and reports the Pro tier.
 //                      This is the profile VERIFIED ON DEVICE against the
-//                      stock 26.11.1 build, and the one that matches the
+//                      stock 26.11.2 build, and the one that matches the
 //                      behaviour of the working third-party mod. Every option
 //                      stays independent, so it can be walked back one gate at
 //                      a time.
@@ -110,6 +110,22 @@ internal val bypassAsyncPrivilegeChecksOption = booleanOption(
         "path. Verified working on device: banner gone, no hang.",
 )
 
+internal val bypassScanEditorMembershipCallbackOption = booleanOption(
+    key = "bypassScanEditorMembershipCallback",
+    default = true,
+    title = "Complete scan editor membership checks",
+    description = "Runs the basic scan-editor membership success callback immediately instead of waiting on the scan entitlement service. " +
+        "Premium effect checks use a separate route covered by the next option.",
+)
+
+internal val bypassScanPremiumEffectChecksOption = booleanOption(
+    key = "bypassScanPremiumEffectChecks",
+    default = true,
+    title = "Complete premium scan effect checks",
+    description = "Answers scan-editor premium effect entitlement checks directly. This covers Remove Handwriting and other diamond-marked effects, " +
+        "whose checkEx coroutine is separate from the basic save/export membership callback and can remain suspended without a service response.",
+)
+
 // == OFF by default ==========================================================
 
 internal val denyAiPrivilegesOption = booleanOption(
@@ -152,23 +168,26 @@ val wpsPremiumPatch = bytecodePatch(
     val removeAds by removeAdsOption()
     val hideOwnedPrivilegeDialog by hideOwnedPrivilegeDialogOption()
     val bypassAsyncPrivilegeChecks by bypassAsyncPrivilegeChecksOption()
+    val bypassScanEditorMembershipCallback by bypassScanEditorMembershipCallbackOption()
+    val bypassScanPremiumEffectChecks by bypassScanPremiumEffectChecksOption()
     val denyAiPrivileges by denyAiPrivilegesOption()
     val reportAdGateOffline by reportAdGateOfflineOption()
     val passSignatureCheck by passSignatureCheckOption()
 
     execute {
-        val markerPrefix = "ginWpsPremium1651Options"
+        val markerPrefix = "ginWpsPremium1653Options"
         val markers = classDefByOrNull(WPS_PRIVILEGE_ASSEMBLY)?.methods
             ?.filter { it.name.startsWith(markerPrefix) }?.map { it.name }?.toList()
-            ?: throw PatchException("WPS option guard anchor missing; patch the verified stock APKM.")
+            ?: throw PatchException("WPS option guard anchor missing; patch the verified stock APK.")
         val expected = markerPrefix + listOf(bypassPrivilegeInterceptor, unlockPremiumIdentity, unlockMemberLevel,
             unlockPrivilegeChecks, removeAds, hideOwnedPrivilegeDialog, bypassAsyncPrivilegeChecks,
-            denyAiPrivileges, reportAdGateOffline, passSignatureCheck).joinToString("") { if (it == true) "1" else "0" }
+            bypassScanEditorMembershipCallback, bypassScanPremiumEffectChecks, denyAiPrivileges,
+            reportAdGateOffline, passSignatureCheck).joinToString("") { if (it == true) "1" else "0" }
         val optionMarker = if (markers.isNotEmpty()) {
-            if (markers != listOf(expected)) throw PatchException("WPS options changed; patch the verified stock APKM instead.")
+            if (markers != listOf(expected)) throw PatchException("WPS options changed; patch the verified stock APK instead.")
             null
         } else {
-            if (!wpsPremiumStockShapesMatch()) throw PatchException("WPS is already modified or unrecognized; patch the verified stock APKM instead.")
+            if (!wpsPremiumStockShapesMatch()) throw PatchException("WPS is already modified or unrecognized; patch the verified stock APK instead.")
             expected
         }
         // --------------------------------------------------------------------
@@ -407,7 +426,45 @@ val wpsPremiumPatch = bytecodePatch(
         }
 
         // --------------------------------------------------------------------
-        // 6. Signature check - cosmetic, Firebase analytics only.
+        // Scan editor membership callback: deliver the success result directly.
+        // Stock's service bridge can return without either Runnable when its
+        // entitlement service is absent; the scan-editor export coroutine then
+        // waits forever. This changes only that scan privilege bridge and leaves
+        // image rendering/export unchanged.
+        // --------------------------------------------------------------------
+        if (bypassScanEditorMembershipCallback == true) {
+            WpsScanPrivilegeCallbackFingerprint.method.replaceWithCleanBody(
+                owner = WpsScanPrivilegeCallbackFingerprint.classDef,
+                registerCount = 6,
+                label = "PluginGlobalImpl.j",
+                smaliBody = """
+                    invoke-interface {p3}, Ljava/lang/Runnable;->run()V
+                    return-void
+                """,
+            )
+        }
+
+        // --------------------------------------------------------------------
+        // Premium scan effect entitlement: the diamond-item preflight uses
+        // MemberHelper.checkPrivilegeWithTrail (checkEx), not PluginGlobalImpl.j.
+        // Resolve it locally as owned so the selected effect doesn't enter the
+        // silent-service callback wait or fall into an unresponsive pay guide.
+        // No image-processing/export code is rewritten.
+        // --------------------------------------------------------------------
+        if (bypassScanPremiumEffectChecks == true) {
+            WpsScanPrivilegeWithTrailFingerprint.method.replaceWithCleanBody(
+                owner = WpsScanPrivilegeWithTrailFingerprint.classDef,
+                registerCount = 4,
+                label = "MemberHelper.checkPrivilegeWithTrail",
+                smaliBody = """
+                    sget-object v0, Lcn/wps/moffice/scan/a/common/PrivilegeResult${'$'}Contains;->a:Lcn/wps/moffice/scan/a/common/PrivilegeResult${'$'}Contains;
+                    return-object v0
+                """,
+            )
+        }
+
+        // --------------------------------------------------------------------
+        // 7. Signature check - cosmetic, Firebase analytics only.
         // --------------------------------------------------------------------
         if (passSignatureCheck == true) {
             WpsSignatureUtilsFingerprint.method.replaceWithCleanBody(
@@ -422,7 +479,7 @@ val wpsPremiumPatch = bytecodePatch(
         }
 
         // --------------------------------------------------------------------
-        // 7. Privilege interceptor - the whole-request shortcut.
+        // 8. Privilege interceptor - the whole-request shortcut.
         //
         //    Stock walks: validate privilegeId -> look up IPrivilegeAssembly ->
         //    suspend on assembly.check(...). Any failure becomes a FailResponse.
@@ -457,7 +514,7 @@ val wpsPremiumPatch = bytecodePatch(
         // --------------------------------------------------------------------
         // 8. "Already owned" pay dialog - drop the show() call only.
         //
-        //    `s74.run()` builds the dialog, configures the button and then shows
+        //    `x84.run()` builds the dialog, configures the button and then shows
         //    it. Only that last invoke is nop'd: the dialog object stays built
         //    (so the surrounding code still sees it) and every other branch of
         //    the run() switch is untouched.
@@ -527,7 +584,7 @@ val wpsPremiumPatch = bytecodePatch(
 // ============================================================================
 
 private fun guard(ok: Boolean, message: String) {
-    if (!ok) throw PatchException("WPS premium patch 26.11.1 structural check failed: $message")
+    if (!ok) throw PatchException("WPS premium patch 26.11.2 structural check failed: $message")
 }
 
 /**

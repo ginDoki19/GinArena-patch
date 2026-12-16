@@ -507,7 +507,7 @@
           "packageName": "cn.wps.moffice_eng",
           "name": "WPS Office",
           "description": null,
-          "apkFileType": "APKM",
+          "apkFileType": "APK",
           "appIconColor": "#E64A19",
           "signatures": [
             "643990878d3ca83952a5be5f3e58d9f8bb6cdc57bf0f228700212071c68db3d7"
@@ -515,16 +515,16 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "26.11.1",
+              "version": "26.11.2",
               "versionCodes": {
-                "ARM64_V8A": 1651,
-                "ARMEABI_V7A": 1651,
-                "X86_64": 1651,
-                "X86": 1651
+                "ARM64_V8A": 1653,
+                "ARMEABI_V7A": 1653,
+                "X86_64": 1653,
+                "X86": 1653
               },
               "isExperimental": false,
-              "minSdk": 29,
-              "description": "APKM split bundle (arm64-v8a, Android 10+), build 1651, APKMirror"
+              "minSdk": 26,
+              "description": "Standalone APK (arm64-v8a, Android 7.0+), build 1653, APKMirror"
             }
           ]
         }
@@ -2017,7 +2017,7 @@
           "packageName": "cn.wps.moffice_eng",
           "name": "WPS Office",
           "description": null,
-          "apkFileType": "APKM",
+          "apkFileType": "APK",
           "appIconColor": "#E64A19",
           "signatures": [
             "643990878d3ca83952a5be5f3e58d9f8bb6cdc57bf0f228700212071c68db3d7"
@@ -2025,16 +2025,16 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "26.11.1",
+              "version": "26.11.2",
               "versionCodes": {
-                "ARM64_V8A": 1651,
-                "ARMEABI_V7A": 1651,
-                "X86_64": 1651,
-                "X86": 1651
+                "ARM64_V8A": 1653,
+                "ARMEABI_V7A": 1653,
+                "X86_64": 1653,
+                "X86": 1653
               },
               "isExperimental": false,
-              "minSdk": 29,
-              "description": "APKM split bundle (arm64-v8a, Android 10+), build 1651, APKMirror"
+              "minSdk": 26,
+              "description": "Standalone APK (arm64-v8a, Android 7.0+), build 1653, APKMirror"
             }
           ]
         }
@@ -2098,6 +2098,24 @@
           "key": "bypassAsyncPrivilegeChecks",
           "title": "Hide the upgrade banner on tool pages",
           "description": "Removes the storage and export-limit upsell banner shown above the tool pages. It overrides a single banner processor and answers its callback with \"do not show\", which is a path the stock code already uses. It does NOT touch the privilege/coroutine path. Verified working on device: banner gone, no hang.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "bypassScanEditorMembershipCallback",
+          "title": "Complete scan editor membership checks",
+          "description": "Runs the basic scan-editor membership success callback immediately instead of waiting on the scan entitlement service. Premium effect checks use a separate route covered by the next option.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "bypassScanPremiumEffectChecks",
+          "title": "Complete premium scan effect checks",
+          "description": "Answers scan-editor premium effect entitlement checks directly. This covers Remove Handwriting and other diamond-marked effects, whose checkEx coroutine is separate from the basic save/export membership callback and can remain suspended without a service response.",
           "required": false,
           "type": "kotlin.Boolean",
           "default": true,

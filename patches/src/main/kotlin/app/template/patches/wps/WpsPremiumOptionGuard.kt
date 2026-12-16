@@ -3,8 +3,8 @@ package app.template.patches.wps
 import app.morphe.patcher.patch.BytecodePatchContext
 import java.security.MessageDigest
 
-// Opcode-shape baseline of all 17 methods this patch can edit, from the verified
-// 26.11.1 b1651 stock APK. This is a conservative legacy-state guard, not a
+// Opcode-shape baseline of all 19 methods this patch can edit, from the verified
+// 26.11.2 b1653 stock APK. This is a conservative legacy-state guard, not a
 // cryptographic identity check or a complete code equivalence test.
 private val stockShapes = listOf(
     Triple("Lcn/wpsx/module/communication/vas/service/impl/PrivilegeAssembly;", "getAllMemberList()Ljava/util/ArrayList;", "901fff6ceb2a212c890c0abd91673726caee5af6338ad3fbd1b5deea6d88cae1"),
@@ -20,10 +20,12 @@ private val stockShapes = listOf(
     Triple("Lcn/wps/moffice/KEnVasAssembly;", "isPremiumVipMember()Z", "4618d833f27afdfa2f73ca196b40adacefdaa848f7b04d1c7d1a85fe99dab57f"),
     Triple("Lcn/wps/moffice/KEnVasAssembly;", "isProVipMember()Z", "4618d833f27afdfa2f73ca196b40adacefdaa848f7b04d1c7d1a85fe99dab57f"),
     Triple("Lcn/wps/moffice/MofficeDelegateImpl;", "isAdPrivilege()Z", "aa41e3d1b6757468a0ad344108e65398c5f180f3d1acc75aeab36806ed025a97"),
-    Triple("Ls74;", "run()V", "a095f8c37deb974efcc682adbd72143d72a8ecaa16af71c8195f515e02a00349"),
+    Triple("Lx84;", "run()V", "a095f8c37deb974efcc682adbd72143d72a8ecaa16af71c8195f515e02a00349"),
     Triple("Lcn/wps/moffice/firebase/SignatureUtils;", "a(Landroid/content/Context;)Z", "410b487a73b9132d51df9b4d11a0eb8f317c3874a3e868fb36aa0ea8ce8449d6"),
     Triple("Lcn/wps/moffice/common/ADUtil;", "l()Z", "02effb82dbd00de8cf35b4ec85e678311775351773193adeae3735393f0674a1"),
-    Triple("Lcn/wps/moffice/common/upgradetipsbar/UpgradeOrExpandTipsBarProcessor;", "e(Landroid/os/Bundle;Lcn/wps/moffice/common/tooltip/CheckShowCallback;)V", "78cd13c720aa54d147c5b9ad5f120695a28b4004cd9893ea65d8a30eae9b17ec"),
+    Triple("Lcn/wps/moffice/common/upgradetipsbar/UpgradeOrExpandTipsBarProcessor;", "e(Landroid/os/Bundle;Lcn/wps/moffice/common/tooltip/CheckShowCallback;)V", "86f64d5a7139f50d290617ea799ab80122dfb6c765c83644e640b30c0b43e6b9"),
+    Triple("Lcn/wps/moffice/main/scan/bridge/PluginGlobalImpl;", "j(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/Runnable;Ljava/lang/Runnable;)V", "01229fc47bcb83ac7d9d17cfc90d4d59aabc524b2733c0040ec0075f76ff6aa4"),
+    Triple("Lcn/wps/moffice/scan/a/common/MemberHelper\$Companion;", "c(Landroid/app/Activity;Ljava/lang/String;Lkotlin/coroutines/jvm/internal/ContinuationImpl;)Ljava/lang/Object;", "e18e25f9b4f733f72a643e25310fcdbd322496378e25da9f667aff98e649f4a7"),
  )
 
 private fun BytecodePatchContext.wpsShapesMatch(shapes: List<Triple<String, String, String>>): Boolean = try {
