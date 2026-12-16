@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "3.0.0-dev.7",
+  "version": "3.0.0-dev.8",
   "patches": [
     {
       "name": "AdBlocker turbo & userscript bundle",
@@ -357,6 +357,38 @@
               "isExperimental": false,
               "minSdk": 28,
               "description": "Universal APK (arm64-v8a, armeabi-v7a, x86, x86_64), Android 9+, build 30705001"
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable update check",
+      "description": "Stops the app checking for updates, so it never downloads the stock APK over the patched one.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.adguard.android",
+          "name": "AdGuard",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#67B346",
+          "signatures": [
+            "bdcc3c69c26d4627773ae6d7e7e5b2c89e94ed8dc02261525ff80ac4c9412db7"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.16.2",
+              "versionCodes": {
+                "ARMEABI_V7A": 42422001,
+                "ARM64_V8A": 42422002
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": "Universal APK (arm64-v8a, armeabi-v7a, x86, x86_64), Android 9+ — phone build 42422001, Android TV build 42422002"
             }
           ]
         }

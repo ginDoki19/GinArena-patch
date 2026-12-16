@@ -38,7 +38,7 @@
 The bundle summary below is refreshed automatically by the release workflow.
 
 <!-- PATCHES_START -->
-> **[v3.0.0-dev.7](https://github.com/ginDoki19/GinArena-patch/releases/tag/v3.0.0-dev.7)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;49 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-3.0.0-dev.7.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v3.0.0-dev.7/patches-3.0.0-dev.7.mpp)**
+> **[v3.0.0-dev.8](https://github.com/ginDoki19/GinArena-patch/releases/tag/v3.0.0-dev.8)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;50 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-3.0.0-dev.8.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v3.0.0-dev.8/patches-3.0.0-dev.8.mpp)**
 <details>
 <summary>📦 1DM&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
@@ -134,6 +134,23 @@ The bundle summary below is refreshed automatically by the release workflow.
 |----------|----------------|-----------|
 | [Disable AdGuard Mini analytics](#disable-adguard-mini-analytics) | Disables crash-reporting and telemetry settings and Sentry entry points. Optional. |  |
 | [Unlock AdGuard Mini Premium](#unlock-adguard-mini-premium) | Unlocks local Premium features and suppresses license and upgrade prompts. |  |
+
+</details>
+
+<details>
+<summary>📦 AdGuard&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 4.16.2 |
+| :---: |
+| Universal APK (arm64-v8a, armeabi-v7a, x86, x86_64), Android 9+ — phone build 42422001, Android TV build 42422002 |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Disable update check](#disable-update-check) | Stops the app checking for updates, so it never downloads the stock APK over the patched one. |  |
+| [Unlock AdGuard Premium](#unlock-adguard-premium) | Opens the paid features and removes the license prompts. The app then reports a lifetime family license, so no purchase screen appears. |  |
 
 </details>
 
@@ -264,22 +281,6 @@ The bundle summary below is refreshed automatically by the release workflow.
 |----------|----------------|-----------|
 | [Spoof Xodo APK signature](#spoof-xodo-apk-signature) | Makes Xodo signature queries return the original certificate. Optional on version 11.4.0. |  |
 | [Unlock Xodo PDF Pro](#unlock-xodo-pdf-pro) | Unlocks local Pro features and bypasses the self-signature check that can crash re-signed builds. |  |
-
-</details>
-
-<details>
-<summary>📦 AdGuard&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
-<br>
-
-**🎯 Supported versions:**
-
-| 4.16.2 |
-| :---: |
-| Universal APK (arm64-v8a, armeabi-v7a, x86, x86_64), Android 9+ — phone build 42422001, Android TV build 42422002 |
-
-| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
-|----------|----------------|-----------|
-| [Unlock AdGuard Premium](#unlock-adguard-premium) | Opens the paid features and removes the license prompts. The app then reports a lifetime family license, so no purchase screen appears. |  |
 
 </details>
 

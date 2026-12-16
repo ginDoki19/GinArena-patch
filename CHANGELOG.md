@@ -1,3 +1,9 @@
+## [3.0.0-dev.8](https://github.com/ginDoki19/GinArena-patch/compare/v3.0.0-dev.7...v3.0.0-dev.8) (2026-12-16)
+
+### ✨ New Features
+
+* **adguard:** disable the app update check ([a050387](https://github.com/ginDoki19/GinArena-patch/commit/a050387a21f31f8b871b346c1106b059e192d070))
+
 ## [3.0.0-dev.7](https://github.com/ginDoki19/GinArena-patch/compare/v3.0.0-dev.6...v3.0.0-dev.7) (2026-12-15)
 
 ### ✨ New Features
