@@ -38,7 +38,7 @@
 The bundle summary below is refreshed automatically by the release workflow.
 
 <!-- PATCHES_START -->
-> **[v3.0.0-dev.9](https://github.com/ginDoki19/GinArena-patch/releases/tag/v3.0.0-dev.9)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;50 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-3.0.0-dev.9.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v3.0.0-dev.9/patches-3.0.0-dev.9.mpp)**
+> **[v3.0.0](https://github.com/ginDoki19/GinArena-patch/releases/tag/v3.0.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;50 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-3.0.0.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v3.0.0/patches-3.0.0.mpp)**
 <details>
 <summary>📦 1DM&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
