@@ -690,6 +690,10 @@ The new player controls target the phone player; the separate TV player is uncha
 | Stock TV 4.16.2 (`42422002`) | [GitHub Releases — `adguard-tv-4.16.2.apk`](https://github.com/AdguardTeam/AdguardForAndroid/releases/tag/v4.16.2) · SHA-256 `46ee5f0d6cae5a5b24721d1c576a4131755ac89a5a84fab4a461751e958b68d5` |
 | Signing Cert SHA-256 | `bdcc3c69c26d4627773ae6d7e7e5b2c89e94ed8dc02261525ff80ac4c9412db7` |
 
+#### Disable update check
+
+*On by default.* Stops ApplicationUpdateManager from asking AdGuard's server whether a newer build exists: the update-check task jumps straight to its own "up to date" result, so no request is made, no update notification or in-app update card can appear, and the app never downloads the stock APK over the patched one. Nothing else changes — filter updates and the rest of the app keep working as before. One patch covers both `4.16.2` builds — phone and Android TV.
+
 </details>
 
 <details>
@@ -800,6 +804,7 @@ bash gradlew :patches:buildAndroid
 - [hoo-dles/morphe-patches](https://github.com/hoo-dles/morphe-patches) — earlier WPS Office & AdGuard patch ideas (rebuilt from scratch for current builds).
 - [callMeBeyonder/morphe-patches](https://github.com/callMeBeyonder/morphe-patches) — initial CRICFy TV patch inspiration.
 - [rushiranpise/morphe-patches](https://github.com/rushiranpise/morphe-patches) — earlier AdGuard patch reference.
+- [heval99/Heval-Morphe-Patches](https://github.com/heval99/Heval-Morphe-Patches) — disable-update-check idea for AdGuard: jump the update-check task straight to its up-to-date result so the server is never asked (rebuilt for the `4.16.2` phone and Android TV builds).
 - [Morphe](https://morphe.software/) — Morphe Patcher and Morphe Manager.
 
 ### Disclaimer & License

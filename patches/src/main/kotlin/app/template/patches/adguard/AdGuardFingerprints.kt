@@ -120,3 +120,22 @@ internal val ActivateLicenseKey = Fingerprint(
         m.parameterTypes.size == 1 && m.parameterTypes[0] == "Ljava/lang/String;"
     },
 )
+
+/*
+ * Update-check anchors (Disable update check) - documentation only, resolved by a
+ * read-only literal scan in AdGuardUpdateCheckPatch.kt: the fingerprint matchers
+ * bind the classes they resolve, which breaks byte-identical re-apply output.
+ *
+ * ApplicationUpdateManager's result is a sealed UpdateInfo with three cases, all
+ * Kotlin data objects whose toString is a stable literal: FailedToCheckForUpdates,
+ * UpToDate and Available(...). R8 rotates their class names every release
+ * (4.16.2 phone: i/d$d$a, i/d$d$b, i/d$d$c); the TV build of the same version has
+ * a second, unrelated "UpToDate" toString (b2/t$d$e), so the patch takes the
+ * UpToDate class that shares FailedToCheckForUpdates' superclass.
+ *
+ * Verified against:
+ *   AdGuard 4.16.2 phone (42422001):      FailedToCheckForUpdates i/d$d$a, UpToDate i/d$d$b
+ *   AdGuard 4.16.2 Android TV (42422002): FailedToCheckForUpdates i/d$d$a, UpToDate i/d$d$b,
+ *                                         plus unrelated "UpToDate" b2/t$d$e (filtered out
+ *                                         by the superclass check in the patch)
+ */
