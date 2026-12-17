@@ -38,7 +38,7 @@
 The bundle summary below is refreshed automatically by the release workflow.
 
 <!-- PATCHES_START -->
-> **[v3.0.0](https://github.com/ginDoki19/GinArena-patch/releases/tag/v3.0.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;50 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-3.0.0.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v3.0.0/patches-3.0.0.mpp)**
+> **[v3.0.0](https://github.com/ginDoki19/GinArena-patch/releases/tag/v3.0.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;54 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-3.0.0.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v3.0.0/patches-3.0.0.mpp)**
 <details>
 <summary>📦 1DM&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
@@ -101,7 +101,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 </details>
 
 <details>
-<summary>📺 PlayZ TV (Android TV)&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
+<summary>📦 PlayZ TV&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -113,10 +113,10 @@ The bundle summary below is refreshed automatically by the release workflow.
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [Clear search on navigation](#clear-search-on-navigation) | Closes search before navigating back and clears it when changing screens. |  |
-| [Hide playback controls at stream open](#hide-playback-controls-at-stream-open-playz-tv-android-tv) | Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available. |  |
-| [Improve Android TV playback controls](#improve-android-tv-playback-controls-playz-tv-android-tv) | Helps the Android TV remote reveal native playback controls and focus the seekbar when available. Live streams may not be seekable. |  |
-| [Pin favourite categories to the top](#pin-favourite-categories-to-the-top-playz-tv-android-tv) | Long-press categories to pin, reorder or unpin them. Your order is saved. |  |
-| [Remove ads & restrictions](#remove-ads--restrictions-playz-tv-android-tv) | Removes ads, promo popups and push notifications, and keeps channels working after patching. |  |
+| [Hide playback controls at stream open](#hide-playback-controls-at-stream-open-playz-tv) | Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available. |  |
+| [Improve Android TV playback controls](#improve-android-tv-playback-controls-playz-tv) | Helps the Android TV remote reveal native playback controls and focus the seekbar when available. Live streams may not be seekable. |  |
+| [Pin favourite categories to the top](#pin-favourite-categories-to-the-top-playz-tv) | Long-press categories to pin, reorder or unpin them. Your order is saved. |  |
+| [Remove ads & restrictions](#remove-ads--restrictions-playz-tv) | Removes ads, promo popups and push notifications, and keeps channels working after patching. |  |
 
 </details>
 
@@ -155,7 +155,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 </details>
 
 <details>
-<summary>📺 CRICFy TV (Android TV)&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
+<summary>📦 CRICFy TV&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -167,10 +167,10 @@ The bundle summary below is refreshed automatically by the release workflow.
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [Fix search keyboard focus](#fix-search-keyboard-focus) | Opens search on Android TV and helps keep the keyboard connected during category searches on TV and phones. Clears TV search on navigation or close. |  |
-| [Hide playback controls at stream open](#hide-playback-controls-at-stream-open-cricfy-tv-android-tv) | Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available. |  |
-| [Improve Android TV playback controls](#improve-android-tv-playback-controls-cricfy-tv-android-tv) | On Android TV, prefers the seekbar when controls open and helps retain focus when live-source tabs auto-focus. Seeking depends on the stream. |  |
-| [Pin favourite categories to the top](#pin-favourite-categories-to-the-top-cricfy-tv-android-tv) | Long-press categories to pin, reorder or unpin them. Your order is saved. |  |
-| [Remove ads & restrictions](#remove-ads--restrictions-cricfy-tv-android-tv) | Stops background bandwidth sharing, removes ads, and hides the player app logo on 7.5. | • Hide promo marquee ticker<br>• Bypass update & force-update screen<br>• Block promotional push notifications<br>• Bypass clone, work-profile & sniffer checks<br>• Strip unused ad native libraries |
+| [Hide playback controls at stream open](#hide-playback-controls-at-stream-open-cricfy-tv) | Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available. |  |
+| [Improve Android TV playback controls](#improve-android-tv-playback-controls-cricfy-tv) | On Android TV, prefers the seekbar when controls open and helps retain focus when live-source tabs auto-focus. Seeking depends on the stream. |  |
+| [Pin favourite categories to the top](#pin-favourite-categories-to-the-top-cricfy-tv) | Long-press categories to pin, reorder or unpin them. Your order is saved. |  |
+| [Remove ads & restrictions](#remove-ads--restrictions-cricfy-tv) | Stops background bandwidth sharing, removes ads, and hides the player app logo on 7.5. | • Hide promo marquee ticker<br>• Bypass update & force-update screen<br>• Block promotional push notifications<br>• Bypass clone, work-profile & sniffer checks<br>• Strip unused ad native libraries |
 
 </details>
 
@@ -192,7 +192,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 </details>
 
 <details>
-<summary>📺 CrexiFy TV (Android TV)&nbsp;&nbsp;•&nbsp;&nbsp;4 patches</summary>
+<summary>📦 CrexiFy TV&nbsp;&nbsp;•&nbsp;&nbsp;4 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -203,15 +203,15 @@ The bundle summary below is refreshed automatically by the release workflow.
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Hide playback controls at stream open](#hide-playback-controls-at-stream-open-crexify-tv-android-tv) | Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available. |  |
-| [Improve Android TV playback controls](#improve-android-tv-playback-controls-crexify-tv-android-tv) | Helps the Android TV remote reveal native playback controls and focus the seekbar when available. Live streams may not be seekable. |  |
-| [Pin favourite categories to the top](#pin-favourite-categories-to-the-top-crexify-tv-android-tv) | Long-press categories to pin, reorder or unpin them. Your order is saved. |  |
-| [Remove ads & restrictions](#remove-ads--restrictions-crexify-tv-android-tv) | Suppresses configured startup/banner ads, push notifications, the Telegram prompt and message ticker. |  |
+| [Hide playback controls at stream open](#hide-playback-controls-at-stream-open-crexify-tv) | Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available. |  |
+| [Improve Android TV playback controls](#improve-android-tv-playback-controls-crexify-tv) | Helps the Android TV remote reveal native playback controls and focus the seekbar when available. Live streams may not be seekable. |  |
+| [Pin favourite categories to the top](#pin-favourite-categories-to-the-top-crexify-tv) | Long-press categories to pin, reorder or unpin them. Your order is saved. |  |
+| [Remove ads & restrictions](#remove-ads--restrictions-crexify-tv) | Suppresses configured startup/banner ads, push notifications, the Telegram prompt and message ticker. |  |
 
 </details>
 
 <details>
-<summary>📺 CricZ TV (Android TV)&nbsp;&nbsp;•&nbsp;&nbsp;4 patches</summary>
+<summary>📦 CricZ TV&nbsp;&nbsp;•&nbsp;&nbsp;4 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -222,15 +222,34 @@ The bundle summary below is refreshed automatically by the release workflow.
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Hide playback controls at stream open](#hide-playback-controls-at-stream-open-cricz-tv-android-tv) | Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available. |  |
-| [Improve Android TV playback controls](#improve-android-tv-playback-controls-cricz-tv-android-tv) | Helps the Android TV remote reveal native playback controls and focus the seekbar when available. Live streams may not be seekable. |  |
-| [Pin favourite categories to the top](#pin-favourite-categories-to-the-top-cricz-tv-android-tv) | Long-press categories to pin, reorder or unpin them. Your order is saved. |  |
-| [Remove ads & restrictions](#remove-ads--restrictions-cricz-tv-android-tv) | Reduces ads and promo popups and offers optional restriction and debloat controls. | • Hide promo announcement bar<br>• Remove push notifications<br>• Bypass update & force-update screen<br>• Bypass root & sniffer checks<br>• Strip native & telemetry bloat |
+| [Hide playback controls at stream open](#hide-playback-controls-at-stream-open-cricz-tv) | Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available. |  |
+| [Improve Android TV playback controls](#improve-android-tv-playback-controls-cricz-tv) | Helps the Android TV remote reveal native playback controls and focus the seekbar when available. Live streams may not be seekable. |  |
+| [Pin favourite categories to the top](#pin-favourite-categories-to-the-top-cricz-tv) | Long-press categories to pin, reorder or unpin them. Your order is saved. |  |
+| [Remove ads & restrictions](#remove-ads--restrictions-cricz-tv) | Reduces ads and promo popups and offers optional restriction and debloat controls. | • Hide promo announcement bar<br>• Remove push notifications<br>• Bypass update & force-update screen<br>• Bypass root & sniffer checks<br>• Strip native & telemetry bloat |
 
 </details>
 
 <details>
-<summary>📺 Playfy TV (Android TV)&nbsp;&nbsp;•&nbsp;&nbsp;4 patches</summary>
+<summary>📦 LivXow&nbsp;&nbsp;•&nbsp;&nbsp;4 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 2.5 |
+| :---: |
+| Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 7 |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Hide playback controls at stream open](#hide-playback-controls-at-stream-open-livxow) | Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available. |  |
+| [Improve Android TV playback controls](#improve-android-tv-playback-controls-livxow) | Helps the Android TV remote reveal native playback controls and focus the seekbar when available. Live streams may not be seekable. |  |
+| [Pin favourite categories to the top](#pin-favourite-categories-to-the-top-livxow) | Long-press categories to pin, reorder or unpin them. Your order is saved. |  |
+| [Remove ads & restrictions](#remove-ads--restrictions-livxow) | Reduces ads and promo popups and offers optional restriction and debloat controls. | • Hide promo announcement bar<br>• Remove push notifications<br>• Bypass update & force-update screen<br>• Bypass root & sniffer checks<br>• Strip native & telemetry bloat |
+
+</details>
+
+<details>
+<summary>📦 Playfy TV&nbsp;&nbsp;•&nbsp;&nbsp;4 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -241,15 +260,15 @@ The bundle summary below is refreshed automatically by the release workflow.
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Hide playback controls at stream open](#hide-playback-controls-at-stream-open-playfy-tv-android-tv) | Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available. |  |
-| [Improve Android TV playback controls](#improve-android-tv-playback-controls-playfy-tv-android-tv) | On Android TV, prefers the seekbar over play/pause when controls open. Seeking depends on the stream. |  |
-| [Pin favourite categories to the top](#pin-favourite-categories-to-the-top-playfy-tv-android-tv) | Long-press categories to pin, reorder or unpin them. Your order is saved. |  |
-| [Remove ads & restrictions](#remove-ads--restrictions-playfy-tv-android-tv) | Removes ads and tracking, and hides the player app logo. | • Remove push notifications<br>• Bypass update & force-update screen<br>• Bypass sniffer-app check<br>• Strip native & telemetry bloat |
+| [Hide playback controls at stream open](#hide-playback-controls-at-stream-open-playfy-tv) | Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available. |  |
+| [Improve Android TV playback controls](#improve-android-tv-playback-controls-playfy-tv) | On Android TV, prefers the seekbar over play/pause when controls open. Seeking depends on the stream. |  |
+| [Pin favourite categories to the top](#pin-favourite-categories-to-the-top-playfy-tv) | Long-press categories to pin, reorder or unpin them. Your order is saved. |  |
+| [Remove ads & restrictions](#remove-ads--restrictions-playfy-tv) | Removes ads and tracking, and hides the player app logo. | • Remove push notifications<br>• Bypass update & force-update screen<br>• Bypass sniffer-app check<br>• Strip native & telemetry bloat |
 
 </details>
 
 <details>
-<summary>📺 SK Tech TV (Android TV)&nbsp;&nbsp;•&nbsp;&nbsp;4 patches</summary>
+<summary>📦 SK Tech TV&nbsp;&nbsp;•&nbsp;&nbsp;4 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -260,10 +279,10 @@ The bundle summary below is refreshed automatically by the release workflow.
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Hide playback controls at stream open](#hide-playback-controls-at-stream-open-sk-tech-tv-android-tv) | Controls stay hidden when a stream opens or the player switches to fullscreen. Still reachable by remote. Experimental: works, but untested on a device. |  |
-| [Improve Android TV playback controls](#improve-android-tv-playback-controls-sk-tech-tv-android-tv) | Helps the Android TV remote reveal native playback controls and focus the seekbar when available. Live streams may not be seekable. |  |
-| [Pin favourite categories to the top](#pin-favourite-categories-to-the-top-sk-tech-tv-android-tv) | Long-press categories to pin, reorder or unpin them. Your order is saved. |  |
-| [Remove ads & restrictions](#remove-ads--restrictions-sk-tech-tv-android-tv) | Removes ads, tracking, and forced updates, and keeps channels working after patching. | • Remove push notifications<br>• Bypass update & force-update screen<br>• Bypass root & sniffer checks<br>• Strip native & telemetry bloat<br>• Disable WebActivity (potential ad surface)<br>• Show a marquee in the player<br>• Marquee wording |
+| [Hide playback controls at stream open](#hide-playback-controls-at-stream-open-sk-tech-tv) | Controls stay hidden when a stream opens or the player switches to fullscreen. Still reachable by remote. Experimental: works, but untested on a device. |  |
+| [Improve Android TV playback controls](#improve-android-tv-playback-controls-sk-tech-tv) | Helps the Android TV remote reveal native playback controls and focus the seekbar when available. Live streams may not be seekable. |  |
+| [Pin favourite categories to the top](#pin-favourite-categories-to-the-top-sk-tech-tv) | Long-press categories to pin, reorder or unpin them. Your order is saved. |  |
+| [Remove ads & restrictions](#remove-ads--restrictions-sk-tech-tv) | Removes ads, tracking, and forced updates, and keeps channels working after patching. | • Remove push notifications<br>• Bypass update & force-update screen<br>• Bypass root & sniffer checks<br>• Strip native & telemetry bloat<br>• Disable WebActivity (potential ad surface)<br>• Show a marquee in the player<br>• Marquee wording |
 
 </details>
 
@@ -287,7 +306,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 <!-- PATCHES_END -->
 
 <details>
-<summary><b>🗺️ Supported Apps at a Glance</b> — 13 apps, exact target builds &amp; input formats</summary>
+<summary><b>🗺️ Supported Apps at a Glance</b> — 14 apps, exact target builds &amp; input formats</summary>
 <br>
 
 | App | Package | Target Version (Build) | Input Format |
@@ -298,12 +317,13 @@ The bundle summary below is refreshed automatically by the release workflow.
 | **AdGuard** | `com.adguard.android` | `4.16.2` (`42422001` phone / `42422002` TV) | Universal APK (phone + Android TV builds) |
 | **AdGuard Mini** | `com.adguard.android.contentblocker` | `3.1.1` (`30705001`) | Universal APK |
 | **Xodo PDF** | `com.xodo.pdf.reader` | `11.4.0` (`111040001` 32-bit / `211040001` 64-bit) | Standalone APK (`armeabi-v7a` / `arm64-v8a`, separate builds) |
-| **CRICFy TV** | `com.cricfytv.sports` | `7.5` (`55`) | Universal APK |
-| **CricZ TV** | `com.pro.cricztv` | `7.4` (`11`) | Universal APK |
-| **CrexiFy TV** | `com.crexify.tv` | `4.5` (`12`) | Universal APK |
-| **PlayZ TV** | `com.playz.tv` | `2.5` (`9`) | Universal APK |
-| **SK Tech TV** | `com.live.sktechtv` | `2.8` (`18`) | Universal APK |
-| **Playfy TV** | `com.playfy.tv` | `1.7` (`8`) | Universal APK |
+| **CRICFy TV** | `com.cricfytv.sports` | `7.5` (`55`) | Universal APK (phone + Android TV) |
+| **CricZ TV** | `com.pro.cricztv` | `7.4` (`11`) | Universal APK (phone + Android TV) |
+| **CrexiFy TV** | `com.crexify.tv` | `4.5` (`12`) | Universal APK (phone + Android TV) |
+| **PlayZ TV** | `com.playz.tv` | `2.5` (`9`) | Universal APK (phone + Android TV) |
+| **SK Tech TV** | `com.live.sktechtv` | `2.8` (`18`) | Universal APK (phone + Android TV) |
+| **Playfy TV** | `com.playfy.tv` | `1.7` (`8`) | Universal APK (phone + Android TV) |
+| **LivXow** | `com.livxow.tv` | `2.5` (`7`) | Universal APK (phone + Android TV) |
 | **FCTV33** | `com.fctv77.app` | `3.0.324` (`324`) | Universal APK |
 
 </details>
@@ -328,11 +348,13 @@ The bundle summary below is refreshed automatically by the release workflow.
 <a id="hide-playback-controls-at-stream-open-playz-tv"></a>
 <a id="hide-playback-controls-at-stream-open-sk-tech-tv-android-tv"></a>
 <a id="hide-playback-controls-at-stream-open-sk-tech-tv"></a>
+<a id="hide-playback-controls-at-stream-open-livxow-android-tv"></a>
+<a id="hide-playback-controls-at-stream-open-livxow"></a>
 
 
 ### Hide playback controls at stream open
 
-*On by default* for **CRICFy TV, CricZ TV, CrexiFy TV, PlayZ TV, SK Tech TV, and Playfy TV**. Keeps player controls hidden when a stream opens or switches between embedded and fullscreen; controls remain available via touch or remote.
+*On by default* for **CRICFy TV, CricZ TV, CrexiFy TV, PlayZ TV, SK Tech TV, Playfy TV, and LivXow**. Keeps player controls hidden when a stream opens or switches between embedded and fullscreen; controls remain available via touch or remote.
 
 <a id="improve-android-tv-playback-controls-cricfy-tv-android-tv"></a>
 <a id="improve-android-tv-playback-controls-cricfy-tv"></a>
@@ -346,10 +368,12 @@ The bundle summary below is refreshed automatically by the release workflow.
 <a id="improve-android-tv-playback-controls-crexify-tv"></a>
 <a id="improve-android-tv-playback-controls-sk-tech-tv-android-tv"></a>
 <a id="improve-android-tv-playback-controls-sk-tech-tv"></a>
+<a id="improve-android-tv-playback-controls-livxow-android-tv"></a>
+<a id="improve-android-tv-playback-controls-livxow"></a>
 
 ### Improve Android TV playback controls
 
-*On by default* for **CRICFy TV 7.5, CricZ TV 7.4, PlayZ TV 2.5, CrexiFy TV 4.5, SK Tech TV 2.7, and Playfy TV 1.7** (depends on **Hide playback controls at stream open**). Prefers the seekbar over play/pause on TV when controls open, restores player focus across transitions, and on CRICFy multi-source streams helps retain seekbar focus when source tabs auto-focus. Seeking depends on stream support; SK Tech still needs a real-device playback/remote check.
+*On by default* for **CRICFy TV 7.5, CricZ TV 7.4, PlayZ TV 2.5, CrexiFy TV 4.5, SK Tech TV 2.8, Playfy TV 1.7, and LivXow 2.5** (depends on **Hide playback controls at stream open**). Prefers the seekbar over play/pause on TV when controls open, restores player focus across transitions, and on CRICFy multi-source streams helps retain seekbar focus when source tabs auto-focus. Seeking depends on stream support; SK Tech still needs a real-device playback/remote check.
 
 <a id="pin-favourite-categories-to-the-top-crexify-tv-android-tv"></a>
 <a id="pin-favourite-categories-to-the-top-crexify-tv"></a>
@@ -363,12 +387,14 @@ The bundle summary below is refreshed automatically by the release workflow.
 <a id="pin-favourite-categories-to-the-top-playz-tv"></a>
 <a id="pin-favourite-categories-to-the-top-sk-tech-tv-android-tv"></a>
 <a id="pin-favourite-categories-to-the-top-sk-tech-tv"></a>
+<a id="pin-favourite-categories-to-the-top-livxow-android-tv"></a>
+<a id="pin-favourite-categories-to-the-top-livxow"></a>
 
 <a id="pin-favourite-categories"></a>
 
 ### Pin favourite categories to the top
 
-*On by default* across all six TV apps.
+*On by default* across all seven streaming apps.
 
 - **Pin / Unpin & Reorder:** Long-press any category to pin it to the top of the list; long-press a pinned category to reorder (`Arrange`, `Move to top`, `Move left/right`, `Move up/down` on TV; one-step move & `Unpin` on phones).
 - **Local & non-intrusive:** Order is stored locally in app preferences; nothing moves until you pin something, and stock long-press on non-category items is untouched.
@@ -390,20 +416,22 @@ The bundle summary below is refreshed automatically by the release workflow.
 <a id="remove-ads--restrictions-playz-tv"></a>
 <a id="remove-ads--restrictions-sk-tech-tv-android-tv"></a>
 <a id="remove-ads--restrictions-sk-tech-tv"></a>
+<a id="remove-ads--restrictions-livxow-android-tv"></a>
+<a id="remove-ads--restrictions-livxow"></a>
 
 ### Remove ads & restrictions
 
-*On by default* for **PlayZ TV 2.5, CrexiFy TV 4.5, CricZ TV 7.4, SK Tech TV 2.7, and Playfy TV 1.7** — offers ad, promo, notification and restriction controls:
+*On by default* for **PlayZ TV 2.5, CrexiFy TV 4.5, CricZ TV 7.4, SK Tech TV 2.8, Playfy TV 1.7, and LivXow 2.5** — offers ad, promo, notification and restriction controls:
 
-| Option | PlayZ TV | CrexiFy TV | CricZ TV | SK Tech TV | Playfy TV | Notes |
-|---|:---:|:---:|:---:|:---:|:---:|---|
-| Hide promo announcement bar | — | — | **on** | — | **on** | Hides the scrolling promo card on Events and Player |
-| Remove push notifications | **on** | **on** | **on** | **on** | **on** | Disables app push delivery and skips the permission prompt; CricZ retains Firebase providers |
-| Bypass update & force-update screen | — | — | **on** | **on** | **on** | Skips forced update lockouts |
-| Bypass root & sniffer checks | — | — | off | off | — | Enable only if stock refuses to open on your device |
-| Bypass sniffer-app check | — | — | — | — | off | Enable only if blocked by installed network tools |
-| Strip native & telemetry bloat | — | — | off | off | off | Removes selected components and libraries; not a guarantee of no telemetry |
-| Disable WebActivity (potential ad surface) | — | — | — | off | — | Blocks in-app web views (score pages also close) |
+| Option | PlayZ TV | CrexiFy TV | CricZ TV | SK Tech TV | Playfy TV | LivXow | Notes |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|---|
+| Hide promo announcement bar | — | — | **on** | — | **on** | **on** | Hides the scrolling promo card on Events and Player |
+| Remove push notifications | **on** | **on** | **on** | **on** | **on** | **on** | Disables app push delivery and skips the permission prompt; CricZ retains Firebase providers |
+| Bypass update & force-update screen | — | — | **on** | **on** | **on** | **on** | Skips forced update lockouts |
+| Bypass root & sniffer checks | — | — | off | off | — | off | Enable only if stock refuses to open on your device |
+| Bypass sniffer-app check | — | — | — | — | off | — | Enable only if blocked by installed network tools |
+| Strip native & telemetry bloat | — | — | off | off | off | off | Removes selected components and libraries; not a guarantee of no telemetry |
+| Disable WebActivity (potential ad surface) | — | — | — | off | — | — | Blocks in-app web views (score pages also close) |
 
 </details>
 
@@ -493,7 +521,7 @@ Turns free **MX Player** (`com.mxtech.videoplayer.ad`) into a lightweight local 
 </details>
 
 <details>
-<summary><b>📺 CRICFy TV</b> (<code>7.5</code>, build <code>55</code>) — Proxy removal, TV fixes &amp; stock APK</summary>
+<summary><b>📦 CRICFy TV</b> (<code>7.5</code>, build <code>55</code>) — Proxy removal, TV fixes &amp; stock APK</summary>
 <br>
 
 #### Remove ads & restrictions
@@ -513,7 +541,7 @@ Turns free **MX Player** (`com.mxtech.videoplayer.ad`) into a lightweight local 
 </details>
 
 <details>
-<summary><b>📺 CricZ TV</b> (<code>7.4</code>, build <code>11</code>) — Ad removal &amp; stock APK</summary>
+<summary><b>📦 CricZ TV</b> (<code>7.4</code>, build <code>11</code>) — Ad removal &amp; stock APK</summary>
 <br>
 
 Four patches: hide controls at stream open, improve TV remote controls, pin favourite categories,
@@ -532,7 +560,7 @@ a guarantee that all telemetry is disabled. Use a fresh stock APK when changing 
 </details>
 
 <details>
-<summary><b>📺 CrexiFy TV</b> (<code>4.5</code>, build <code>12</code>) — Ad removal, signer fix &amp; stock APK</summary>
+<summary><b>📦 CrexiFy TV</b> (<code>4.5</code>, build <code>12</code>) — Ad removal, signer fix &amp; stock APK</summary>
 <br>
 
 #### Remove ads & restrictions
@@ -550,7 +578,7 @@ a guarantee that all telemetry is disabled. Use a fresh stock APK when changing 
 </details>
 
 <details>
-<summary><b>📺 PlayZ TV</b> (<code>2.5</code>, build <code>9</code>) — Ad/popup removal, search navigation &amp; stock APK</summary>
+<summary><b>📦 PlayZ TV</b> (<code>2.5</code>, build <code>9</code>) — Ad/popup removal, search navigation &amp; stock APK</summary>
 <br>
 
 <a id="clear-search-on-navigation"></a>
@@ -574,7 +602,7 @@ a guarantee that all telemetry is disabled. Use a fresh stock APK when changing 
 </details>
 
 <details>
-<summary><b>📺 SK Tech TV</b> (<code>2.8</code>, build <code>18</code>) — Ad/telemetry removal &amp; stock APK</summary>
+<summary><b>📦 SK Tech TV</b> (<code>2.8</code>, build <code>18</code>) — Ad/telemetry removal &amp; stock APK</summary>
 <br>
 
 Uses **Remove ads, telemetry & restrictions** *(on by default)* to skip ads and sponsor gates so streams open directly in the player. Includes optional toggles for root/sniffer bypass, native bloat stripping, and disabling `WebActivity` *(off by default; also closes score pages)*.
@@ -589,7 +617,7 @@ Uses **Remove ads, telemetry & restrictions** *(on by default)* to skip ads and 
 </details>
 
 <details>
-<summary><b>📺 Playfy TV</b> (<code>1.7</code>, build <code>8</code>) — Ad/telemetry removal &amp; stock APK</summary>
+<summary><b>📦 Playfy TV</b> (<code>1.7</code>, build <code>8</code>) — Ad/telemetry removal &amp; stock APK</summary>
 <br>
 
 Uses **Remove ads, telemetry & restrictions** *(on by default)* to remove pre-roll/banner/sponsor ads, the startup Telegram popup, the player app logo, forced updates, and installed-app checks while keeping channels working.
@@ -605,6 +633,25 @@ Uses **Remove ads, telemetry & restrictions** *(on by default)* to remove pre-ro
 | Stock Download | [playfytv.vip](https://playfytv.vip/) |
 | APK SHA-256 | `2a05ce967df3eb355de8f64b3c675cbc6e97b768e80fd10c54bdb6c7ac80df51` |
 | Signing Cert SHA-256 | `38cde288f060fa8f476ab6811ff215767c35117bf6248fd8ad157cd4566898cc` |
+
+</details>
+
+<details>
+<summary><b>📦 LivXow</b> (<code>2.5</code>, build <code>7</code>) — TV remote, promo marquee &amp; ad removal</summary>
+<br>
+
+Four patches: hide controls at stream open, improve Android TV playback controls, pin favourite
+categories, and remove ads & restrictions. The ad patch offers five options: hide the promo
+announcement bar, remove push notifications, bypass update screens, bypass root/sniffer checks, and
+strip selected native/telemetry components (the last two are off by default). The same universal APK
+runs on Android TV and phones. Use a fresh stock APK when changing patch options.
+
+| Field | Value |
+|---|---|
+| Package & Version | `com.livxow.tv` — **2.5** (build `7`, universal APK). Only `2.5` is supported. |
+| Stock Download | [livxow.site](https://livxow.site/) |
+| APK SHA-256 | `79eb5e0957918b081558ac94aa1b909ecc3a91e1f2899050ebb61876fc5fec81` |
+| Signing Cert SHA-256 | `9ff349c0c047abd68e169980484b43926b6ff2d251a430fe44e3ae3e2930e1d2` |
 
 </details>
 

@@ -340,6 +340,12 @@ public final class Pins {
             // and the bind read the rows from, so naming it fixes the "no list registered" dropout
             // that PlayZ suffered in stage 6. It is never written - `g(List)` is the app's own path.
             app = new App("xr", "a", "a", "d", "u", "v", "g", null, false, true);
+        } else if (which == PROFILE_LIVXOW) {
+            // LivXow 2.5 (com.livxow.tv) is a sibling fork of the CricZ tree: same mc.b model
+            // (a = name, used as both label and stable value), same ec.b.j(List) setter writing
+            // into the final ArrayList e, same ec.d.d row bind reading card u / title v. Names
+            // verified against the 2.5 (versionCode 7) disassembly; nothing here is guessed.
+            app = new App("mc.b", "a", "a", "e", "u", "v", "j", null, false, true);
         }
         // Any other value keeps the Playfy profile, which is the default. That is deliberate:
         // an unknown profile in a patched app behaves exactly like an unpatched one, never like a
@@ -352,6 +358,7 @@ public final class Pins {
     private static final int PROFILE_CRICZ = 3;
     private static final int PROFILE_CRICFY = 4;
     private static final int PROFILE_CREXIFY = 5;
+    private static final int PROFILE_LIVXOW = 6;
 
     /**
      * Full form: also names the row holder's card and title fields.

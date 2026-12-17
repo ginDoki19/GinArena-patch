@@ -32,6 +32,10 @@ object Constants {
      *  Identical to CRICZ_SIGNER_SHA256 — same developer key. */
     private const val SK_TECH_SIGNER_SHA256 = "9ff349c0c047abd68e169980484b43926b6ff2d251a430fe44e3ae3e2930e1d2"
 
+    /** SHA-256 of the official signing certificate used by LivXow 2.5 (7).
+     *  Identical to CRICZ_SIGNER_SHA256 — same developer key (sibling fork). */
+    private const val LIVXOW_SIGNER_SHA256 = "9ff349c0c047abd68e169980484b43926b6ff2d251a430fe44e3ae3e2930e1d2"
+
     /**
      * SHA-256 of the official signing certificate used by fctv33 3.0.324.
      *
@@ -76,7 +80,7 @@ object Constants {
                 description = "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 7.0+), build 55"
             )
         ),
-        formFactor = FormFactor.TV
+        formFactor = null
     )
 
     val COMPATIBILITY_CRICZ_TV = Compatibility(
@@ -93,7 +97,7 @@ object Constants {
                 description = "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 11"
             )
         ),
-        formFactor = FormFactor.TV
+        formFactor = null
     )
 
     /** Signing certificate of the tested CrexiFy TV 4.5 (12) universal APK. */
@@ -111,7 +115,7 @@ object Constants {
                 description = "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 12"
             )
         ),
-        formFactor = FormFactor.TV
+        formFactor = null
     )
 
     val COMPATIBILITY_PLAYZ_TV = Compatibility(
@@ -128,7 +132,7 @@ object Constants {
                 description = "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 9"
             )
         ),
-        formFactor = FormFactor.TV
+        formFactor = null
     )
 
     val COMPATIBILITY_MX_PLAYER_AD = Compatibility(
@@ -161,7 +165,23 @@ object Constants {
                 description = "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 18"
             )
         ),
-        formFactor = FormFactor.TV
+        formFactor = null
+    )
+
+    val COMPATIBILITY_LIVXOW = Compatibility(
+        name = "LivXow",
+        packageName = "com.livxow.tv",
+        apkFileType = ApkFileType.APK,
+        signatures = setOf(LIVXOW_SIGNER_SHA256),
+        targets = listOf(
+            AppTarget(
+                version = "2.5",
+                versionCode = 7,
+                minSdk = 23,
+                description = "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 7"
+            )
+        ),
+        formFactor = null
     )
 
     val COMPATIBILITY_PLAYFY_TV = Compatibility(
@@ -178,7 +198,7 @@ object Constants {
                 description = "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 5.0+), build 8"
             )
         ),
-        formFactor = FormFactor.TV
+        formFactor = null
     )
 
     val COMPATIBILITY_WPS_OFFICE = Compatibility(
