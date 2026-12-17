@@ -1,3 +1,9 @@
+## [3.1.0-dev.1](https://github.com/ginDoki19/GinArena-patch/compare/v3.0.0...v3.1.0-dev.1) (2026-12-17)
+
+### ✨ New Features
+
+* **livxow:** add four-patch set with TV remote and promo marquee hide ([44ed5bd](https://github.com/ginDoki19/GinArena-patch/commit/44ed5bdc666f3ff996021560bb967baee0bb52e3))
+
 ## [3.0.0](https://github.com/ginDoki19/GinArena-patch/compare/v2.20.0...v3.0.0) (2026-12-16)
 
 ### ⚠ BREAKING CHANGES
