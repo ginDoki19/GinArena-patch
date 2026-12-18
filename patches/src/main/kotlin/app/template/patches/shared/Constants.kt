@@ -135,6 +135,30 @@ object Constants {
         formFactor = null
     )
 
+    /**
+     * PlayZ TV 2.6 (build 10). Kept separate from [COMPATIBILITY_PLAYZ_TV] while the stage-1
+     * port is in flight: only the ads/clean-experience patch has been retargeted, and the
+     * remaining PlayZ patches still carry 2.5-only anchors that would abort a run if the
+     * shared compatibility matched 2.6. The 2.5 entry above therefore keeps serving them
+     * until they are ported.
+     */
+    val COMPATIBILITY_PLAYZ_TV_26 = Compatibility(
+        name = "PlayZ TV",
+        packageName = "com.playz.tv",
+        apkFileType = ApkFileType.APK,
+        appIconColor = 0x00A6A6,
+        signatures = setOf(PLAYZ_TV_SIGNER_SHA256),
+        targets = listOf(
+            AppTarget(
+                version = "2.6",
+                versionCode = 10,
+                minSdk = 23,
+                description = "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 10"
+            )
+        ),
+        formFactor = null
+    )
+
     val COMPATIBILITY_MX_PLAYER_AD = Compatibility(
         name = "MX Player",
         packageName = "com.mxtech.videoplayer.ad",

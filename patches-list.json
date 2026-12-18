@@ -1845,21 +1845,31 @@
           "formFactor": null,
           "targets": [
             {
-              "version": "2.5",
+              "version": "2.6",
               "versionCodes": {
-                "ARM64_V8A": 9,
-                "ARMEABI_V7A": 9,
-                "X86_64": 9,
-                "X86": 9
+                "ARM64_V8A": 10,
+                "ARMEABI_V7A": 10,
+                "X86_64": 10,
+                "X86": 10
               },
               "isExperimental": false,
               "minSdk": 23,
-              "description": "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 9"
+              "description": "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 10"
             }
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "removePushNotifications",
+          "title": "Remove push notifications",
+          "description": "Disables FCM push notifications and skips the notification permission prompt.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        }
+      ]
     },
     {
       "name": "Remove ads & restrictions",
