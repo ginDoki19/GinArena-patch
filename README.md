@@ -38,7 +38,7 @@
 The bundle summary below is refreshed automatically by the release workflow.
 
 <!-- PATCHES_START -->
-> **[v3.1.0-dev.3](https://github.com/ginDoki19/GinArena-patch/releases/tag/v3.1.0-dev.3)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;51 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-3.1.0-dev.3.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v3.1.0-dev.3/patches-3.1.0-dev.3.mpp)**
+> **[v3.1.0-dev.4](https://github.com/ginDoki19/GinArena-patch/releases/tag/v3.1.0-dev.4)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;51 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-3.1.0-dev.4.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v3.1.0-dev.4/patches-3.1.0-dev.4.mpp)**
 <details>
 <summary>📦 1DM&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
@@ -248,6 +248,23 @@ The bundle summary below is refreshed automatically by the release workflow.
 </details>
 
 <details>
+<summary>📦 PlayZ TV&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 2.6 |
+| :---: |
+| Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 10 |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Hide playback controls at stream open](#hide-playback-controls-at-stream-open-playz-tv) | Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available. |  |
+| [Remove ads & restrictions](#remove-ads--restrictions-playz-tv) | Removes ads, promo popups and push notifications, and keeps channels working after patching. | • Remove push notifications |
+
+</details>
+
+<details>
 <summary>📦 SK Tech TV&nbsp;&nbsp;•&nbsp;&nbsp;4 patches</summary>
 <br>
 
@@ -263,23 +280,6 @@ The bundle summary below is refreshed automatically by the release workflow.
 | [Improve Android TV playback controls](#improve-android-tv-playback-controls-sk-tech-tv) | Helps the Android TV remote reveal native playback controls and focus the seekbar when available. Live streams may not be seekable. |  |
 | [Pin favourite categories to the top](#pin-favourite-categories-to-the-top-sk-tech-tv) | Long-press categories to pin, reorder or unpin them. Your order is saved. |  |
 | [Remove ads & restrictions](#remove-ads--restrictions-sk-tech-tv) | Removes ads, tracking, and forced updates, and keeps channels working after patching. | • Remove push notifications<br>• Bypass update & force-update screen<br>• Bypass root & sniffer checks<br>• Strip native & telemetry bloat<br>• Disable WebActivity (potential ad surface)<br>• Show a marquee in the player<br>• Marquee wording |
-
-</details>
-
-<details>
-<summary>📦 PlayZ TV&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
-<br>
-
-**🎯 Supported versions:**
-
-| 2.6 |
-| :---: |
-| Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 10 |
-
-| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
-|----------|----------------|-----------|
-| [Hide playback controls at stream open](#hide-playback-controls-at-stream-open-playz-tv) | Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available. |  |
-| [Remove ads & restrictions](#remove-ads--restrictions-playz-tv) | Removes ads, promo popups and push notifications, and keeps channels working after patching. | • Remove push notifications |
 
 </details>
 

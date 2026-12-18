@@ -1,3 +1,9 @@
+## [3.1.0-dev.4](https://github.com/ginDoki19/GinArena-patch/compare/v3.1.0-dev.3...v3.1.0-dev.4) (2026-12-18)
+
+### ✨ New Features
+
+* **playz:** add Hide playback controls at stream open for 2.6 ([446c5ce](https://github.com/ginDoki19/GinArena-patch/commit/446c5cec639ec258113ce96e9da99b9e8902c390))
+
 ## [3.1.0-dev.3](https://github.com/ginDoki19/GinArena-patch/compare/v3.1.0-dev.2...v3.1.0-dev.3) (2026-12-18)
 
 ### 🚀 Updated App Support
