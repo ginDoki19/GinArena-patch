@@ -142,7 +142,7 @@ internal object PlayZTelegramDialogFingerprint : Fingerprint(
  *
  * Anchored on the two payload keys it reads out of `RemoteMessage.getData()` (`title`/`body`)
  * and the management call that posts the result. The parameter type is deliberately not fixed:
- * the library's `RemoteMessage` lives in an obfuscated package (`Lub/n;` in 2.5) that moves
+ * the library's `RemoteMessage` lives in an obfuscated package (`Lub/n;` in the old build) that moves
  * whenever Firebase is upgraded, and the keys do not. Exactly one method in the APK carries all
  * four filters, which is the FirebaseMessagingService override, so this cannot drift onto a
  * different handler.

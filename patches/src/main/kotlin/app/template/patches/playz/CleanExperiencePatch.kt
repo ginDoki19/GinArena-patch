@@ -416,7 +416,7 @@ internal val playzPushAndManifestPatch = resourcePatch {
                 ),
             )
 
-            // 2.6: the Firebase components STAY. In 2.5 the startup code that asks for the
+            // 2.6: the Firebase components STAY. In the previous release the startup code that asks for the
             // messaging instance lived in Java and this patch neutralised it in the same pass;
             // 2.6 moved that code into `libmvprotect.so` (SplashActivity/ProApplication are
             // native now), so stripping the Messaging components can leave the native splash
@@ -602,7 +602,7 @@ val playzRemoveAdsAndPopupsPatch = bytecodePatch(
         }
 
         // 1. Config sanitisation — redesigned for 2.6 (MVProtect nativisation).
-        //    Stock 2.5 ran the app.txt parser in Java (`ed.f.v`) and this patch edited that body
+        //    Stock builds used to run the app.txt parser in Java (`ed.f.v`) and this patch edited that body
         //    in place: zero the two ProApplication J/K writes, write the disabled prefs at entry,
         //    and force the disabled values onto the freshly built yc.a before the return.
         //    In 2.6 the whole parser moved into `libmvprotect.so` — `ed.f.v` is a native
@@ -910,7 +910,7 @@ val playzRemoveAdsAndPopupsPatch = bytecodePatch(
                     smaliBody = "return-void",
                 )
 
-                // The Android 13+ prompt edit from 2.5 is gone: in 2.6 `SplashActivity.onCreate`
+                // The Android 13+ prompt edit from older builds is gone: in 2.6 `SplashActivity.onCreate`
                 // is native (`libmvprotect.so`) and has no bytecode to branch around. The
                 // manifest half above already removes `POST_NOTIFICATIONS`, and requesting a
                 // permission that is not declared in the manifest is auto-denied by the system

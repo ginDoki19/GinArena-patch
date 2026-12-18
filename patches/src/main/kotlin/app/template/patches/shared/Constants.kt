@@ -22,7 +22,7 @@ object Constants {
     /** SHA-256 of the official signing certificate used by CricZ TV 7.3 (10). */
     private const val CRICZ_SIGNER_SHA256 = "9ff349c0c047abd68e169980484b43926b6ff2d251a430fe44e3ae3e2930e1d2"
 
-    /** SHA-256 of the official signing certificate used by PlayZ TV (unchanged across 2.3.1 and 2.5). */
+    /** SHA-256 of the official signing certificate used by PlayZ TV (unchanged across builds). */
     private const val PLAYZ_TV_SIGNER_SHA256 = "05ecca660d7656ce2c65a878c9e49a169558c2a44976f26c369393eccf9dc44b"
 
     /** SHA-256 of the official signing certificate used by MX Player (com.mxtech.videoplayer.ad). */
@@ -118,29 +118,10 @@ object Constants {
         formFactor = null
     )
 
-    val COMPATIBILITY_PLAYZ_TV = Compatibility(
-        name = "PlayZ TV",
-        packageName = "com.playz.tv",
-        apkFileType = ApkFileType.APK,
-        appIconColor = 0x00A6A6,
-        signatures = setOf(PLAYZ_TV_SIGNER_SHA256),
-        targets = listOf(
-            AppTarget(
-                version = "2.5",
-                versionCode = 9,
-                minSdk = 23,
-                description = "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 9"
-            )
-        ),
-        formFactor = null
-    )
-
     /**
-     * PlayZ TV 2.6 (build 10). Kept separate from [COMPATIBILITY_PLAYZ_TV] while the stage-1
-     * port is in flight: only the ads/clean-experience patch has been retargeted, and the
-     * remaining PlayZ patches still carry 2.5-only anchors that would abort a run if the
-     * shared compatibility matched 2.6. The 2.5 entry above therefore keeps serving them
-     * until they are ported.
+     * PlayZ TV 2.6 (build 10) — the only supported PlayZ target. This pre-release ships a
+     * single PlayZ patch (`Remove ads & restrictions`); the older PlayZ-only patches were
+     * removed from dev along with their compatibility entry.
      */
     val COMPATIBILITY_PLAYZ_TV_26 = Compatibility(
         name = "PlayZ TV",

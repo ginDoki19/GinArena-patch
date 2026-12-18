@@ -17,11 +17,10 @@
 | **Remove ads & restrictions** | **default on** — the one to use | applied to the real APK; injected helpers read back out of `classes2.dex`; native sites byte-diffed per ABI; `tools/audit_poison.py` GATE PASS (exit 0, calibration 4/4); **device runs on arm64-v8a + armeabi-v7a** |
 | Remove push notifications (option on the same card) | default on | manifest permissions stripped when on; `PushService.c/d` return-void in the dex half — read back from the output APK |
 
-Version support: **2.6 (build 10) only.** The earlier plan for simultaneous 2.5 (build 9)
-support was dropped by decision — this round ships 2.6, nothing else. The legacy PlayZ patches
-that still carry 2.5 anchors (`ClearSearchOnNavigation`, `HidePlaybackControls`, `PinCategories`,
-and the tvremote hook that depends on them) stay bound to `COMPATIBILITY_PLAYZ_TV` (2.5 / 9) and
-simply skip on a 2.6 APK; `Remove ads & restrictions` binds `COMPATIBILITY_PLAYZ_TV_26`.
+Version support: **2.6 (build 10) only.** This pre-release ships exactly one PlayZ patch —
+`Remove ads & restrictions`. The older PlayZ-only patches (`ClearSearchOnNavigation`,
+`HidePlaybackControls`, `PinCategories`, and the tvremote hook that depended on them) were
+removed from dev together with their compatibility entry; nothing else targets PlayZ.
 
 ---
 
@@ -45,19 +44,19 @@ failures (see the crash-handler belt in §2.2).
 
 ### 1.2 The splash and config entry moved into native
 
-In 2.5, `SplashActivity.onCreate` and the `ed.f.v` JSON config parser were Java bytecode and
+Before 2.6, `SplashActivity.onCreate` and the `ed.f.v` JSON config parser were Java bytecode and
 could be fingerprinted and edited directly. In 2.6 both live in `libmvprotect.so`
 (`SplashActivity`/`ProApplication` are "native now"), so:
 
 * there is no `SplashActivity.onCreate` bytecode to branch around — the Android 13+
-  `POST_NOTIFICATIONS` prompt edit from 2.5 is simply gone (the manifest half removes the
+  `POST_NOTIFICATIONS` prompt edit from older builds is simply gone (the manifest half removes the
   permission, the system auto-denies the undeclared request, no dialog appears);
 * `ed.f.v` cannot be fingerprinted at all — the scrub has to hook the two remaining Java
   config-response handlers instead (§2.1).
 
 ### 1.3 Firebase stays in the manifest
 
-2.5's patch stripped the Messaging components in the same pass as the Java startup code.
+The old patch stripped the Messaging components in the same pass as the Java startup code.
 2.6's startup waits on a Firebase task from *native* code — cutting the components leaves the
 native splash waiting forever (a blank hang, seen on device). So the manifest patch removes
 only `POST_NOTIFICATIONS` and `c2dm.permission.RECEIVE` (both gated by the push option);
@@ -66,7 +65,7 @@ only `POST_NOTIFICATIONS` and `c2dm.permission.RECEIVE` (both gated by the push 
 
 ### 1.4 Everything is re-obfuscated
 
-Anchors from 2.5 do not carry over. All ten fingerprints in `Fingerprints.kt` were re-resolved
+Old anchors do not carry over. All ten fingerprints in `Fingerprints.kt` were re-resolved
 against the 2.6 `classes.dex` by string xref + prototype, not by remembered name:
 
 | fingerprint | resolves to (2.6) | role |
@@ -158,15 +157,15 @@ arm64 site work must scan for **both** die-block entry points with a parser that
 
 ## 3. Version gates touched
 
-* `shared/Constants.kt` — adds `COMPATIBILITY_PLAYZ_TV_26` (2.6 / versionCode 10, minSdk 23,
-  `PLAYZ_TV_SIGNER_SHA256`). `COMPATIBILITY_PLAYZ_TV` (2.5 / 9) is untouched and keeps serving
-  the legacy 2.5-bound patches.
+* `shared/Constants.kt` — `COMPATIBILITY_PLAYZ_TV_26` (2.6 / versionCode 10, minSdk 23,
+  `PLAYZ_TV_SIGNER_SHA256`) is the sole PlayZ compatibility; the older entry and the patches
+  that used it were removed from dev.
 * `patches-list.json` — the PlayZ "Remove ads & restrictions" entry now targets
   2.6 / build 10 on all four ABIs and carries the `removePushNotifications` option; the README
   table row is regenerated from it
   (`python3 .github/scripts/generate_patches_readme.py ginDoki19/GinArena-patch dev patches-list.json README.md`).
-* No other version gates: the patch either resolves its 2.6 fingerprints or aborts — there is
-  no 2.5 runtime path in this patch, by decision.
+* No other version gates: the patch either resolves its 2.6 fingerprints or aborts — no other
+  PlayZ version is targeted, by decision.
 
 ---
 
@@ -188,7 +187,7 @@ Re-applying the mpp to its own output is a byte-identical no-op (all four libs +
 ## 5. Rebuild and re-verify
 
 ```bash
-# build (stages OUT the legacy 2.5-only playz patches first — see tools/new_patch_playbook.sh)
+# build
 MPP_REPO=$PWD bash tools/build_mpp.sh --app playz
 # → releases/playz-v3.0.0-<YYMMDD>-<HHMM>.mpp
 

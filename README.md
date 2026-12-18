@@ -38,7 +38,7 @@
 The bundle summary below is refreshed automatically by the release workflow.
 
 <!-- PATCHES_START -->
-> **[v3.1.0-dev.2](https://github.com/ginDoki19/GinArena-patch/releases/tag/v3.1.0-dev.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;54 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-3.1.0-dev.2.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v3.1.0-dev.2/patches-3.1.0-dev.2.mpp)**
+> **[v3.1.0-dev.2](https://github.com/ginDoki19/GinArena-patch/releases/tag/v3.1.0-dev.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;50 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-3.1.0-dev.2.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v3.1.0-dev.2/patches-3.1.0-dev.2.mpp)**
 <details>
 <summary>📦 1DM&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
@@ -97,26 +97,6 @@ The bundle summary below is refreshed automatically by the release workflow.
 | [Immersive playback](#immersive-playback) | Keeps the notification and navigation bars hidden during playback — a tap only shows the playback controls — with a compact single-line scrolling (marquee) title. |  |
 | [Remove ads & bloat](#remove-ads--bloat) | Removes ads and online extras like Live TV, Tube, Shorts, and Games for a clean local player. |  |
 | [Remove bottom navigation bar](#remove-bottom-navigation-bar) | Removes the bottom navigation bar and moves Me to the top-right corner. |  |
-
-</details>
-
-<details>
-<summary>📦 PlayZ TV&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
-<br>
-
-**🎯 Supported versions:**
-
-| 2.5 |
-| :---: |
-| Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 9 |
-
-| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
-|----------|----------------|-----------|
-| [Clear search on navigation](#clear-search-on-navigation) | Closes search before navigating back and clears it when changing screens. |  |
-| [Hide playback controls at stream open](#hide-playback-controls-at-stream-open-playz-tv) | Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available. |  |
-| [Improve Android TV playback controls](#improve-android-tv-playback-controls-playz-tv) | Helps the Android TV remote reveal native playback controls and focus the seekbar when available. Live streams may not be seekable. |  |
-| [Pin favourite categories to the top](#pin-favourite-categories-to-the-top-playz-tv) | Long-press categories to pin, reorder or unpin them. Your order is saved. |  |
-| [Remove ads & restrictions](#remove-ads--restrictions-playz-tv) | Removes ads, promo popups and push notifications, and keeps channels working after patching. | • Remove push notifications |
 
 </details>
 
@@ -287,6 +267,22 @@ The bundle summary below is refreshed automatically by the release workflow.
 </details>
 
 <details>
+<summary>📦 PlayZ TV&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 2.6 |
+| :---: |
+| Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 10 |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Remove ads & restrictions](#remove-ads--restrictions-playz-tv) | Removes ads, promo popups and push notifications, and keeps channels working after patching. | • Remove push notifications |
+
+</details>
+
+<details>
 <summary>📦 Xodo PDF&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
 
@@ -320,7 +316,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 | **CRICFy TV** | `com.cricfytv.sports` | `7.5` (`55`) | Universal APK (phone + Android TV) |
 | **CricZ TV** | `com.pro.cricztv` | `7.4` (`11`) | Universal APK (phone + Android TV) |
 | **CrexiFy TV** | `com.crexify.tv` | `4.5` (`12`) | Universal APK (phone + Android TV) |
-| **PlayZ TV** | `com.playz.tv` | `2.5` (`9`) | Universal APK (phone + Android TV) |
+| **PlayZ TV** | `com.playz.tv` | `2.6` (`10`) | Universal APK (phone + Android TV) |
 | **SK Tech TV** | `com.live.sktechtv` | `2.8` (`18`) | Universal APK (phone + Android TV) |
 | **Playfy TV** | `com.playfy.tv` | `1.7` (`8`) | Universal APK (phone + Android TV) |
 | **LivXow** | `com.livxow.tv` | `2.5` (`7`) | Universal APK (phone + Android TV) |
@@ -354,7 +350,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 
 ### Hide playback controls at stream open
 
-*On by default* for **CRICFy TV, CricZ TV, CrexiFy TV, PlayZ TV, SK Tech TV, Playfy TV, and LivXow**. Keeps player controls hidden when a stream opens or switches between embedded and fullscreen; controls remain available via touch or remote.
+*On by default* for **CRICFy TV, CricZ TV, CrexiFy TV, SK Tech TV, Playfy TV, and LivXow**. Keeps player controls hidden when a stream opens or switches between embedded and fullscreen; controls remain available via touch or remote.
 
 <a id="improve-android-tv-playback-controls-cricfy-tv-android-tv"></a>
 <a id="improve-android-tv-playback-controls-cricfy-tv"></a>
@@ -373,7 +369,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 
 ### Improve Android TV playback controls
 
-*On by default* for **CRICFy TV 7.5, CricZ TV 7.4, PlayZ TV 2.5, CrexiFy TV 4.5, SK Tech TV 2.8, Playfy TV 1.7, and LivXow 2.5** (depends on **Hide playback controls at stream open**). Prefers the seekbar over play/pause on TV when controls open, restores player focus across transitions, and on CRICFy multi-source streams helps retain seekbar focus when source tabs auto-focus. Seeking depends on stream support; SK Tech still needs a real-device playback/remote check.
+*On by default* for **CRICFy TV 7.5, CricZ TV 7.4, CrexiFy TV 4.5, SK Tech TV 2.8, Playfy TV 1.7, and LivXow 2.5** (depends on **Hide playback controls at stream open**). Prefers the seekbar over play/pause on TV when controls open, restores player focus across transitions, and on CRICFy multi-source streams helps retain seekbar focus when source tabs auto-focus. Seeking depends on stream support; SK Tech still needs a real-device playback/remote check.
 
 <a id="pin-favourite-categories-to-the-top-crexify-tv-android-tv"></a>
 <a id="pin-favourite-categories-to-the-top-crexify-tv"></a>
@@ -421,7 +417,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 
 ### Remove ads & restrictions
 
-*On by default* for **PlayZ TV 2.5, CrexiFy TV 4.5, CricZ TV 7.4, SK Tech TV 2.8, Playfy TV 1.7, and LivXow 2.5** — offers ad, promo, notification and restriction controls:
+*On by default* for **PlayZ TV 2.6, CrexiFy TV 4.5, CricZ TV 7.4, SK Tech TV 2.8, Playfy TV 1.7, and LivXow 2.5** — offers ad, promo, notification and restriction controls:
 
 | Option | PlayZ TV | CrexiFy TV | CricZ TV | SK Tech TV | Playfy TV | LivXow | Notes |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|---|
@@ -578,13 +574,8 @@ a guarantee that all telemetry is disabled. Use a fresh stock APK when changing 
 </details>
 
 <details>
-<summary><b>📦 PlayZ TV</b> (<code>2.5</code>, build <code>9</code>) — Ad/popup removal, search navigation &amp; stock APK</summary>
+<summary><b>📦 PlayZ TV</b> (<code>2.6</code>, build <code>10</code>) — Ad/popup removal &amp; stock APK</summary>
 <br>
-
-<a id="clear-search-on-navigation"></a>
-#### Clear search on navigation
-
-*On by default.* Closes the expanded search bar before navigating back or switching screens, so a previous query does not remain on screen. Back dismisses the keyboard without clearing the query when the keyboard handles it; the next Back closes search and stays on the current list. The search cross remains available to clear text.
 
 #### Remove ads & restrictions
 
@@ -595,8 +586,8 @@ a guarantee that all telemetry is disabled. Use a fresh stock APK when changing 
 
 | Field | Value |
 |---|---|
-| Package & Version | `com.playz.tv` — **2.5** (build `9`, universal APK). Only `2.5` is supported; `2.3.1` was dropped. |
-| APK SHA-256 | `90b2ab6f58925384efa34518b18ad662e5d14fc3be708d913737f1f0acac3d4d` |
+| Package & Version | `com.playz.tv` — **2.6** (build `10`, universal APK). Only `2.6` is supported. |
+| APK SHA-256 | `42bcbc8d35d4590dcf2f355a333665b4787d25decba1591377bfef341b88c493` |
 | Signing Cert SHA-256 | `05ecca660d7656ce2c65a878c9e49a169558c2a44976f26c369393eccf9dc44b` |
 
 </details>

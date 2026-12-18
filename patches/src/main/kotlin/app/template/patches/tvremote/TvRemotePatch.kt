@@ -19,12 +19,10 @@ import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 import org.w3c.dom.Element
 import app.template.patches.shared.Constants.COMPATIBILITY_CRICZ_TV
-import app.template.patches.shared.Constants.COMPATIBILITY_PLAYZ_TV
 import app.template.patches.shared.Constants.COMPATIBILITY_CREXIFY_TV
 import app.template.patches.shared.Constants.COMPATIBILITY_SK_TECH_TV
 import app.template.patches.shared.Constants.COMPATIBILITY_LIVXOW
 import app.template.patches.cricz.hidePlaybackControlsPatch as criczHide
-import app.template.patches.playz.hidePlaybackControlsPatch as playzHide
 import app.template.patches.crexify.crexifyPlaybackControls as crexifyHide
 import app.template.patches.sktech.hidePlaybackControlsPatch as sktechHide
 import app.template.patches.livxow.hidePlaybackControlsPatch as livxowHide
@@ -40,13 +38,6 @@ private data class Spec(val pkg: String, val ver: String, val code: String,
 private val cricz = Spec("com.pro.cricztv","7.4","11", "Lcom/pro/cricztv/activities/PlayerActivity;", "z",
     listOf("Ljava/lang/String;","Ljava/lang/String;","Ljava/lang/String;","Ljava/lang/String;","Ljava/util/Map;"),389,
     "g","Lg4/p;","J", 0x7f0a0269,0x7f0a02b0,"share_app_btn",0x7f0a0155,0x7f0a014f,0x7f0a0150,0x7f0a0182)
-// 2.5 (9): re-verified against the released APK. The stream method was renamed B -> A (438 insns,
-// up from 441); every id moved again because the resource table grew - `player_view` 0x7f0a026b,
-// `share_app_btn` 0x7f0a02b6, `exo_progress` 0x7f0a0159, `exo_pause` 0x7f0a0153,
-// `exo_play` 0x7f0a0154, `fullscreen` 0x7f0a0186.
-private val playz = Spec("com.playz.tv","2.5","9", "Lcom/playz/tv/activities/PlayerActivity;", "A",
-    listOf("Ljava/lang/String;","Ljava/lang/String;","Ljava/lang/String;","Ljava/lang/String;","Ljava/util/Map;","Z"),438,
-    "h","Ll4/r;","I", 0x7f0a026b,0x7f0a02b6,"share_app_btn",0x7f0a0159,0x7f0a0153,0x7f0a0154,0x7f0a0186)
 private val crexify = Spec("com.crexify.tv","4.5","12", "Lcom/crexify/tv/activities/PlayerActivity;", "A",
     listOf("Ljava/lang/String;","Ljava/lang/String;","Ljava/lang/String;","Ljava/lang/String;","Ljava/util/Map;","Z"),441,
     "h","Lg62;","E", 0x7f0a0267,0x7f0a02b1,"share_app_btn",0x7f0a0153,0x7f0a014d,0x7f0a014e,0x7f0a0180)
@@ -287,22 +278,18 @@ private fun resourceGuard(s: Spec) = resourcePatch {
     }
 }
 private val criczRes = resourceGuard(cricz)
-private val playzRes = resourceGuard(playz)
 private val crexifyRes = resourceGuard(crexify)
 private val sktechRes = resourceGuard(sktech)
 private val livxowRes = resourceGuard(livxow)
 private val criczStart=Fingerprint(definingClass=cricz.activity,name=cricz.streamMethod,returnType="V",parameters=cricz.streamArgs)
-private val playzStart=Fingerprint(definingClass=playz.activity,name=playz.streamMethod,returnType="V",parameters=playz.streamArgs)
 private val sktechStart=Fingerprint(definingClass=sktech.activity,name=sktech.streamMethod,returnType="V",parameters=sktech.streamArgs)
 private val crexifyStart=Fingerprint(definingClass=crexify.activity,name=crexify.streamMethod,returnType="V",parameters=crexify.streamArgs)
 private val livxowStart=Fingerprint(definingClass=livxow.activity,name=livxow.streamMethod,returnType="V",parameters=livxow.streamArgs)
 private val criczToggle=Fingerprint(definingClass=cricz.activity,name="E",returnType="V",parameters=emptyList())
-private val playzToggle=Fingerprint(definingClass=playz.activity,name="H",returnType="V",parameters=emptyList())
 private val sktechToggle=Fingerprint(definingClass=sktech.activity,name="F",returnType="V",parameters=emptyList())
 private val crexifyToggle=Fingerprint(definingClass=crexify.activity,name="H",returnType="V",parameters=emptyList())
 private val livxowToggle=Fingerprint(definingClass=livxow.activity,name="E",returnType="V",parameters=emptyList())
 private val criczShow=Fingerprint(definingClass="Landroidx/media3/ui/PlayerView;",name="g",returnType="V",parameters=listOf("Z"))
-private val playzShow=Fingerprint(definingClass="Landroidx/media3/ui/PlayerView;",name="h",returnType="V",parameters=listOf("Z"))
 private val sktechShow=Fingerprint(definingClass="Landroidx/media3/ui/PlayerView;",name="g",returnType="V",parameters=listOf("Z"))
 private val crexifyShow=Fingerprint(definingClass="Landroidx/media3/ui/PlayerView;",name="h",returnType="V",parameters=listOf("Z"))
 private val livxowShow=Fingerprint(definingClass="Landroidx/media3/ui/PlayerView;",name="g",returnType="V",parameters=listOf("Z"))
@@ -375,10 +362,6 @@ private fun BytecodePatchContext.applyRemote(s: Spec, targets: () -> Triple<Fing
 @Suppress("unused") val criczTvRemote=bytecodePatch(name="Improve Android TV playback controls",description="Helps the Android TV remote reveal native playback controls and focus the seekbar when available. Live streams may not be seekable.",default=true) {
     compatibleWith(COMPATIBILITY_CRICZ_TV); dependsOn(criczRes,criczHide)
     execute { check(packageMetadata.packageName==cricz.pkg && packageMetadata.versionName==cricz.ver && packageMetadata.versionCode==cricz.code); applyRemote(cricz) { Triple(criczStart,criczShow,criczToggle) } }
-}
-@Suppress("unused") val playzTvRemote=bytecodePatch(name="Improve Android TV playback controls",description="Helps the Android TV remote reveal native playback controls and focus the seekbar when available. Live streams may not be seekable.",default=true) {
-    compatibleWith(COMPATIBILITY_PLAYZ_TV); dependsOn(playzRes,playzHide)
-    execute { check(packageMetadata.packageName==playz.pkg && packageMetadata.versionName==playz.ver && packageMetadata.versionCode==playz.code); applyRemote(playz) { Triple(playzStart,playzShow,playzToggle) } }
 }
 @Suppress("unused") val crexifyTvRemote=bytecodePatch(name="Improve Android TV playback controls",description="Helps the Android TV remote reveal native playback controls and focus the seekbar when available. Live streams may not be seekable.",default=true) {
     compatibleWith(COMPATIBILITY_CREXIFY_TV); dependsOn(crexifyRes,crexifyHide)
