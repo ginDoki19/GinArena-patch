@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-18T14:32:03",
-  "description": "## [3.1.0-dev.2](https://github.com/ginDoki19/GinArena-patch/compare/v3.1.0-dev.1...v3.1.0-dev.2) (2026-12-18)\n\n### ✨ New Features\n\n* **playz:** support PlayZ TV 2.6 (build 10) ([2049088](https://github.com/ginDoki19/GinArena-patch/commit/20490884e6940b68a76e4678b485b9ba7bb581a0))",
-  "download_url": "https://github.com/ginDoki19/GinArena-patch/releases/download/v3.1.0-dev.2/patches-3.1.0-dev.2.mpp",
+  "created_at": "2026-12-18T15:21:43",
+  "description": "## [3.1.0-dev.3](https://github.com/ginDoki19/GinArena-patch/compare/v3.1.0-dev.2...v3.1.0-dev.3) (2026-12-18)\n\n### 🚀 Updated App Support\n\n* **playz:** drop 2.5 — PlayZ is 2.6 with Remove ads & restrictions only ([d1d9aec](https://github.com/ginDoki19/GinArena-patch/commit/d1d9aec141b21652a18778a8752063c804319f9e))",
+  "download_url": "https://github.com/ginDoki19/GinArena-patch/releases/download/v3.1.0-dev.3/patches-3.1.0-dev.3.mpp",
   "signature_download_url": "",
-  "version": "3.1.0-dev.2"
+  "version": "3.1.0-dev.3"
 }

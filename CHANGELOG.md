@@ -1,3 +1,9 @@
+## [3.1.0-dev.3](https://github.com/ginDoki19/GinArena-patch/compare/v3.1.0-dev.2...v3.1.0-dev.3) (2026-12-18)
+
+### 🚀 Updated App Support
+
+* **playz:** drop 2.5 — PlayZ is 2.6 with Remove ads & restrictions only ([d1d9aec](https://github.com/ginDoki19/GinArena-patch/commit/d1d9aec141b21652a18778a8752063c804319f9e))
+
 ## [3.1.0-dev.2](https://github.com/ginDoki19/GinArena-patch/compare/v3.1.0-dev.1...v3.1.0-dev.2) (2026-12-18)
 
 ### ✨ New Features
