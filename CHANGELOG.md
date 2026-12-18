@@ -1,3 +1,9 @@
+## [3.1.0-dev.2](https://github.com/ginDoki19/GinArena-patch/compare/v3.1.0-dev.1...v3.1.0-dev.2) (2026-12-18)
+
+### ✨ New Features
+
+* **playz:** support PlayZ TV 2.6 (build 10) ([2049088](https://github.com/ginDoki19/GinArena-patch/commit/20490884e6940b68a76e4678b485b9ba7bb581a0))
+
 ## [3.1.0-dev.1](https://github.com/ginDoki19/GinArena-patch/compare/v3.0.0...v3.1.0-dev.1) (2026-12-17)
 
 ### ✨ New Features
