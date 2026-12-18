@@ -203,3 +203,33 @@ python3 tools/audit_poison.py out.apk          # must exit 0
 
 Device proof is not optional: the static gate has never been sufficient on its own — every
 arm64 failure in this round (exit-173 loop, crash-46) passed the gate and failed on hardware.
+
+---
+
+## 6. Second patch — Hide playback controls at stream open (2.6 port)
+
+The original version of this patch edited `PlayerActivity.H()V` directly. In 2.6 the whole
+PlayerActivity shell went native, so the 2.6 port splits the same feature across the two
+places that survived:
+
+* **Resource half** (`startupControllerPolicy`) — sets `app:auto_show=false` on the main
+  `androidx.media3.ui.PlayerView`. 2.6 is AndResGuard-obfuscated: `res/layout/activity_player.xml`
+  is a per-build name (`res/zQ.xml` in this build) and references decode as raw ids, so the
+  layout is located by content via `Res.findLayout` (id `player_view` = `0x7f0a026b`,
+  disambiguated by `controller_layout_id` = `layout/player_controller` = `0x7f0d00b4`).
+  Already-`false` is treated as the re-patch marker, not a refusal.
+* **Bytecode half** (`hidePlaybackControlsPatch`) — `PlayerActivity.H` is `native` (no dex
+  body), so the hide lands on its **only Java call site**: the fullscreen button case in
+  `nc/p.onClick` (`:pswitch_1ea`). After `invoke H()` it inserts
+  `iget-object v0, v5, PlayerActivity;->e0:PlayerView;` + `invoke-virtual {v0}, PlayerView;->b()V`.
+  Guards: `H` must be native, `PlayerView.b` must be the known 4-instruction shape
+  (`D:Ll4/q;` → `g()V` — `Ll4/r` was renamed to `Ll4/q` in 2.6), exactly one `H()` call, the call is
+  followed by a non-branch-targeted `return-void`, receiver not in `v0`.
+
+`PlayerView.b()` itself stayed Java, and `PlayerActivity.e0` kept its original name and type —
+those two facts are what make the call-site design possible.
+
+Verified on the built output (`playz-…-1612.mpp` → `out1612.apk`): `auto_show=false` in
+`res/zQ.xml`, the two-instruction insert present exactly once after `invoke H`, loader
+reports 2 patches / 1 option, signature OK, gate PASS. Runtime check still pending on
+device (arm64 + v7a per the standing rule).

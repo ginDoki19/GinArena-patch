@@ -38,7 +38,7 @@
 The bundle summary below is refreshed automatically by the release workflow.
 
 <!-- PATCHES_START -->
-> **[v3.1.0-dev.3](https://github.com/ginDoki19/GinArena-patch/releases/tag/v3.1.0-dev.3)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;50 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-3.1.0-dev.3.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v3.1.0-dev.3/patches-3.1.0-dev.3.mpp)**
+> **[v3.1.0-dev.3](https://github.com/ginDoki19/GinArena-patch/releases/tag/v3.1.0-dev.3)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;51 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-3.1.0-dev.3.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v3.1.0-dev.3/patches-3.1.0-dev.3.mpp)**
 <details>
 <summary>📦 1DM&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
@@ -267,7 +267,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 </details>
 
 <details>
-<summary>📦 PlayZ TV&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<summary>📦 PlayZ TV&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -278,6 +278,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
+| [Hide playback controls at stream open](#hide-playback-controls-at-stream-open-playz-tv) | Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available. |  |
 | [Remove ads & restrictions](#remove-ads--restrictions-playz-tv) | Removes ads, promo popups and push notifications, and keeps channels working after patching. | • Remove push notifications |
 
 </details>
@@ -350,7 +351,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 
 ### Hide playback controls at stream open
 
-*On by default* for **CRICFy TV, CricZ TV, CrexiFy TV, SK Tech TV, Playfy TV, and LivXow**. Keeps player controls hidden when a stream opens or switches between embedded and fullscreen; controls remain available via touch or remote.
+*On by default* for **CRICFy TV, CricZ TV, CrexiFy TV, SK Tech TV, Playfy TV, LivXow, and PlayZ TV**. Keeps player controls hidden when a stream opens or switches between embedded and fullscreen; controls remain available via touch or remote.
 
 <a id="improve-android-tv-playback-controls-cricfy-tv-android-tv"></a>
 <a id="improve-android-tv-playback-controls-cricfy-tv"></a>
