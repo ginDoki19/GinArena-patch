@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-19T01:49:28",
-  "description": "## [3.1.0-dev.6](https://github.com/ginDoki19/GinArena-patch/compare/v3.1.0-dev.5...v3.1.0-dev.6) (2026-12-19)\n\n### ✨ New Features\n\n* **playz:** add Pin favourite categories to the top for 2.6 ([24d8b33](https://github.com/ginDoki19/GinArena-patch/commit/24d8b33c2f7289ae3bbd86b86bb483b1b6dcfd94))",
-  "download_url": "https://github.com/ginDoki19/GinArena-patch/releases/download/v3.1.0-dev.6/patches-3.1.0-dev.6.mpp",
+  "created_at": "2026-12-19T02:59:58",
+  "description": "## [3.1.0-dev.7](https://github.com/ginDoki19/GinArena-patch/compare/v3.1.0-dev.6...v3.1.0-dev.7) (2026-12-19)\n\n### ✨ New Features\n\n* **playz:** add Clear search on navigation for 2.6 ([e310fd2](https://github.com/ginDoki19/GinArena-patch/commit/e310fd293e2d73bfccc8a02419a76244966fb3ee))",
+  "download_url": "https://github.com/ginDoki19/GinArena-patch/releases/download/v3.1.0-dev.7/patches-3.1.0-dev.7.mpp",
   "signature_download_url": "",
-  "version": "3.1.0-dev.6"
+  "version": "3.1.0-dev.7"
 }

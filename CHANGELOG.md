@@ -1,3 +1,9 @@
+## [3.1.0-dev.7](https://github.com/ginDoki19/GinArena-patch/compare/v3.1.0-dev.6...v3.1.0-dev.7) (2026-12-19)
+
+### ✨ New Features
+
+* **playz:** add Clear search on navigation for 2.6 ([e310fd2](https://github.com/ginDoki19/GinArena-patch/commit/e310fd293e2d73bfccc8a02419a76244966fb3ee))
+
 ## [3.1.0-dev.6](https://github.com/ginDoki19/GinArena-patch/compare/v3.1.0-dev.5...v3.1.0-dev.6) (2026-12-19)
 
 ### ✨ New Features
