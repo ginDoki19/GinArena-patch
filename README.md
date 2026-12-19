@@ -38,7 +38,7 @@
 The bundle summary below is refreshed automatically by the release workflow.
 
 <!-- PATCHES_START -->
-> **[v3.1.0-dev.5](https://github.com/ginDoki19/GinArena-patch/releases/tag/v3.1.0-dev.5)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;52 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-3.1.0-dev.5.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v3.1.0-dev.5/patches-3.1.0-dev.5.mpp)**
+> **[v3.1.0-dev.5](https://github.com/ginDoki19/GinArena-patch/releases/tag/v3.1.0-dev.5)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;53 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-3.1.0-dev.5.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v3.1.0-dev.5/patches-3.1.0-dev.5.mpp)**
 <details>
 <summary>📦 1DM&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
@@ -249,7 +249,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 </details>
 
 <details>
-<summary>📦 PlayZ TV&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<summary>📦 PlayZ TV&nbsp;&nbsp;•&nbsp;&nbsp;3 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -261,6 +261,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [Hide playback controls at stream open](#hide-playback-controls-at-stream-open-playz-tv) | Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available. |  |
+| [Pin favourite categories to the top](#pin-favourite-categories-to-the-top-playz-tv) | Long-press categories to pin, reorder or unpin them. Your order is saved. |  |
 | [Remove ads & restrictions](#remove-ads--restrictions-playz-tv) | Removes ads, promo popups and push notifications, and keeps channels working after patching. | • Remove push notifications |
 
 </details>

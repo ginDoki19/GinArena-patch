@@ -229,7 +229,36 @@ places that survived:
 `PlayerView.b()` itself stayed Java, and `PlayerActivity.e0` kept its original name and type —
 those two facts are what make the call-site design possible.
 
-Verified on the built output (`playz-…-1612.mpp` → `out1612.apk`): `auto_show=false` in
-`res/zQ.xml`, the two-instruction insert present exactly once after `invoke H`, loader
-reports 2 patches / 1 option, signature OK, gate PASS. Runtime check still pending on
-device (arm64 + v7a per the standing rule).
+Verified on the built output (`playz-…-1624.mpp`): `auto_show=false` in `res/zQ.xml`, the
+two-instruction insert present exactly once after `invoke H`, loader reports 2 patches /
+1 option, signature OK, gate PASS. **Device-verified after dev.4**: controls hidden on
+stream open, re-hidden on fullscreen toggle, no crash on the toggle path, controls still
+reachable on demand.
+
+---
+
+## 7. Third patch — Pin favourite categories to the top (2.6 port)
+
+Same five hooks as the original, with one redesign: `ProApplication.onCreate` is native in
+2.6, so the once-per-process init no longer has a dex body to edit. The patch now **adds** a
+`protected attachBaseContext(Context)` override to `ProApplication` (adding new Java methods is
+unaffected by nativization): `super.attachBaseContext` first (ContextWrapper installs the base
+Context), then `Pins.init(base)` + `Pins.useProfile(2)`. The method's presence doubles as the
+re-patch no-op marker.
+
+Hooks 2–5 are unchanged from the original design and were re-verified against the 2.6
+disassembly:
+
+| # | Anchor | 2.6 state |
+|---|---|---|
+| 1 | `ProApplication` entry | `onCreate` **native** → added `attachBaseContext` (verified: super → init → useProfile(2) → return) |
+| 2 | `oc/b.<init>(Context,String,String)` | Java; super `<init>` at index 0 → `seeAdapter(this)` inserted after it (via `addInstructionsAfterSuperInit`, the Uninitialized-This guard) |
+| 3 | `oc/b.h(List)` | Java; `.registers 3`; `onSubmitList` at index 0, result replaces `p1` (no frame widening) |
+| 4+5 | `oc/d.e(t4.w0,I)` | Java; `.registers 10`; category branch = `check-cast p2, Lyc/b;`@433 then `check-cast p1, Loc/c;`@453; title `setText` receiver `v0` ≤ 15; `bindRow(p1,p2)` after both casts, `decorate(view)` after the setText |
+
+Extension: `extensions/playfy.mpe` (the shared `Pins` module) is bundled into the mpp from the
+build's `--resources` dir; the PlayZ profile inside it (`"xr","a","a","d","u","v","g"`) is
+unchanged. Verified on `playz-…-1652.mpp` → `out1652.apk`: loader 3 patches / 1 option, all
+five hooks present in the output dex, `auto_show=false` retained, signature OK, gate PASS.
+Device check pending (pin/unpin/reorder + relaunch persistence, plus no crash at cold start
+from the new `attachBaseContext`).
