@@ -704,6 +704,8 @@ The new player controls target the phone player; the separate TV player is uncha
 | Complete premium scan effect checks | **on** | Resolves diamond-effect checks such as Remove Handwriting; the image-processing/export pipeline is not rewritten |
 | Turn AI features off / Skip the ad pre-check / Report the stock signature | **off** | Optional troubleshooting & analytics tweaks |
 
+<a id="google-sign-in-through-microg-re"></a>
+
 #### Google sign-in via MicroG RE
 
 *Off by default* — enable only when using MicroG RE (leave off with real Play Services). Keeps all 5 sub-options on: spoofs original package/cert to MicroG, routes calls/notifications through MicroG, reports Play Services available, and adds Android 11+ visibility.
@@ -714,6 +716,17 @@ The new player controls target the phone player; the separate TV player is uncha
 | Stock Download | [APKMirror — WPS Office 26.11.2](https://www.apkmirror.com/apk/wps-software-pte-ltd/wps-office-pdf/wps-office-pdf-word-sheet-26-11-2-release/) (choose the standalone APK, build `1653`, arm64-v8a) |
 | Stock APK SHA-256 (audited input) | `718177c1ddd78e38346e0266af50f21083d4b9038eb2cd17eb4963946fb107db` |
 | Signing Cert SHA-256 | `643990878d3ca83952a5be5f3e58d9f8bb6cdc57bf0f228700212071c68db3d7` |
+
+#### Reduce WPS ad and promo clutter
+
+*On by default.* Blocks in-app ads and hides upgrade/promo surfaces in WPS Office 26.11.2. Sign-in and premium access are separate patches and are not affected.
+
+| Option | Default | Effect |
+|---|:---:|---|
+| Block ads | **on** | Stops in-app ad slots |
+| Hide storage and export prompts | **on** | Removes upgrade prompts on storage/export flows |
+| Hide Me-tab campaigns | **on** | Hides promo campaigns on the Me tab |
+| Hide Pro+ promotions | **on** | Hides Pro+ upsell surfaces |
 
 </details>
 
