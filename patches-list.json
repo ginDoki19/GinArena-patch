@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "3.1.0-dev.7",
+  "version": "3.1.0-dev.8",
   "patches": [
     {
       "name": "AdBlocker turbo & userscript bundle",
@@ -647,6 +647,40 @@
     },
     {
       "name": "Hide playback controls at stream open",
+      "description": "Keeps playback controls hidden when a stream opens or switches between embedded and fullscreen. The controls remain available.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.pro.cricpk",
+          "name": "CricPK TV",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#08C7D6",
+          "signatures": [
+            "9ff349c0c047abd68e169980484b43926b6ff2d251a430fe44e3ae3e2930e1d2"
+          ],
+          "formFactor": null,
+          "targets": [
+            {
+              "version": "2.5",
+              "versionCodes": {
+                "ARM64_V8A": 8,
+                "ARMEABI_V7A": 8,
+                "X86_64": 8,
+                "X86": 8
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 8"
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide playback controls at stream open",
       "description": "Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available.",
       "default": true,
       "category": null,
@@ -809,40 +843,6 @@
               "isExperimental": false,
               "minSdk": 23,
               "description": "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 18"
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Hide playback controls at stream open",
-      "description": "Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available.",
-      "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "com.pro.cricpk",
-          "name": "CricPK TV",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#08C7D6",
-          "signatures": [
-            "9ff349c0c047abd68e169980484b43926b6ff2d251a430fe44e3ae3e2930e1d2"
-          ],
-          "formFactor": null,
-          "targets": [
-            {
-              "version": "2.5",
-              "versionCodes": {
-                "ARM64_V8A": 8,
-                "ARMEABI_V7A": 8,
-                "X86_64": 8,
-                "X86": 8
-              },
-              "isExperimental": false,
-              "minSdk": 23,
-              "description": "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 8"
             }
           ]
         }
@@ -1669,6 +1669,86 @@
     },
     {
       "name": "Remove ads & restrictions",
+      "description": "Suppresses in-app banners/startup promos and playback-launched external ads, removes the automatic Telegram join prompt, and provides push, update, environment and native/telemetry controls.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.pro.cricpk",
+          "name": "CricPK TV",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#08C7D6",
+          "signatures": [
+            "9ff349c0c047abd68e169980484b43926b6ff2d251a430fe44e3ae3e2930e1d2"
+          ],
+          "formFactor": null,
+          "targets": [
+            {
+              "version": "2.5",
+              "versionCodes": {
+                "ARM64_V8A": 8,
+                "ARMEABI_V7A": 8,
+                "X86_64": 8,
+                "X86": 8
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 8"
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "hidePromoMarquee",
+          "title": "Hide promo announcement bar",
+          "description": "Hides CricPK's scrolling notice bar on the Events and Player screens.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "removePushNotifications",
+          "title": "Remove push notifications",
+          "description": "Disables CricPK push delivery and skips Android notification permission prompts.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "bypassUpdateGate",
+          "title": "Bypass update & force-update screen",
+          "description": "Skips configured update lockouts on Splash startup and Player exit.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "bypassEnvironmentChecks",
+          "title": "Bypass root & sniffer checks",
+          "description": "Bypasses root, capture-app, proxy-certificate and startup tamper lockouts. Enable only if CricPK blocks this device.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "stripNativeAndTelemetryBloat",
+          "title": "Strip native & telemetry bloat",
+          "description": "Removes selected telemetry components and unused native libraries; Firebase Remote Config and core startup providers are retained.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Remove ads & restrictions",
       "description": "Reduces ads and promo popups and offers optional restriction and debloat controls.",
       "default": true,
       "category": null,
@@ -2036,86 +2116,6 @@
           "required": false,
           "type": "kotlin.String",
           "default": "Patched with Morphe",
-          "values": null
-        }
-      ]
-    },
-    {
-      "name": "Remove ads & restrictions",
-      "description": "Suppresses in-app banners/startup promos and playback-launched external ads, removes the automatic Telegram join prompt, and provides push, update, environment and native/telemetry controls.",
-      "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "com.pro.cricpk",
-          "name": "CricPK TV",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#08C7D6",
-          "signatures": [
-            "9ff349c0c047abd68e169980484b43926b6ff2d251a430fe44e3ae3e2930e1d2"
-          ],
-          "formFactor": null,
-          "targets": [
-            {
-              "version": "2.5",
-              "versionCodes": {
-                "ARM64_V8A": 8,
-                "ARMEABI_V7A": 8,
-                "X86_64": 8,
-                "X86": 8
-              },
-              "isExperimental": false,
-              "minSdk": 23,
-              "description": "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 8"
-            }
-          ]
-        }
-      ],
-      "options": [
-        {
-          "key": "hidePromoMarquee",
-          "title": "Hide promo announcement bar",
-          "description": "Hides CricPK's scrolling notice bar on the Events and Player screens.",
-          "required": false,
-          "type": "kotlin.Boolean",
-          "default": true,
-          "values": null
-        },
-        {
-          "key": "removePushNotifications",
-          "title": "Remove push notifications",
-          "description": "Disables CricPK push delivery and skips Android notification permission prompts.",
-          "required": false,
-          "type": "kotlin.Boolean",
-          "default": true,
-          "values": null
-        },
-        {
-          "key": "bypassUpdateGate",
-          "title": "Bypass update & force-update screen",
-          "description": "Skips configured update lockouts on Splash startup and Player exit.",
-          "required": false,
-          "type": "kotlin.Boolean",
-          "default": true,
-          "values": null
-        },
-        {
-          "key": "bypassEnvironmentChecks",
-          "title": "Bypass root & sniffer checks",
-          "description": "Bypasses root, capture-app, proxy-certificate and startup tamper lockouts. Enable only if CricPK blocks this device.",
-          "required": false,
-          "type": "kotlin.Boolean",
-          "default": false,
-          "values": null
-        },
-        {
-          "key": "stripNativeAndTelemetryBloat",
-          "title": "Strip native & telemetry bloat",
-          "description": "Removes selected telemetry components and unused native libraries; Firebase Remote Config and core startup providers are retained.",
-          "required": false,
-          "type": "kotlin.Boolean",
-          "default": false,
           "values": null
         }
       ]

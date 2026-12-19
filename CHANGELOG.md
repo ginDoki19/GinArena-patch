@@ -1,3 +1,9 @@
+## [3.1.0-dev.8](https://github.com/ginDoki19/GinArena-patch/compare/v3.1.0-dev.7...v3.1.0-dev.8) (2026-12-19)
+
+### ✨ New Features
+
+* **cricpk:** support CricPK TV 2.5 build 8 ([d8f7691](https://github.com/ginDoki19/GinArena-patch/commit/d8f76917c2f91e8a641de8344fbfdf349cda79a5))
+
 ## [3.1.0-dev.7](https://github.com/ginDoki19/GinArena-patch/compare/v3.1.0-dev.6...v3.1.0-dev.7) (2026-12-19)
 
 ### ✨ New Features
