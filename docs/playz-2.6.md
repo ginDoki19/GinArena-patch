@@ -262,3 +262,28 @@ unchanged. Verified on `playz-…-1652.mpp` → `out1652.apk`: loader 3 patches 
 five hooks present in the output dex, `auto_show=false` retained, signature OK, gate PASS.
 Device check pending (pin/unpin/reorder + relaunch persistence, plus no crash at cold start
 from the new `attachBaseContext`).
+
+## 8. Fourth patch — Clear search on navigation (2.6 port)
+
+Ported from the original implementation that shipped with the earlier PlayZ line; every
+anchor was re-verified against the 2.6 disassembly and turned out to be **byte-identical**
+(the only earlier confusion was path-guessing: `Luc/f;` lives at `uc/f.smali`).
+
+| # | Anchor | 2.6 state |
+|---|---|---|
+| 1 | `k1/a0.a()V` back dispatch | packed-switch over activities; the `MainActivity` case (`:pswitch_78`) holds the **single** `invoke-virtual {v0}, MainActivity;->w()V` (registerC == 0) → replaced with `ginIssue81Back(MainActivity)` |
+| 2 | `uc/f.R()Z` category back | `invoke-virtual {v0}, Luc/i;->R()Z` @idx, `move-result v0` @+1, `const/4` @+2, `if-nez` @+3 → `ginIssue81Category(Luc/f;Z)` inserted at +2 |
+| 3 | `vc/c.b(I)V` navigation | `Lk1/a;-><init>(Lk1/h0;)V` (exactly 1) followed by `const/4` → `ginIssue81Nav(Lvc/c;)` inserted after the ctor |
+| 4 | fields/methods | `MainActivity.f0:SearchView`, `MainActivity.e0:MenuItem`, `ProApplication.v:Lh/i`, `uc/f.u0:ProApplication`, `vc/c.c:Lh/i`, `SearchView.p(CharSequence)`, `MainActivity.w()` (native, caller-side only) — all unchanged |
+
+Four static helpers are added to `MainActivity`: `ginIssue81Clear(h/i)` (clear query +
+collapse action view), `ginIssue81Back` (keyboard-aware Back: hide IME first, then close
+search, else navigate), `ginIssue81Category`, `ginIssue81Nav`. The `ginIssue81*` marker set
+doubles as the re-patch no-op guard. `w()` is native in 2.6, but only the *call site* is
+replaced, so nativization does not matter.
+
+Verified on `playz-…-261219-0222.mpp` → `fix.apk`: loader 4 patches / 1 option, all three
+hook sites + 4 helpers present in the output dex, pin/hide hooks intact, invokecheck
+175,485 invokes / 0 mismatches, poison gate PASS, v2 signature verified (baseline parity
+with the device-tested pin build). Device check pending (Back semantics: keyboard first,
+then close; query cleared on screen change; search cross still works).
