@@ -1,3 +1,9 @@
+## [3.1.0-dev.6](https://github.com/ginDoki19/GinArena-patch/compare/v3.1.0-dev.5...v3.1.0-dev.6) (2026-12-19)
+
+### ✨ New Features
+
+* **playz:** add Pin favourite categories to the top for 2.6 ([24d8b33](https://github.com/ginDoki19/GinArena-patch/commit/24d8b33c2f7289ae3bbd86b86bb483b1b6dcfd94))
+
 ## [3.1.0-dev.5](https://github.com/ginDoki19/GinArena-patch/compare/v3.1.0-dev.4...v3.1.0-dev.5) (2026-12-19)
 
 ### 🐛 Bug Fixes

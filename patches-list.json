@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "3.1.0-dev.5",
+  "version": "3.1.0-dev.6",
   "patches": [
     {
       "name": "AdBlocker turbo & userscript bundle",
@@ -1228,40 +1228,6 @@
       "category": null,
       "compatiblePackages": [
         {
-          "packageName": "com.live.sktechtv",
-          "name": "SK Tech TV",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#08C7D6",
-          "signatures": [
-            "9ff349c0c047abd68e169980484b43926b6ff2d251a430fe44e3ae3e2930e1d2"
-          ],
-          "formFactor": null,
-          "targets": [
-            {
-              "version": "2.8",
-              "versionCodes": {
-                "ARM64_V8A": 18,
-                "ARMEABI_V7A": 18,
-                "X86_64": 18,
-                "X86": 18
-              },
-              "isExperimental": false,
-              "minSdk": 23,
-              "description": "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 18"
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Pin favourite categories to the top",
-      "description": "Long-press categories to pin, reorder or unpin them. Your order is saved.",
-      "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
           "packageName": "com.playz.tv",
           "name": "PlayZ TV",
           "description": null,
@@ -1283,6 +1249,40 @@
               "isExperimental": false,
               "minSdk": 23,
               "description": "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 10"
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Pin favourite categories to the top",
+      "description": "Long-press categories to pin, reorder or unpin them. Your order is saved.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.live.sktechtv",
+          "name": "SK Tech TV",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#08C7D6",
+          "signatures": [
+            "9ff349c0c047abd68e169980484b43926b6ff2d251a430fe44e3ae3e2930e1d2"
+          ],
+          "formFactor": null,
+          "targets": [
+            {
+              "version": "2.8",
+              "versionCodes": {
+                "ARM64_V8A": 18,
+                "ARMEABI_V7A": 18,
+                "X86_64": 18,
+                "X86": 18
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 18"
             }
           ]
         }
