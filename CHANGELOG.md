@@ -1,3 +1,9 @@
+## [3.1.0-dev.5](https://github.com/ginDoki19/GinArena-patch/compare/v3.1.0-dev.4...v3.1.0-dev.5) (2026-12-19)
+
+### 🐛 Bug Fixes
+
+* **wps:** clarify WPS patch cards and options ([55eb551](https://github.com/ginDoki19/GinArena-patch/commit/55eb551f549b6d7bbefb2558261b56248b3a8500))
+
 ## [3.1.0-dev.4](https://github.com/ginDoki19/GinArena-patch/compare/v3.1.0-dev.3...v3.1.0-dev.4) (2026-12-18)
 
 ### ✨ New Features

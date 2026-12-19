@@ -38,7 +38,7 @@
 The bundle summary below is refreshed automatically by the release workflow.
 
 <!-- PATCHES_START -->
-> **[v3.1.0-dev.4](https://github.com/ginDoki19/GinArena-patch/releases/tag/v3.1.0-dev.4)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;51 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-3.1.0-dev.4.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v3.1.0-dev.4/patches-3.1.0-dev.4.mpp)**
+> **[v3.1.0-dev.5](https://github.com/ginDoki19/GinArena-patch/releases/tag/v3.1.0-dev.5)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;52 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-3.1.0-dev.5.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v3.1.0-dev.5/patches-3.1.0-dev.5.mpp)**
 <details>
 <summary>📦 1DM&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
@@ -155,7 +155,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 </details>
 
 <details>
-<summary>📦 WPS Office&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<summary>📦 WPS Office&nbsp;&nbsp;•&nbsp;&nbsp;3 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -166,8 +166,9 @@ The bundle summary below is refreshed automatically by the release workflow.
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Google sign-in via MicroG RE](#google-sign-in-via-microg-re) | Enables Google sign-in on re-signed WPS using MicroG RE. A Google account is required. | • Sign in as the original app<br>• Send Google calls to MicroG<br>• Report Play services as available<br>• Route notifications through MicroG<br>• Let the app find Google and MicroG |
-| [Unlock premium features](#unlock-premium-features) | Unlocks selected local premium tools. Sign in first; options let you choose which tools to enable. | • Unlock premium tools (main switch)<br>• Show a Pro account<br>• Open Pro menus<br>• Pass ownership checks<br>• Remove ads<br>• Hide the "already a member" popup<br>• Hide the upgrade banner on tool pages<br>• Complete scan editor membership checks<br>• Complete premium scan effect checks<br>• Turn AI features off<br>• Skip the ad pre-check<br>• Report the stock signature |
+| [Google sign-in through MicroG RE](#google-sign-in-through-microg-re) | Enables Google sign-in in WPS through MicroG RE. A Google account is required. | • Use WPS identity for sign-in<br>• Route Google services through MicroG<br>• Enable Google services availability<br>• Route notifications through MicroG<br>• Allow WPS to find MicroG |
+| [Reduce WPS ad and promo clutter](#reduce-wps-ad-and-promo-clutter) | Optional controls to block ads and hide upgrade promotions in WPS Office 26.11.2. Sign-in and premium access remain separate. | • Block ads<br>• Hide storage and export prompts<br>• Hide Me-tab campaigns<br>• Hide Pro+ promotions |
+| [Unlock premium features](#unlock-premium-features) | Unlocks selected premium tools and hides related upgrade prompts. Sign in to WPS first. | • Unlock premium tools<br>• Show a Pro account<br>• Open Pro menus<br>• Pass ownership checks<br>• Remove ads<br>• Hide membership popup<br>• Hide tool-page upgrade banner<br>• Unlock scan editor tools<br>• Unlock premium scan effects<br>• Limit AI premium access<br>• Skip the ad check<br>• Use stock identity for analytics |
 
 </details>
 

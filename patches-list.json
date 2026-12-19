@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "3.1.0-dev.4",
+  "version": "3.1.0-dev.5",
   "patches": [
     {
       "name": "AdBlocker turbo & userscript bundle",
@@ -464,8 +464,8 @@
       "options": []
     },
     {
-      "name": "Google sign-in via MicroG RE",
-      "description": "Enables Google sign-in on re-signed WPS using MicroG RE. A Google account is required.",
+      "name": "Google sign-in through MicroG RE",
+      "description": "Enables Google sign-in in WPS through MicroG RE. A Google account is required.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -498,8 +498,8 @@
       "options": [
         {
           "key": "spoofOriginalIdentity",
-          "title": "Sign in as the original app",
-          "description": "Tells MicroG the app's original name and signature, which is what makes Google accept the sign-in.",
+          "title": "Use WPS identity for sign-in",
+          "description": "Lets Google recognize WPS during sign-in through MicroG RE.",
           "required": false,
           "type": "kotlin.Boolean",
           "default": true,
@@ -507,8 +507,8 @@
         },
         {
           "key": "routeGoogleServices",
-          "title": "Send Google calls to MicroG",
-          "description": "Points WPS's Play services calls at MicroG instead of Google.",
+          "title": "Route Google services through MicroG",
+          "description": "Sends WPS Google service requests through MicroG RE.",
           "required": false,
           "type": "kotlin.Boolean",
           "default": true,
@@ -516,8 +516,8 @@
         },
         {
           "key": "forceGmsAvailability",
-          "title": "Report Play services as available",
-          "description": "MicroG fails Google's signature check, so this answers the availability check with yes.",
+          "title": "Enable Google services availability",
+          "description": "Lets WPS treat MicroG RE as available Google services.",
           "required": false,
           "type": "kotlin.Boolean",
           "default": true,
@@ -526,7 +526,7 @@
         {
           "key": "routePush",
           "title": "Route notifications through MicroG",
-          "description": "Sends push notifications through MicroG so they keep arriving.",
+          "description": "Sends WPS push notifications through MicroG RE.",
           "required": false,
           "type": "kotlin.Boolean",
           "default": true,
@@ -534,8 +534,8 @@
         },
         {
           "key": "addMicrogQueries",
-          "title": "Let the app find Google and MicroG",
-          "description": "Makes both Play services packages visible on Android 11+, so sign-in can reach MicroG. Stock WPS declares neither, so leaving this on changes nothing else.",
+          "title": "Allow WPS to find MicroG",
+          "description": "Lets WPS find Google services and MicroG on Android 11 and later.",
           "required": false,
           "type": "kotlin.Boolean",
           "default": true,
@@ -1349,6 +1349,77 @@
       ]
     },
     {
+      "name": "Reduce WPS ad and promo clutter",
+      "description": "Optional controls to block ads and hide upgrade promotions in WPS Office 26.11.2. Sign-in and premium access remain separate.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "cn.wps.moffice_eng",
+          "name": "WPS Office",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#E64A19",
+          "signatures": [
+            "643990878d3ca83952a5be5f3e58d9f8bb6cdc57bf0f228700212071c68db3d7"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.11.2",
+              "versionCodes": {
+                "ARM64_V8A": 1653,
+                "ARMEABI_V7A": 1653,
+                "X86_64": 1653,
+                "X86": 1653
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": "Standalone APK (arm64-v8a, Android 7.0+), build 1653, APKMirror"
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "suppressServerAds",
+          "title": "Block ads",
+          "description": "Blocks WPS ads. Does not change membership or sign-in.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "hideUpgradeTipsBar",
+          "title": "Hide storage and export prompts",
+          "description": "Hides storage and export upgrade prompts. Premium checks and other editor tips stay unchanged.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "hideMeCampaigns",
+          "title": "Hide Me-tab campaigns",
+          "description": "Hides campaign cards on the Me tab. The membership card and other Me-tab features stay visible.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "hideProUpgradeCards",
+          "title": "Hide Pro+ promotions",
+          "description": "Hides the Pro+ card on the Me page and the promo banner in the account drawer. Other account details stay visible.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Remove ads & bloat",
       "description": "Removes ads and online extras like Live TV, Tube, Shorts, and Games for a clean local player.",
       "default": true,
@@ -2099,7 +2170,7 @@
     },
     {
       "name": "Unlock premium features",
-      "description": "Unlocks selected local premium tools. Sign in first; options let you choose which tools to enable.",
+      "description": "Unlocks selected premium tools and hides related upgrade prompts. Sign in to WPS first.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -2132,8 +2203,8 @@
       "options": [
         {
           "key": "bypassPrivilegeInterceptor",
-          "title": "Unlock premium tools (main switch)",
-          "description": "Answers every premium check with \"yes\". This is the switch that actually unlocks the app - the options below it only tidy up what it produces.",
+          "title": "Unlock premium tools",
+          "description": "Turns on WPS premium checks. Leave this on to unlock the selected tools below.",
           "required": false,
           "type": "kotlin.Boolean",
           "default": true,
@@ -2142,7 +2213,7 @@
         {
           "key": "unlockPremiumIdentity",
           "title": "Show a Pro account",
-          "description": "Shows your account as Premium, so upgrade banners and price cards go away.",
+          "description": "Shows your account as Pro to hide upgrade and price prompts.",
           "required": false,
           "type": "kotlin.Boolean",
           "default": true,
@@ -2151,7 +2222,7 @@
         {
           "key": "unlockMemberLevel",
           "title": "Open Pro menus",
-          "description": "Tells the app you have a Pro membership, which opens the menu entries locked behind it.",
+          "description": "Opens menu items reserved for Pro members.",
           "required": false,
           "type": "kotlin.Boolean",
           "default": true,
@@ -2160,7 +2231,7 @@
         {
           "key": "unlockPrivilegeChecks",
           "title": "Pass ownership checks",
-          "description": "Answers \"do I own this?\" with yes, so premium fonts, templates and PDF tools open.",
+          "description": "Unlocks premium fonts, templates, and PDF tools.",
           "required": false,
           "type": "kotlin.Boolean",
           "default": true,
@@ -2169,7 +2240,7 @@
         {
           "key": "removeAds",
           "title": "Remove ads",
-          "description": "Tells the app you are ad-free, so banner and full-screen ads are never requested.",
+          "description": "Stops banner and full-screen ad requests.",
           "required": false,
           "type": "kotlin.Boolean",
           "default": true,
@@ -2177,8 +2248,8 @@
         },
         {
           "key": "hideOwnedPrivilegeDialog",
-          "title": "Hide the \"already a member\" popup",
-          "description": "Stops the popup that says you are already a WPS Premium user.",
+          "title": "Hide membership popup",
+          "description": "Hides the message saying you are already a WPS Premium user.",
           "required": false,
           "type": "kotlin.Boolean",
           "default": true,
@@ -2186,8 +2257,8 @@
         },
         {
           "key": "bypassAsyncPrivilegeChecks",
-          "title": "Hide the upgrade banner on tool pages",
-          "description": "Removes the storage and export-limit upsell banner shown above the tool pages. It overrides a single banner processor and answers its callback with \"do not show\", which is a path the stock code already uses. It does NOT touch the privilege/coroutine path. Verified working on device: banner gone, no hang.",
+          "title": "Hide tool-page upgrade banner",
+          "description": "Hides the storage and export upgrade banner above WPS tool pages.",
           "required": false,
           "type": "kotlin.Boolean",
           "default": true,
@@ -2195,8 +2266,8 @@
         },
         {
           "key": "bypassScanEditorMembershipCallback",
-          "title": "Complete scan editor membership checks",
-          "description": "Runs the basic scan-editor membership success callback immediately instead of waiting on the scan entitlement service. Premium effect checks use a separate route covered by the next option.",
+          "title": "Unlock scan editor tools",
+          "description": "Enables the scan editor's basic save and export features.",
           "required": false,
           "type": "kotlin.Boolean",
           "default": true,
@@ -2204,8 +2275,8 @@
         },
         {
           "key": "bypassScanPremiumEffectChecks",
-          "title": "Complete premium scan effect checks",
-          "description": "Answers scan-editor premium effect entitlement checks directly. This covers Remove Handwriting and other diamond-marked effects, whose checkEx coroutine is separate from the basic save/export membership callback and can remain suspended without a service response.",
+          "title": "Unlock premium scan effects",
+          "description": "Enables premium scan effects, including Remove Handwriting.",
           "required": false,
           "type": "kotlin.Boolean",
           "default": true,
@@ -2213,8 +2284,8 @@
         },
         {
           "key": "denyAiPrivileges",
-          "title": "Turn AI features off",
-          "description": "Deny AI-like IDs in the synchronous ownership checks. Does not block every AI path or the main interceptor bypass.",
+          "title": "Limit AI premium access",
+          "description": "Blocks AI-related premium checks covered by this option; it does not disable every AI feature.",
           "required": false,
           "type": "kotlin.Boolean",
           "default": false,
@@ -2222,8 +2293,8 @@
         },
         {
           "key": "reportAdGateOffline",
-          "title": "Skip the ad pre-check",
-          "description": "Tells the app ads are off before it contacts the server, so those requests never start.",
+          "title": "Skip the ad check",
+          "description": "Skips the ad-status check before WPS contacts its ad service.",
           "required": false,
           "type": "kotlin.Boolean",
           "default": false,
@@ -2231,8 +2302,8 @@
         },
         {
           "key": "passSignatureCheck",
-          "title": "Report the stock signature",
-          "description": "Only analytics reads this. It does not affect premium, ads or sign-in.",
+          "title": "Use stock identity for analytics",
+          "description": "Affects analytics only; it does not change premium access, ads, or sign-in.",
           "required": false,
           "type": "kotlin.Boolean",
           "default": false,
