@@ -38,7 +38,7 @@
 The bundle summary below is refreshed automatically by the release workflow.
 
 <!-- PATCHES_START -->
-> **[v3.1.0-dev.7](https://github.com/ginDoki19/GinArena-patch/releases/tag/v3.1.0-dev.7)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;54 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-3.1.0-dev.7.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v3.1.0-dev.7/patches-3.1.0-dev.7.mpp)**
+> **[v3.1.0-dev.7](https://github.com/ginDoki19/GinArena-patch/releases/tag/v3.1.0-dev.7)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;56 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-3.1.0-dev.7.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v3.1.0-dev.7/patches-3.1.0-dev.7.mpp)**
 <details>
 <summary>📦 1DM&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
@@ -287,6 +287,23 @@ The bundle summary below is refreshed automatically by the release workflow.
 </details>
 
 <details>
+<summary>📦 CricPK TV&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 2.5 |
+| :---: |
+| Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 8 |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Hide playback controls at stream open](#hide-playback-controls-at-stream-open-cricpk-tv) | Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available. |  |
+| [Remove ads & restrictions](#remove-ads--restrictions-cricpk-tv) | Suppresses in-app banners/startup promos and playback-launched external ads, removes the automatic Telegram join prompt, and provides push, update, environment and native/telemetry controls. | • Hide promo announcement bar<br>• Remove push notifications<br>• Bypass update & force-update screen<br>• Bypass root & sniffer checks<br>• Strip native & telemetry bloat |
+
+</details>
+
+<details>
 <summary>📦 Xodo PDF&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
 
@@ -350,11 +367,11 @@ The bundle summary below is refreshed automatically by the release workflow.
 <a id="hide-playback-controls-at-stream-open-sk-tech-tv"></a>
 <a id="hide-playback-controls-at-stream-open-livxow-android-tv"></a>
 <a id="hide-playback-controls-at-stream-open-livxow"></a>
-
+<a id="hide-playback-controls-at-stream-open-cricpk-tv"></a>
 
 ### Hide playback controls at stream open
 
-*On by default* for **CRICFy TV, CricZ TV, CrexiFy TV, SK Tech TV, Playfy TV, LivXow, and PlayZ TV**. Keeps player controls hidden when a stream opens or switches between embedded and fullscreen; controls remain available via touch or remote.
+*On by default* for **CRICFy TV, CricZ TV, CrexiFy TV, SK Tech TV, Playfy TV, LivXow, PlayZ TV, and CricPK TV 2.5**. Keeps player controls hidden when a stream opens or switches between embedded and fullscreen; controls remain available via touch or remote.
 
 <a id="improve-android-tv-playback-controls-cricfy-tv-android-tv"></a>
 <a id="improve-android-tv-playback-controls-cricfy-tv"></a>
@@ -424,20 +441,21 @@ The bundle summary below is refreshed automatically by the release workflow.
 <a id="remove-ads--restrictions-sk-tech-tv"></a>
 <a id="remove-ads--restrictions-livxow-android-tv"></a>
 <a id="remove-ads--restrictions-livxow"></a>
+<a id="remove-ads--restrictions-cricpk-tv"></a>
 
 ### Remove ads & restrictions
 
-*On by default* for **PlayZ TV 2.6, CrexiFy TV 4.5, CricZ TV 7.4, SK Tech TV 2.8, Playfy TV 1.7, and LivXow 2.5** — offers ad, promo, notification and restriction controls:
+*On by default* for **PlayZ TV 2.6, CrexiFy TV 4.5, CricZ TV 7.4, CricPK TV 2.5, SK Tech TV 2.8, Playfy TV 1.7, and LivXow 2.5** — offers ad, promo, notification and restriction controls:
 
-| Option | PlayZ TV | CrexiFy TV | CricZ TV | SK Tech TV | Playfy TV | LivXow | Notes |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|---|
-| Hide promo announcement bar | — | — | **on** | — | **on** | **on** | Hides the scrolling promo card on Events and Player |
-| Remove push notifications | **on** | **on** | **on** | **on** | **on** | **on** | Disables app push delivery and skips the permission prompt; CricZ retains Firebase providers |
-| Bypass update & force-update screen | — | — | **on** | **on** | **on** | **on** | Skips forced update lockouts |
-| Bypass root & sniffer checks | — | — | off | off | — | off | Enable only if stock refuses to open on your device |
-| Bypass sniffer-app check | — | — | — | — | off | — | Enable only if blocked by installed network tools |
-| Strip native & telemetry bloat | — | — | off | off | off | off | Removes selected components and libraries; not a guarantee of no telemetry |
-| Disable WebActivity (potential ad surface) | — | — | — | off | — | — | Blocks in-app web views (score pages also close) |
+| Option | PlayZ TV | CrexiFy TV | CricZ TV | CricPK TV | SK Tech TV | Playfy TV | LivXow | Notes |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|
+| Hide promo announcement bar | — | — | **on** | **on** | — | **on** | **on** | Hides the scrolling promo card on Events and Player |
+| Remove push notifications | **on** | **on** | **on** | **on** | **on** | **on** | **on** | Disables app push delivery and skips the permission prompt; CricZ retains Firebase providers |
+| Bypass update & force-update screen | — | — | **on** | **on** | **on** | **on** | **on** | Skips forced update lockouts |
+| Bypass root & sniffer checks | — | — | off | off | off | — | off | Enable only if stock refuses to open on your device |
+| Bypass sniffer-app check | — | — | — | — | — | off | — | Enable only if blocked by installed network tools |
+| Strip native & telemetry bloat | — | — | off | off | off | off | off | Removes selected components and libraries; not a guarantee of no telemetry |
+| Disable WebActivity (potential ad surface) | — | — | — | — | off | — | — | Blocks in-app web views (score pages also close)
 
 </details>
 
@@ -543,6 +561,25 @@ Turns free **MX Player** (`com.mxtech.videoplayer.ad`) into a lightweight local 
 | Stock Download | [cricfyapk.io/download/](https://cricfyapk.io/download/) or official Telegram |
 | APK SHA-256 | `a6c12f1c5bdc1eff9da78788b27560c9c6fed7527b32e267f207eb746f0a23b7` |
 | Signing Cert SHA-256 | `f2cd86fcbc92461a3300cec47b6f74d20f0c89dd7162ecc333b3dd2c16e79841` |
+
+</details>
+
+<details>
+<summary><b>📦 CricPK TV</b> (<code>2.5</code>, build <code>8</code>) — Ad removal, playback controls &amp; stock APK</summary>
+<br>
+
+**Remove ads &amp; restrictions** is on by default. It clears CricPK-controlled event/startup promo configuration, skips the playback external-ad browser launch, and disables the automatic Telegram join prompt. It preserves normal stream loading and manual navigation. Five options separately control the promo ticker, push notifications, update gates, environment checks, and selected native/telemetry components.
+
+**Hide playback controls at stream open** is a separate default-on patch. It disables Media3 automatic controller display on the main player and re-hides the controls after both fullscreen transition paths. The controller buttons are not removed and remain available on demand.
+
+| Field | Value |
+|---|---|
+| Package &amp; Version | `com.pro.cricpk` — **2.5** (build `8`, universal APK; Android 6.0+). Only build 8 is supported. |
+| Stock Download | Official Telegram: [t.me/downloadCricpktv](https://t.me/downloadCricpktv) |
+| Patches | **Remove ads &amp; restrictions** plus **Hide playback controls at stream open**. Select both for the combined setup. |
+| Options | Defaults: hide promo ticker, remove push, bypass update gates on; root/sniffer bypass and native/telemetry stripping off. |
+| Verification | Emitted DEX/resource checks, register and invoke audits passed in defaults/all-on/all-off static profiles. User subsequently reported the combined patch working on device. |
+| Technical guide | [CricPK 2.5 build 8 investigation](docs/cricpk-2.5-build8.md) — implementation landmarks and re-audit checklist. |
 
 </details>
 

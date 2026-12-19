@@ -100,6 +100,24 @@ object Constants {
         formFactor = null
     )
 
+    /** CricPK build 8 shares the audited CricZ/SK Tech/LivXow signing family. */
+    val COMPATIBILITY_CRICPK_BUILD8 = Compatibility(
+        name = "CricPK TV",
+        packageName = "com.pro.cricpk",
+        apkFileType = ApkFileType.APK,
+        appIconColor = 0x08C7D6,
+        signatures = setOf(CRICZ_SIGNER_SHA256),
+        targets = listOf(
+            AppTarget(
+                version = "2.5",
+                versionCode = 8,
+                minSdk = 23,
+                description = "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 8"
+            )
+        ),
+        formFactor = null,
+    )
+
     /** Signing certificate of the tested CrexiFy TV 4.5 (12) universal APK. */
     val COMPATIBILITY_CREXIFY_TV = Compatibility(
         name = "CrexiFy TV",
