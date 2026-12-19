@@ -584,6 +584,40 @@
       "category": null,
       "compatiblePackages": [
         {
+          "packageName": "app.aksports.live",
+          "name": "AK47 Sports",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#E53935",
+          "signatures": [
+            "98b7f4eeb9cfc4f723d1d1fc2b210d07254e714db29f9069ccc4d4eac3b794f9"
+          ],
+          "formFactor": null,
+          "targets": [
+            {
+              "version": "1.7",
+              "versionCodes": {
+                "ARM64_V8A": 8,
+                "ARMEABI_V7A": 8,
+                "X86_64": 8,
+                "X86": 8
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 8"
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide playback controls at stream open",
+      "description": "Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
           "packageName": "com.crexify.tv",
           "name": "CrexiFy TV",
           "description": null,
@@ -883,6 +917,40 @@
     },
     {
       "name": "Improve Android TV playback controls",
+      "description": "On Android TV, prefers the seekbar over play/pause when controls open. Seeking depends on the stream.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "app.aksports.live",
+          "name": "AK47 Sports",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#E53935",
+          "signatures": [
+            "98b7f4eeb9cfc4f723d1d1fc2b210d07254e714db29f9069ccc4d4eac3b794f9"
+          ],
+          "formFactor": null,
+          "targets": [
+            {
+              "version": "1.7",
+              "versionCodes": {
+                "ARM64_V8A": 8,
+                "ARMEABI_V7A": 8,
+                "X86_64": 8,
+                "X86": 8
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 8"
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Improve Android TV playback controls",
       "description": "On Android TV, prefers the seekbar when controls open and helps retain focus when live-source tabs auto-focus. Seeking depends on the stream.",
       "default": true,
       "category": null,
@@ -1113,6 +1181,40 @@
               "isExperimental": false,
               "minSdk": 24,
               "description": "Universal APKM (160-640 dpi, Android 7.0+), build 30257"
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Pin favourite categories to the top",
+      "description": "Long-press categories to pin, reorder or unpin them. Your order is saved.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "app.aksports.live",
+          "name": "AK47 Sports",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#E53935",
+          "signatures": [
+            "98b7f4eeb9cfc4f723d1d1fc2b210d07254e714db29f9069ccc4d4eac3b794f9"
+          ],
+          "formFactor": null,
+          "targets": [
+            {
+              "version": "1.7",
+              "versionCodes": {
+                "ARM64_V8A": 8,
+                "ARMEABI_V7A": 8,
+                "X86_64": 8,
+                "X86": 8
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 8"
             }
           ]
         }
@@ -1552,6 +1654,86 @@
         }
       ],
       "options": []
+    },
+    {
+      "name": "Remove ads & restrictions",
+      "description": "Reduces ads and promo popups and offers optional restriction and debloat controls.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "app.aksports.live",
+          "name": "AK47 Sports",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#E53935",
+          "signatures": [
+            "98b7f4eeb9cfc4f723d1d1fc2b210d07254e714db29f9069ccc4d4eac3b794f9"
+          ],
+          "formFactor": null,
+          "targets": [
+            {
+              "version": "1.7",
+              "versionCodes": {
+                "ARM64_V8A": 8,
+                "ARMEABI_V7A": 8,
+                "X86_64": 8,
+                "X86": 8
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": "Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 8"
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "hidePromoMarquee",
+          "title": "Hide promo announcement bar",
+          "description": "Hides the scrolling promo announcement card on the Events and Player screens.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "removePushNotifications",
+          "title": "Remove push notifications",
+          "description": "Disables the app push service and notification delivery, skips Android 13+ notification permission prompts, and removes notification permissions and receivers.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "bypassUpdateGate",
+          "title": "Bypass update & force-update screen",
+          "description": "Skips forced and optional update lockouts on Splash startup and Player exit.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "bypassEnvironmentChecks",
+          "title": "Bypass root & sniffer checks",
+          "description": "Bypasses root and sniffer-app lockouts. Only turn this on if the app refuses to run on your device.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "stripNativeAndTelemetryBloat",
+          "title": "Strip native & telemetry bloat",
+          "description": "Removes selected native libraries and telemetry components. Firebase providers remain for compatibility.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        }
+      ]
     },
     {
       "name": "Remove ads & restrictions",

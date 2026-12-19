@@ -346,6 +346,22 @@ public final class Pins {
             // into the final ArrayList e, same ec.d.d row bind reading card u / title v. Names
             // verified against the 2.5 (versionCode 7) disassembly; nothing here is guessed.
             app = new App("mc.b", "a", "a", "e", "u", "v", "j", null, false, true);
+        } else if (which == PROFILE_AK47) {
+            // AK47 Sports 1.7 (app.aksports.live): w5/b comes off categories.txt - a is the JSON
+            // name (only a "psp_" prefix is stripped, so the trailing space in 'Spain ' survives),
+            // b the logo, c the playlist api, d the type. The row draws a on a TextView; the card
+            // is p5/a.u and the title p5/a.v; the list lives in the writable ArrayList p5/b.f and
+            // the adapter has no setter - the fragment writes the field directly, which is the
+            // SK Tech shape.
+            //
+            // id is `c` (the api), not `a` (the label). The provider ships duplicate labels -
+            // 'Spain ' and 'Spain', Puerto Rico twice, USA twice - and squash() folds them into
+            // one key, so a title id pinned both twins from one press, kept the other twin's badge
+            // after an unpin, and let foldRenamedPins() re-attribute the pin to whichever twin a
+            // refresh happened to list first - the "sometimes it jumps back" symptom. The api is
+            // unique per row except where two rows are genuinely the same playlist, and pinning
+            // those together is correct.
+            app = new App("w5.b", "c", "a", "f", "u", "v");
         }
         // Any other value keeps the Playfy profile, which is the default. That is deliberate:
         // an unknown profile in a patched app behaves exactly like an unpatched one, never like a
@@ -359,6 +375,7 @@ public final class Pins {
     private static final int PROFILE_CRICFY = 4;
     private static final int PROFILE_CREXIFY = 5;
     private static final int PROFILE_LIVXOW = 6;
+    private static final int PROFILE_AK47 = 7;
 
     /**
      * Full form: also names the row holder's card and title fields.

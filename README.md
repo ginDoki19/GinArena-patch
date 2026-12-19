@@ -38,7 +38,7 @@
 The bundle summary below is refreshed automatically by the release workflow.
 
 <!-- PATCHES_START -->
-> **[v3.1.0-dev.8](https://github.com/ginDoki19/GinArena-patch/releases/tag/v3.1.0-dev.8)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;56 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-3.1.0-dev.8.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v3.1.0-dev.8/patches-3.1.0-dev.8.mpp)**
+> **[v3.1.0-dev.8](https://github.com/ginDoki19/GinArena-patch/releases/tag/v3.1.0-dev.8)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;60 patches total&nbsp;&nbsp;•&nbsp;&nbsp;**[⬇️ Download patches-3.1.0-dev.8.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v3.1.0-dev.8/patches-3.1.0-dev.8.mpp)**
 <details>
 <summary>📦 1DM&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
@@ -192,6 +192,25 @@ The bundle summary below is refreshed automatically by the release workflow.
 </details>
 
 <details>
+<summary>📦 AK47 Sports&nbsp;&nbsp;•&nbsp;&nbsp;4 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 1.7 |
+| :---: |
+| Universal APK (arm64-v8a / armeabi-v7a / x86 / x86_64, Android 6.0+), build 8 |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Hide playback controls at stream open](#hide-playback-controls-at-stream-open-ak47-sports) | Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available. |  |
+| [Improve Android TV playback controls](#improve-android-tv-playback-controls-ak47-sports) | On Android TV, prefers the seekbar over play/pause when controls open. Seeking depends on the stream. |  |
+| [Pin favourite categories to the top](#pin-favourite-categories-to-the-top-ak47-sports) | Long-press categories to pin, reorder or unpin them. Your order is saved. |  |
+| [Remove ads & restrictions](#remove-ads--restrictions-ak47-sports) | Reduces ads and promo popups and offers optional restriction and debloat controls. | • Hide promo announcement bar<br>• Remove push notifications<br>• Bypass update & force-update screen<br>• Bypass root & sniffer checks<br>• Strip native & telemetry bloat |
+
+</details>
+
+<details>
 <summary>📦 CrexiFy TV&nbsp;&nbsp;•&nbsp;&nbsp;4 patches</summary>
 <br>
 
@@ -323,7 +342,7 @@ The bundle summary below is refreshed automatically by the release workflow.
 <!-- PATCHES_END -->
 
 <details>
-<summary><b>🗺️ Supported Apps at a Glance</b> — 14 apps, exact target builds &amp; input formats</summary>
+<summary><b>🗺️ Supported Apps at a Glance</b> — 16 apps, exact target builds &amp; input formats</summary>
 <br>
 
 | App | Package | Target Version (Build) | Input Format |
@@ -334,7 +353,9 @@ The bundle summary below is refreshed automatically by the release workflow.
 | **AdGuard** | `com.adguard.android` | `4.16.2` (`42422001` phone / `42422002` TV) | Universal APK (phone + Android TV builds) |
 | **AdGuard Mini** | `com.adguard.android.contentblocker` | `3.1.1` (`30705001`) | Universal APK |
 | **Xodo PDF** | `com.xodo.pdf.reader` | `11.4.0` (`111040001` 32-bit / `211040001` 64-bit) | Standalone APK (`armeabi-v7a` / `arm64-v8a`, separate builds) |
+| **AK47 Sports** | `app.aksports.live` | `1.7` (`8`) | Universal APK (phone + Android TV) |
 | **CRICFy TV** | `com.cricfytv.sports` | `7.5` (`55`) | Universal APK (phone + Android TV) |
+| **CricPK TV** | `com.pro.cricpk` | `2.5` (`8`) | Universal APK (phone + Android TV) |
 | **CricZ TV** | `com.pro.cricztv` | `7.4` (`11`) | Universal APK (phone + Android TV) |
 | **CrexiFy TV** | `com.crexify.tv` | `4.5` (`12`) | Universal APK (phone + Android TV) |
 | **PlayZ TV** | `com.playz.tv` | `2.6` (`10`) | Universal APK (phone + Android TV) |
@@ -368,10 +389,11 @@ The bundle summary below is refreshed automatically by the release workflow.
 <a id="hide-playback-controls-at-stream-open-livxow-android-tv"></a>
 <a id="hide-playback-controls-at-stream-open-livxow"></a>
 <a id="hide-playback-controls-at-stream-open-cricpk-tv"></a>
+<a id="hide-playback-controls-at-stream-open-ak47-sports"></a>
 
 ### Hide playback controls at stream open
 
-*On by default* for **CRICFy TV, CricZ TV, CrexiFy TV, SK Tech TV, Playfy TV, LivXow, PlayZ TV, and CricPK TV 2.5**. Keeps player controls hidden when a stream opens or switches between embedded and fullscreen; controls remain available via touch or remote.
+*On by default* for **CRICFy TV, CricZ TV, CrexiFy TV, SK Tech TV, Playfy TV, LivXow, PlayZ TV, CricPK TV 2.5, and AK47 Sports 1.7**. Keeps player controls hidden when a stream opens or switches between embedded and fullscreen; controls remain available via touch or remote.
 
 <a id="improve-android-tv-playback-controls-cricfy-tv-android-tv"></a>
 <a id="improve-android-tv-playback-controls-cricfy-tv"></a>
@@ -387,10 +409,11 @@ The bundle summary below is refreshed automatically by the release workflow.
 <a id="improve-android-tv-playback-controls-sk-tech-tv"></a>
 <a id="improve-android-tv-playback-controls-livxow-android-tv"></a>
 <a id="improve-android-tv-playback-controls-livxow"></a>
+<a id="improve-android-tv-playback-controls-ak47-sports"></a>
 
 ### Improve Android TV playback controls
 
-*On by default* for **CRICFy TV 7.5, CricZ TV 7.4, CrexiFy TV 4.5, SK Tech TV 2.8, Playfy TV 1.7, and LivXow 2.5** (depends on **Hide playback controls at stream open**). Prefers the seekbar over play/pause on TV when controls open, restores player focus across transitions, and on CRICFy multi-source streams helps retain seekbar focus when source tabs auto-focus. Seeking depends on stream support; SK Tech still needs a real-device playback/remote check.
+*On by default* for **CRICFy TV 7.5, CricZ TV 7.4, CrexiFy TV 4.5, SK Tech TV 2.8, Playfy TV 1.7, LivXow 2.5, and AK47 Sports 1.7** (depends on **Hide playback controls at stream open**). Prefers the seekbar over play/pause on TV when controls open, restores player focus across transitions, and on CRICFy multi-source streams helps retain seekbar focus when source tabs auto-focus. Seeking depends on stream support; SK Tech still needs a real-device playback/remote check.
 
 <a id="pin-favourite-categories-to-the-top-crexify-tv-android-tv"></a>
 <a id="pin-favourite-categories-to-the-top-crexify-tv"></a>
@@ -406,12 +429,13 @@ The bundle summary below is refreshed automatically by the release workflow.
 <a id="pin-favourite-categories-to-the-top-sk-tech-tv"></a>
 <a id="pin-favourite-categories-to-the-top-livxow-android-tv"></a>
 <a id="pin-favourite-categories-to-the-top-livxow"></a>
+<a id="pin-favourite-categories-to-the-top-ak47-sports"></a>
 
 <a id="pin-favourite-categories"></a>
 
 ### Pin favourite categories to the top
 
-*On by default* across all seven streaming apps.
+*On by default* across all eight streaming apps.
 
 - **Pin / Unpin & Reorder:** Long-press any category to pin it to the top of the list; long-press a pinned category to reorder (`Arrange`, `Move to top`, `Move left/right`, `Move up/down` on TV; one-step move & `Unpin` on phones).
 - **Local & non-intrusive:** Order is stored locally in app preferences; nothing moves until you pin something, and stock long-press on non-category items is untouched.
@@ -442,20 +466,21 @@ The bundle summary below is refreshed automatically by the release workflow.
 <a id="remove-ads--restrictions-livxow-android-tv"></a>
 <a id="remove-ads--restrictions-livxow"></a>
 <a id="remove-ads--restrictions-cricpk-tv"></a>
+<a id="remove-ads--restrictions-ak47-sports"></a>
 
 ### Remove ads & restrictions
 
-*On by default* for **PlayZ TV 2.6, CrexiFy TV 4.5, CricZ TV 7.4, CricPK TV 2.5, SK Tech TV 2.8, Playfy TV 1.7, and LivXow 2.5** — offers ad, promo, notification and restriction controls:
+*On by default* for **PlayZ TV 2.6, CrexiFy TV 4.5, CricZ TV 7.4, CricPK TV 2.5, SK Tech TV 2.8, Playfy TV 1.7, LivXow 2.5, and AK47 Sports 1.7** — offers ad, promo, notification and restriction controls:
 
-| Option | PlayZ TV | CrexiFy TV | CricZ TV | CricPK TV | SK Tech TV | Playfy TV | LivXow | Notes |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|
-| Hide promo announcement bar | — | — | **on** | **on** | — | **on** | **on** | Hides the scrolling promo card on Events and Player |
-| Remove push notifications | **on** | **on** | **on** | **on** | **on** | **on** | **on** | Disables app push delivery and skips the permission prompt; CricZ retains Firebase providers |
-| Bypass update & force-update screen | — | — | **on** | **on** | **on** | **on** | **on** | Skips forced update lockouts |
-| Bypass root & sniffer checks | — | — | off | off | off | — | off | Enable only if stock refuses to open on your device |
-| Bypass sniffer-app check | — | — | — | — | — | off | — | Enable only if blocked by installed network tools |
-| Strip native & telemetry bloat | — | — | off | off | off | off | off | Removes selected components and libraries; not a guarantee of no telemetry |
-| Disable WebActivity (potential ad surface) | — | — | — | — | off | — | — | Blocks in-app web views (score pages also close)
+| Option | PlayZ TV | CrexiFy TV | CricZ TV | CricPK TV | SK Tech TV | Playfy TV | LivXow | AK47 Sports | Notes |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|
+| Hide promo announcement bar | — | — | **on** | **on** | — | **on** | **on** | **on** | Hides the scrolling promo card on Events and Player |
+| Remove push notifications | **on** | **on** | **on** | **on** | **on** | **on** | **on** | **on** | Disables app push delivery and skips the permission prompt; CricZ retains Firebase providers |
+| Bypass update & force-update screen | — | — | **on** | **on** | **on** | **on** | **on** | **on** | Skips forced update lockouts |
+| Bypass root & sniffer checks | — | — | off | off | off | — | off | off | Enable only if stock refuses to open on your device |
+| Bypass sniffer-app check | — | — | — | — | — | off | — | — | Enable only if blocked by installed network tools |
+| Strip native & telemetry bloat | — | — | off | off | off | off | off | off | Removes selected components and libraries; not a guarantee of no telemetry |
+| Disable WebActivity (potential ad surface) | — | — | — | — | off | — | — | — | Blocks in-app web views (score pages also close)
 
 </details>
 
@@ -577,9 +602,8 @@ Turns free **MX Player** (`com.mxtech.videoplayer.ad`) into a lightweight local 
 | Package &amp; Version | `com.pro.cricpk` — **2.5** (build `8`, universal APK; Android 6.0+). Only build 8 is supported. |
 | Stock Download | Official Telegram: [t.me/downloadCricpktv](https://t.me/downloadCricpktv) |
 | Patches | **Remove ads &amp; restrictions** plus **Hide playback controls at stream open**. Select both for the combined setup. |
-| Options | Defaults: hide promo ticker, remove push, bypass update gates on; root/sniffer bypass and native/telemetry stripping off. |
-| Verification | Emitted DEX/resource checks, register and invoke audits passed in defaults/all-on/all-off static profiles. User subsequently reported the combined patch working on device. |
-| Technical guide | [CricPK 2.5 build 8 investigation](docs/cricpk-2.5-build8.md) — implementation landmarks and re-audit checklist. |
+| APK SHA-256 | `7906b51574b9ca3a2d907b0fb5986d8750dab59f3eb2129d0b7df432b38ebeae` |
+| Signing Cert SHA-256 | `9ff349c0c047abd68e169980484b43926b6ff2d251a430fe44e3ae3e2930e1d2` |
 
 </details>
 
@@ -727,6 +751,35 @@ The new player controls target the phone player; the separate TV player is uncha
 <a id="fit-or-stretch-video-in-fullscreen"></a>
 <a id="remove-stream-ads"></a>
 
+
+<details>
+<summary><b>📦 AK47 Sports</b> (<code>1.7</code>, build <code>8</code>) — Events restore, category pinning &amp; stock APK</summary>
+<br>
+
+Makes **AK47 Sports 1.7** (`app.aksports.live`) load its full Events/Upcoming catalogue again — stock decrypts that feed with a native routine that fails on modern devices — and adds category pinning, hidden startup controls, the TV remote focus fix, and ad/promo cleanup.
+
+#### Remove ads & restrictions
+
+*On by default.* Restores the stock Events/Upcoming lists and live logos, suppresses promo banners and the automatic Telegram join prompt, and offers five options for push notifications, update gates, environment checks, and selected native/telemetry components.
+
+#### Hide playback controls at stream open
+
+*On by default.* Keeps player controls hidden when a stream opens or the player switches between embedded and fullscreen; touch and remote still reveal them.
+
+#### Pin favourite categories to the top
+
+*On by default.* Long-press a category to pin it to the top of the list; long-press again to reorder or unpin. The order is saved locally.
+
+#### Improve Android TV playback controls
+
+*On by default.* On Android TV, prefers the seek bar over play/pause when the controls open.
+
+| Field | Value |
+|---|---|
+| Package & Version | `app.aksports.live` — **1.7** (build `8`) |
+| Signing Cert SHA-256 | `98b7f4eeb9cfc4f723d1d1fc2b210d07254e714db29f9069ccc4d4eac3b794f9` |
+
+</details>
 
 <details>
 <summary><b>📦 WPS Office</b> (<code>26.11.2</code>, build <code>1653</code>) — Local Pro tools, MicroG sign-in &amp; stock APK</summary>
