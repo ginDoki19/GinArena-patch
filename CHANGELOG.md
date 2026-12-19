@@ -1,3 +1,9 @@
+## [3.1.0-dev.9](https://github.com/ginDoki19/GinArena-patch/compare/v3.1.0-dev.8...v3.1.0-dev.9) (2026-12-19)
+
+### ✨ New Features
+
+* **ak47:** list AK47 Sports patches in the catalog ([88fca42](https://github.com/ginDoki19/GinArena-patch/commit/88fca425076a737d380bd7935471142e8c9c7986))
+
 ## [3.1.0-dev.8](https://github.com/ginDoki19/GinArena-patch/compare/v3.1.0-dev.7...v3.1.0-dev.8) (2026-12-19)
 
 ### ✨ New Features
